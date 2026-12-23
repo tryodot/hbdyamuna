@@ -3693,6 +3693,7 @@
         display: none;
       }
     }
+
     /* =====================================================================
        PHOTO & VIDEO REMINDER SECTION (Between Hero & Scroll-Combine)
        ===================================================================== */
@@ -3748,13 +3749,23 @@
     }
 
     @keyframes pvPhotoBob {
-      from { transform: translateY(0) rotate(-3deg); }
-      to { transform: translateY(-7px) rotate(3deg); }
+      from {
+        transform: translateY(0) rotate(-3deg);
+      }
+
+      to {
+        transform: translateY(-7px) rotate(3deg);
+      }
     }
 
     @keyframes pvVideoBob {
-      from { transform: translateY(0) rotate(3deg); }
-      to { transform: translateY(-7px) rotate(-3deg); }
+      from {
+        transform: translateY(0) rotate(3deg);
+      }
+
+      to {
+        transform: translateY(-7px) rotate(-3deg);
+      }
     }
 
     .pv-flash-ring {
@@ -3763,9 +3774,23 @@
     }
 
     @keyframes pvFlash {
-      0%, 70%, 100% { transform: scale(0.4); opacity: 0; }
-      78% { transform: scale(1.25); opacity: 0.95; }
-      88% { transform: scale(1.9); opacity: 0; }
+
+      0%,
+      70%,
+      100% {
+        transform: scale(0.4);
+        opacity: 0;
+      }
+
+      78% {
+        transform: scale(1.25);
+        opacity: 0.95;
+      }
+
+      88% {
+        transform: scale(1.9);
+        opacity: 0;
+      }
     }
 
     .pv-rec-dot {
@@ -3773,8 +3798,15 @@
     }
 
     @keyframes pvRecBlink {
-      0%, 100% { opacity: 1; }
-      50% { opacity: 0.2; }
+
+      0%,
+      100% {
+        opacity: 1;
+      }
+
+      50% {
+        opacity: 0.2;
+      }
     }
 
     .pv-chip-label {
@@ -3891,8 +3923,13 @@
     }
 
     @keyframes mirrorFloat {
-      from { transform: translateY(0); }
-      to { transform: translateY(-8px); }
+      from {
+        transform: translateY(0);
+      }
+
+      to {
+        transform: translateY(-8px);
+      }
     }
 
     .mirror-glint {
@@ -3900,9 +3937,22 @@
     }
 
     @keyframes mirrorGlintSweep {
-      0%, 40% { transform: translateX(-60px); opacity: 0; }
-      55% { opacity: 0.55; }
-      85%, 100% { transform: translateX(90px); opacity: 0; }
+
+      0%,
+      40% {
+        transform: translateX(-60px);
+        opacity: 0;
+      }
+
+      55% {
+        opacity: 0.55;
+      }
+
+      85%,
+      100% {
+        transform: translateX(90px);
+        opacity: 0;
+      }
     }
 
     .m4-section-tag {
@@ -4006,10 +4056,12 @@
         padding-left: 3.4rem;
         gap: 2.3rem;
       }
+
       .m4-tamil-lines::before,
       .m4-spine-fill {
         left: 1.05rem;
       }
+
       .m4-step::before {
         left: calc(-3.4rem + 1.05rem - 5px);
       }
@@ -4080,8 +4132,13 @@
     }
 
     @keyframes cdTickPop {
-      0% { transform: scale(1.22); }
-      100% { transform: scale(1); }
+      0% {
+        transform: scale(1.22);
+      }
+
+      100% {
+        transform: scale(1);
+      }
     }
 
     .countdown-status {
@@ -4152,9 +4209,17 @@
     }
 
     @keyframes cakePulsePop {
-      0% { transform: scale(0.92); }
-      55% { transform: scale(1.09); }
-      100% { transform: scale(1.02); }
+      0% {
+        transform: scale(0.92);
+      }
+
+      55% {
+        transform: scale(1.09);
+      }
+
+      100% {
+        transform: scale(1.02);
+      }
     }
 
     @keyframes cakeGlowLoop {
@@ -4163,6 +4228,7 @@
           0 0 24px rgba(255, 208, 96, 0.72),
           0 0 56px rgba(255, 86, 128, 0.45);
       }
+
       to {
         box-shadow:
           0 0 42px rgba(255, 224, 120, 1),
@@ -4257,14 +4323,15 @@
             <!-- Animated Photo Camera SVG -->
             <div class="pv-icon-tile">
               <svg class="pv-svg pv-photo-svg" viewBox="0 0 110 88" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <rect x="12" y="22" width="86" height="54" rx="12" fill="#231429" stroke="#f5cf86" stroke-width="2.4"/>
-                <path d="M36 22L42 12H68L74 22" fill="#2e1934" stroke="#f5cf86" stroke-width="2.2" stroke-linejoin="round"/>
-                <circle cx="55" cy="49" r="16" fill="#0d0710" stroke="#f0b775" stroke-width="2.4"/>
-                <circle cx="55" cy="49" r="9" fill="#3a2542" stroke="#ffe8b8" stroke-opacity="0.6" stroke-width="1.5"/>
-                <circle cx="58" cy="45" r="2.6" fill="#ffffff" fill-opacity="0.85"/>
+                <rect x="12" y="22" width="86" height="54" rx="12" fill="#231429" stroke="#f5cf86" stroke-width="2.4" />
+                <path d="M36 22L42 12H68L74 22" fill="#2e1934" stroke="#f5cf86" stroke-width="2.2"
+                  stroke-linejoin="round" />
+                <circle cx="55" cy="49" r="16" fill="#0d0710" stroke="#f0b775" stroke-width="2.4" />
+                <circle cx="55" cy="49" r="9" fill="#3a2542" stroke="#ffe8b8" stroke-opacity="0.6" stroke-width="1.5" />
+                <circle cx="58" cy="45" r="2.6" fill="#ffffff" fill-opacity="0.85" />
                 <!-- Animated Flash Burst -->
-                <circle cx="76" cy="30" r="3.6" fill="#ffe08a"/>
-                <circle class="pv-flash-ring" cx="76" cy="30" r="9" stroke="#fff3c4" stroke-width="2.2"/>
+                <circle cx="76" cy="30" r="3.6" fill="#ffe08a" />
+                <circle class="pv-flash-ring" cx="76" cy="30" r="9" stroke="#fff3c4" stroke-width="2.2" />
               </svg>
               <span class="pv-chip-label">Photo</span>
             </div>
@@ -4272,13 +4339,15 @@
             <!-- Animated Video Camera SVG -->
             <div class="pv-icon-tile">
               <svg class="pv-svg pv-video-svg" viewBox="0 0 110 88" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <rect x="10" y="24" width="66" height="44" rx="10" fill="#231429" stroke="#f5cf86" stroke-width="2.4"/>
-                <path d="M76 38L98 26V66L76 54V38Z" fill="#2e1934" stroke="#f5cf86" stroke-width="2.4" stroke-linejoin="round"/>
+                <rect x="10" y="24" width="66" height="44" rx="10" fill="#231429" stroke="#f5cf86" stroke-width="2.4" />
+                <path d="M76 38L98 26V66L76 54V38Z" fill="#2e1934" stroke="#f5cf86" stroke-width="2.4"
+                  stroke-linejoin="round" />
                 <!-- Blinking REC dot -->
-                <circle class="pv-rec-dot" cx="26" cy="38" r="5" fill="#e63946"/>
-                <text x="36" y="42" fill="#ff99ad" font-family="Inter, sans-serif" font-size="10" font-weight="700" letter-spacing="0.8">REC</text>
+                <circle class="pv-rec-dot" cx="26" cy="38" r="5" fill="#e63946" />
+                <text x="36" y="42" fill="#ff99ad" font-family="Inter, sans-serif" font-size="10" font-weight="700"
+                  letter-spacing="0.8">REC</text>
                 <!-- Subtle reel bars -->
-                <rect x="22" y="53" width="38" height="4" rx="2" fill="#f0b775" fill-opacity="0.45"/>
+                <rect x="22" y="53" width="38" height="4" rx="2" fill="#f0b775" fill-opacity="0.45" />
               </svg>
               <span class="pv-chip-label">Video</span>
             </div>
@@ -4793,36 +4862,42 @@
           </div>
 
           <!-- Animated Mystery Star-Compass & Sealed Envelope SVG (no mirror/gift spoiler) -->
-          <svg class="mirror-svg" viewBox="0 0 180 180" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <svg class="mirror-svg" viewBox="0 0 180 180" fill="none" xmlns="http://www.w3.org/2000/svg"
+            aria-hidden="true">
             <defs>
               <linearGradient id="envGrad" x1="20" y1="40" x2="160" y2="145" gradientUnits="userSpaceOnUse">
-                <stop stop-color="#4a1e36"/>
-                <stop offset="1" stop-color="#220c1a"/>
+                <stop stop-color="#4a1e36" />
+                <stop offset="1" stop-color="#220c1a" />
               </linearGradient>
               <linearGradient id="goldTrim" x1="20" y1="40" x2="160" y2="145" gradientUnits="userSpaceOnUse">
-                <stop stop-color="#ffe5b4"/>
-                <stop offset="0.5" stop-color="#f48fb1"/>
-                <stop offset="1" stop-color="#d493a8"/>
+                <stop stop-color="#ffe5b4" />
+                <stop offset="0.5" stop-color="#f48fb1" />
+                <stop offset="1" stop-color="#d493a8" />
               </linearGradient>
               <radialGradient id="sealGlow" cx="0.5" cy="0.5" r="0.55">
-                <stop stop-color="#ffd6e0"/>
-                <stop offset="1" stop-color="#c23b5a"/>
+                <stop stop-color="#ffd6e0" />
+                <stop offset="1" stop-color="#c23b5a" />
               </radialGradient>
             </defs>
             <!-- Soft halo circle -->
-            <circle cx="90" cy="90" r="68" stroke="#f5cf86" stroke-opacity="0.22" stroke-width="1.5" stroke-dasharray="6 6"/>
+            <circle cx="90" cy="90" r="68" stroke="#f5cf86" stroke-opacity="0.22" stroke-width="1.5"
+              stroke-dasharray="6 6" />
             <!-- Floating sparkle stars -->
-            <path d="M90 12L92.5 21L101 23.5L92.5 26L90 35L87.5 26L79 23.5L87.5 21L90 12Z" fill="#ffe8b8"/>
-            <path d="M28 52L29.5 57L34.5 58.5L29.5 60L28 65L26.5 60L21.5 58.5L26.5 57L28 52Z" fill="#ffd6e0"/>
-            <path d="M152 46L153.5 51L158.5 52.5L153.5 54L152 59L150.5 54L145.5 52.5L150.5 51L152 46Z" fill="#ffe8b8"/>
+            <path d="M90 12L92.5 21L101 23.5L92.5 26L90 35L87.5 26L79 23.5L87.5 21L90 12Z" fill="#ffe8b8" />
+            <path d="M28 52L29.5 57L34.5 58.5L29.5 60L28 65L26.5 60L21.5 58.5L26.5 57L28 52Z" fill="#ffd6e0" />
+            <path d="M152 46L153.5 51L158.5 52.5L153.5 54L152 59L150.5 54L145.5 52.5L150.5 51L152 46Z" fill="#ffe8b8" />
             <!-- Velvet Sealed Envelope -->
-            <rect x="26" y="56" width="128" height="82" rx="12" fill="url(#envGrad)" stroke="url(#goldTrim)" stroke-width="2.2"/>
-            <path d="M28 62L90 106L152 62" stroke="url(#goldTrim)" stroke-width="2.2" stroke-linejoin="round" fill="none"/>
-            <path d="M28 134L70 96" stroke="#f48fb1" stroke-opacity="0.32" stroke-width="1.6"/>
-            <path d="M152 134L110 96" stroke="#f48fb1" stroke-opacity="0.32" stroke-width="1.6"/>
+            <rect x="26" y="56" width="128" height="82" rx="12" fill="url(#envGrad)" stroke="url(#goldTrim)"
+              stroke-width="2.2" />
+            <path d="M28 62L90 106L152 62" stroke="url(#goldTrim)" stroke-width="2.2" stroke-linejoin="round"
+              fill="none" />
+            <path d="M28 134L70 96" stroke="#f48fb1" stroke-opacity="0.32" stroke-width="1.6" />
+            <path d="M152 134L110 96" stroke="#f48fb1" stroke-opacity="0.32" stroke-width="1.6" />
             <!-- Wax Seal Heart-Star Emblem -->
-            <circle cx="90" cy="102" r="17" fill="url(#sealGlow)" stroke="#ffe5b4" stroke-width="2"/>
-            <path d="M90 93L92.2 98.8L98.5 99.5L93.8 103.6L95.2 109.8L90 106.5L84.8 109.8L86.2 103.6L81.5 99.5L87.8 98.8L90 93Z" fill="#fff5e0"/>
+            <circle cx="90" cy="102" r="17" fill="url(#sealGlow)" stroke="#ffe5b4" stroke-width="2" />
+            <path
+              d="M90 93L92.2 98.8L98.5 99.5L93.8 103.6L95.2 109.8L90 106.5L84.8 109.8L86.2 103.6L81.5 99.5L87.8 98.8L90 93Z"
+              fill="#fff5e0" />
           </svg>
 
           <span class="m4-section-tag">Final Step • Oru Azhagaana Clue</span>
@@ -4840,7 +4915,8 @@
           <div class="m4-tamil-lines" id="m4-timeline">
             <div class="m4-spine-fill" id="m4-spine-fill" aria-hidden="true"></div>
             <p class="m4-step">சுற்றிச் சுற்றி உன் பயணம் தொடர்ந்தது…<br />அடுத்த பரிசு மட்டும் சற்று அழகானது!</p>
-            <p class="m4-step">உன் முகம் பார்த்து நீ சிரிக்கும் இடம்,<br />உன்னை நீயே ரசிக்கும் இடம்,<br />தினமும் உன் அழகுக்கு துணையாக இருக்கும் இடம்…</p>
+            <p class="m4-step">உன் முகம் பார்த்து நீ சிரிக்கும் இடம்,<br />உன்னை நீயே ரசிக்கும் இடம்,<br />தினமும் உன்
+              அழகுக்கு துணையாக இருக்கும் இடம்…</p>
             <p class="m4-step final">அங்கே தேடு யமுனா,<br />உனக்காக ஒரு சின்ன surprise காத்திருக்கிறது!</p>
           </div>
         </div>
@@ -4855,14 +4931,20 @@
 
           <form id="m4-form" autocomplete="off" novalidate>
             <div class="digit-inputs" role="group" aria-label="Mystery 4 four-character gift code">
-              <input class="digit-box m4-char-box" type="text" autocapitalize="characters" maxlength="1" aria-label="Character 1" data-m4-char="0" />
-              <input class="digit-box m4-char-box" type="text" autocapitalize="characters" maxlength="1" aria-label="Character 2" data-m4-char="1" />
-              <input class="digit-box m4-char-box" type="text" autocapitalize="characters" maxlength="1" aria-label="Character 3" data-m4-char="2" />
-              <input class="digit-box m4-char-box" type="text" autocapitalize="characters" maxlength="1" aria-label="Character 4" data-m4-char="3" />
+              <input class="digit-box m4-char-box" type="text" autocapitalize="characters" maxlength="1"
+                aria-label="Character 1" data-m4-char="0" />
+              <input class="digit-box m4-char-box" type="text" autocapitalize="characters" maxlength="1"
+                aria-label="Character 2" data-m4-char="1" />
+              <input class="digit-box m4-char-box" type="text" autocapitalize="characters" maxlength="1"
+                aria-label="Character 3" data-m4-char="2" />
+              <input class="digit-box m4-char-box" type="text" autocapitalize="characters" maxlength="1"
+                aria-label="Character 4" data-m4-char="3" />
             </div>
 
             <div class="scan-status-bar" id="m4-scan-status-bar" aria-live="polite">
-              <div class="scan-track"><div class="scan-fill" id="m4-scan-fill"></div></div>
+              <div class="scan-track">
+                <div class="scan-fill" id="m4-scan-fill"></div>
+              </div>
               <span class="scan-status-label" id="m4-scan-status-label">Secret code check aagudhu…</span>
             </div>
 
@@ -5104,7 +5186,7 @@
         "வாழ்க்கையின் அழகு என்பது பெரிய பெரிய விஷயங்களில் மட்டுமல்ல… சில சின்னச் சின்ன தருணங்களிலும், எதிர்பாராத புன்னகைகளிலும், அன்பு நிறைந்த நினைவுகளிலும்தான் இருக்கிறது.\n\n" +
         "அப்படிப்பட்ட சில அழகான தருணங்களை இன்று உனக்காகச் சேர்த்து வைத்திருக்கிறேன்.\n\n" +
         "சில பூக்கள், சில சிறிய பரிசுகள், சில ஆச்சரியங்கள்… இன்னும் சில ரகசியங்கள்!\n\n" +
-        "ஒவ்வொன்றாகத் தேடிக் கண்டுபிடி.\n" +
+        "ஒவ்வொன்றாகத் தேடிய கண்டுபிடி.\n" +
         "இன்றைய நாள் முழுவதும் உனக்கானது!\n\n" +
         "நம் வாழ்க்கையில் எத்தனை புதிய அத்தியாயங்கள் தொடங்கினாலும், உன்னுடன் சேர்ந்து அவற்றை அனுபவிப்பதுதான் எனக்கு மிகவும் அழகான விஷயம்.\n\n" +
         "<strong>இனிய பிறந்தநாள் வாழ்த்துகள், என் யமுனா!</strong>",
@@ -6838,7 +6920,7 @@
         whistleLoopInterval = null;
       }
       activeWhistleNodes.forEach((node) => {
-        try { node.stop(); } catch (_) {}
+        try { node.stop(); } catch (_) { }
       });
       activeWhistleNodes = [];
     }
@@ -6855,7 +6937,7 @@
       try {
         if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
         if (audioCtx.state === "suspended") audioCtx.resume();
-      } catch (_) {}
+      } catch (_) { }
       return audioCtx;
     }
 
@@ -6879,7 +6961,7 @@
         gain.connect(ctxA.destination);
         osc.start(now);
         osc.stop(now + 0.08);
-      } catch (_) {}
+      } catch (_) { }
     }
 
     function playLoudWhistle() {
@@ -6928,7 +7010,7 @@
         osc1.stop(now + 1.8);
         osc2.stop(now + 1.8);
         activeWhistleNodes.push(lfo, osc1, osc2);
-      } catch (_) {}
+      } catch (_) { }
     }
 
     function startWhistleLoop() {
