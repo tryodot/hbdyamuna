@@ -3764,13 +3764,8 @@
           waiting in the shadows — solve them to reveal what was written for you.
         </p>
         <div class="hero-actions">
-          <button class="btn-challenge" type="button" data-start-mystery>
-            <span aria-hidden="true">✦</span>
-            <span>Ready to Challenge</span>
-            <span aria-hidden="true">✦</span>
-          </button>
           <a href="#scroll-combine" class="scroll-cue">
-            <span>Scroll to uncover</span>
+            <span>Scroll down to uncover</span>
             <span class="scroll-line" aria-hidden="true"></span>
           </a>
         </div>
@@ -5522,12 +5517,12 @@
         alertBox.classList.add("is-pass");
         alertIcon.textContent = "✦";
         alertTitle.textContent = "Mass-u! Einstein Shock Aayidupaaru!";
-        alertMessage.textContent = "H₂O (3 atoms) × 41 = 123! Super sharp pa… ippo Rachkumar book clue open aagudhu!";
+        alertMessage.textContent = "H₂O (3 atoms) × 41 = 123! Super sharp pa… adutha challenge ippo open aagudhu, ready-aa?";
 
         const revealBtn = document.createElement("button");
         revealBtn.type = "button";
         revealBtn.className = "btn-challenge";
-        revealBtn.innerHTML = '<span aria-hidden="true">✦</span><span>Page 123 Clue Paaru!</span><span aria-hidden="true">✦</span>';
+        revealBtn.innerHTML = '<span aria-hidden="true">✦</span><span>Adutha Challenge Paaru!</span><span aria-hidden="true">✦</span>';
         revealBtn.addEventListener("click", () => {
           closeScanAlert();
           m3PartB.classList.remove("view-hidden");
