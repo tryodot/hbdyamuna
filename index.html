@@ -4,6 +4,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
   <meta name="theme-color" content="#070509" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -4485,17 +4486,19 @@
     </div>
   </div>
 
-  <!-- Background Music Player (YouTube IFrame API: UWpyWhgrYC8)
-       Kept inside viewport at tiny opacity to avoid Chrome/Safari off-screen throttling -->
-  <div id="yt-music-player" aria-hidden="true"
-    style="position:fixed;width:200px;height:113px;right:0;bottom:0;opacity:0.001;pointer-events:none;z-index:-1;overflow:hidden;">
-  </div>
+  <!-- Background Music Player (Explicit iframe with required referrerpolicy for YouTube Error 153 fix) -->
+  <iframe id="yt-music-player" title="Background Music" aria-hidden="true"
+    referrerpolicy="strict-origin-when-cross-origin"
+    allow="autoplay; encrypted-media; picture-in-picture"
+    src="https://www.youtube.com/embed/UWpyWhgrYC8?enablejsapi=1&playsinline=1&loop=1&playlist=UWpyWhgrYC8&controls=0&rel=0&modestbranding=1"
+    style="position:fixed;width:200px;height:113px;right:0;bottom:0;border:0;opacity:0.001;pointer-events:none;z-index:-1;">
+  </iframe>
 
-  <!-- Subtle Tap-for-Music prompt shown only when browser blocks initial autoplay -->
+  <!-- Subtle Tap-for-Music prompt shown when browser blocks autoplay or hits an embed error -->
   <button id="music-tap-hint" type="button"
     style="position:fixed;left:50%;bottom:max(1rem, env(safe-area-inset-bottom));transform:translateX(-50%);z-index:45;display:none;align-items:center;gap:0.45rem;padding:0.55rem 1.05rem;border-radius:999px;border:1px solid rgba(245,207,134,0.5);background:rgba(16,10,20,0.88);color:#f5cf86;font-family:var(--font-sans);font-size:0.74rem;letter-spacing:0.1em;text-transform:uppercase;backdrop-filter:blur(10px);box-shadow:0 8px 24px rgba(0,0,0,0.55);cursor:pointer;white-space:nowrap;">
     <span aria-hidden="true">♪</span>
-    <span>Tap to Start Song</span>
+    <span id="music-tap-label">Tap to Start Song</span>
   </button>
 
   <!-- Transition Overlay -->
@@ -4624,7 +4627,10 @@
        Sound is ON by default; browsers that block autoplay start it on first tap.
        ===================================================================== */
     const BG_MUSIC_VIDEO_ID = "UWpyWhgrYC8";
+    const BG_MUSIC_URL = `https://music.youtube.com/watch?v=${BG_MUSIC_VIDEO_ID}`;
+    const ytFrame = document.getElementById("yt-music-player");
     const musicTapHint = document.getElementById("music-tap-hint");
+    const musicTapLabel = document.getElementById("music-tap-label");
     let soundEnabled = true;
     let audioCtx = null;
     let ytPlayer = null;
@@ -4632,19 +4638,44 @@
     let musicStarted = false;
     let ytErrorCode = null;
 
+    function postYtCommand(func, args = []) {
+      if (!ytFrame || !ytFrame.contentWindow) return;
+      try {
+        ytFrame.contentWindow.postMessage(JSON.stringify({ event: "command", func, args }), "*");
+      } catch (_) {
+        // Ignore cross-origin errors
+      }
+    }
+
     function updateMusicHint() {
-      if (!musicTapHint) return;
-      const shouldShow = soundEnabled && !musicStarted && ytErrorCode === null;
-      musicTapHint.style.display = shouldShow ? "inline-flex" : "none";
+      if (!musicTapHint || !musicTapLabel) return;
+      if (!soundEnabled || musicStarted) {
+        musicTapHint.style.display = "none";
+        return;
+      }
+      if (ytErrorCode !== null) {
+        musicTapLabel.textContent = `Open Song (Err ${ytErrorCode})`;
+      } else if (window.location.protocol === "file:") {
+        musicTapLabel.textContent = "Open Song on YT Music";
+      } else {
+        musicTapLabel.textContent = "Tap to Start Song";
+      }
+      musicTapHint.style.display = "inline-flex";
     }
 
     function playBgMusic() {
-      if (!soundEnabled || !ytReady || !ytPlayer) return;
+      if (!soundEnabled) return;
       try {
-        ytPlayer.unMute();
-        ytPlayer.setVolume(75);
-        ytPlayer.playVideo();
-        // NOTE: Do NOT set musicStarted=true here — wait for YT.PlayerState.PLAYING
+        if (ytReady && ytPlayer) {
+          ytPlayer.unMute();
+          ytPlayer.setVolume(75);
+          ytPlayer.playVideo();
+        } else {
+          // Direct postMessage fallback while API initializes
+          postYtCommand("unMute");
+          postYtCommand("setVolume", [75]);
+          postYtCommand("playVideo");
+        }
       } catch (_) {
         // Browser blocked playback until user gesture
       }
@@ -4652,9 +4683,12 @@
     }
 
     function pauseBgMusic() {
-      if (!ytReady || !ytPlayer) return;
       try {
-        ytPlayer.pauseVideo();
+        if (ytReady && ytPlayer) {
+          ytPlayer.pauseVideo();
+        } else {
+          postYtCommand("pauseVideo");
+        }
       } catch (_) {
         // Ignore player errors
       }
@@ -4663,7 +4697,7 @@
 
     function unlockAudioOnFirstGesture(e) {
       if (!soundEnabled || musicStarted) return;
-      if (e && e.target && e.target.closest && e.target.closest("#sound-toggle")) return;
+      if (e && e.target && e.target.closest && e.target.closest("#sound-toggle, #music-tap-hint")) return;
       try {
         if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
         if (audioCtx.state === "suspended") audioCtx.resume();
@@ -4680,6 +4714,11 @@
     if (musicTapHint) {
       musicTapHint.addEventListener("click", (e) => {
         e.stopPropagation();
+        // If embed is blocked (file:// or YouTube error code), open directly in YouTube Music
+        if (ytErrorCode !== null || window.location.protocol === "file:") {
+          window.open(BG_MUSIC_URL, "_blank", "noopener,noreferrer");
+          return;
+        }
         soundEnabled = true;
         soundToggle.setAttribute("aria-pressed", "true");
         soundLabel.textContent = "Sound On";
@@ -4687,42 +4726,31 @@
       });
     }
 
-    window.onYouTubeIframeAPIReady = function () {
-      const playerVars = {
-        autoplay: 1,
-        controls: 0,
-        disablekb: 1,
-        fs: 0,
-        loop: 1,
-        playlist: BG_MUSIC_VIDEO_ID,
-        modestbranding: 1,
-        playsinline: 1,
-        rel: 0
-      };
-      // Include origin when served over http/https (e.g. GitHub Pages)
-      if (window.location.protocol === "http:" || window.location.protocol === "https:") {
-        playerVars.origin = window.location.origin;
-      }
+    // Set proper origin query on the explicit iframe when hosted on http/https
+    if (ytFrame && (window.location.protocol === "http:" || window.location.protocol === "https:")) {
+      const targetSrc =
+        `https://www.youtube.com/embed/${BG_MUSIC_VIDEO_ID}` +
+        `?enablejsapi=1&playsinline=1&loop=1&playlist=${BG_MUSIC_VIDEO_ID}&controls=0&rel=0&modestbranding=1&autoplay=1` +
+        `&origin=${encodeURIComponent(window.location.origin)}`;
+      if (ytFrame.src !== targetSrc) ytFrame.src = targetSrc;
+    }
 
+    window.onYouTubeIframeAPIReady = function () {
       ytPlayer = new YT.Player("yt-music-player", {
-        height: "113",
-        width: "200",
-        videoId: BG_MUSIC_VIDEO_ID,
-        playerVars,
         events: {
           onReady: () => {
             ytReady = true;
             if (soundEnabled) {
               playBgMusic();
-              // Show subtle tap-to-play pill if browser blocked immediate autoplay
               setTimeout(() => {
                 if (!musicStarted && soundEnabled) updateMusicHint();
-              }, 900);
+              }, 850);
             }
           },
           onStateChange: (event) => {
             if (event.data === YT.PlayerState.PLAYING) {
               musicStarted = true;
+              ytErrorCode = null;
               updateMusicHint();
               ["pointerdown", "touchstart", "click", "keydown"].forEach((ev) => {
                 window.removeEventListener(ev, unlockAudioOnFirstGesture, true);
@@ -4741,6 +4769,11 @@
         }
       });
     };
+
+    // Show fallback hint quickly if opened directly from file://
+    if (window.location.protocol === "file:") {
+      setTimeout(updateMusicHint, 600);
+    }
 
     // Load YouTube IFrame API asynchronously
     (function loadYouTubeApi() {
