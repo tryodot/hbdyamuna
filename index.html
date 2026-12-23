@@ -1,21 +1,22 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#070509" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="description" content="A mysterious invitation awaits. Solve the challenges to reveal the hidden message." />
+  <meta name="description"
+    content="A mysterious invitation awaits. Solve the challenges to reveal the hidden message." />
   <title>Mystery Awaits — A Sealed Invitation</title>
 
   <!-- Refined serif + clean sans pairing (with graceful local fallbacks) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@300;400;500;600&display=swap"
-    rel="stylesheet"
-  />
+    href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@300;400;500;600&family=Noto+Serif+Tamil:wght@400;600;700&display=swap"
+    rel="stylesheet" />
 
   <style>
     /* =====================================================================
@@ -107,24 +108,65 @@
       animation: vineSway 9s ease-in-out infinite alternate;
     }
 
-    .vine.tl { top: -10px; left: -12px; transform-origin: top left; }
-    .vine.tr { top: -10px; right: -12px; transform-origin: top right; transform: scaleX(-1); animation-name: vineSwayFlip; }
-    .vine.bl { bottom: -14px; left: -10px; transform-origin: bottom left; transform: scaleY(-1); animation-duration: 11s; opacity: 0.26; }
-    .vine.br { bottom: -14px; right: -10px; transform-origin: bottom right; transform: scale(-1, -1); animation-name: vineSwayFlip; animation-duration: 12s; opacity: 0.26; }
+    .vine.tl {
+      top: -10px;
+      left: -12px;
+      transform-origin: top left;
+    }
+
+    .vine.tr {
+      top: -10px;
+      right: -12px;
+      transform-origin: top right;
+      transform: scaleX(-1);
+      animation-name: vineSwayFlip;
+    }
+
+    .vine.bl {
+      bottom: -14px;
+      left: -10px;
+      transform-origin: bottom left;
+      transform: scaleY(-1);
+      animation-duration: 11s;
+      opacity: 0.26;
+    }
+
+    .vine.br {
+      bottom: -14px;
+      right: -10px;
+      transform-origin: bottom right;
+      transform: scale(-1, -1);
+      animation-name: vineSwayFlip;
+      animation-duration: 12s;
+      opacity: 0.26;
+    }
 
     @keyframes vineSway {
-      from { transform: rotate(-1.5deg); }
-      to { transform: rotate(2.2deg); }
+      from {
+        transform: rotate(-1.5deg);
+      }
+
+      to {
+        transform: rotate(2.2deg);
+      }
     }
+
     @keyframes vineSwayFlip {
-      from { transform: scaleX(-1) rotate(-1.5deg); }
-      to { transform: scaleX(-1) rotate(2deg); }
+      from {
+        transform: scaleX(-1) rotate(-1.5deg);
+      }
+
+      to {
+        transform: scaleX(-1) rotate(2deg);
+      }
     }
 
     /* =====================================================================
        RESET & BASE
        ===================================================================== */
-    *, *::before, *::after {
+    *,
+    *::before,
+    *::after {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
@@ -193,9 +235,17 @@
     }
 
     @keyframes driftMist {
-      0% { transform: translate3d(-2%, -1%, 0) scale(1); }
-      50% { transform: translate3d(2.5%, 2%, 0) scale(1.06); }
-      100% { transform: translate3d(-1.5%, 3%, 0) scale(1.02); }
+      0% {
+        transform: translate3d(-2%, -1%, 0) scale(1);
+      }
+
+      50% {
+        transform: translate3d(2.5%, 2%, 0) scale(1.06);
+      }
+
+      100% {
+        transform: translate3d(-1.5%, 3%, 0) scale(1.02);
+      }
     }
 
     #atmosphere-canvas {
@@ -353,11 +403,30 @@
     }
 
     @keyframes candleFlicker {
-      0%, 100% { opacity: 1; text-shadow: 0 0 28px rgba(194, 59, 90, 0.36), 0 4px 24px rgba(0,0,0,0.65); }
-      46% { opacity: 0.98; }
-      48% { opacity: 0.87; text-shadow: 0 0 18px rgba(194, 59, 90, 0.22), 0 4px 24px rgba(0,0,0,0.65); }
-      50% { opacity: 1; text-shadow: 0 0 38px rgba(240, 183, 117, 0.34), 0 4px 24px rgba(0,0,0,0.65); }
-      82% { opacity: 0.95; }
+
+      0%,
+      100% {
+        opacity: 1;
+        text-shadow: 0 0 28px rgba(194, 59, 90, 0.36), 0 4px 24px rgba(0, 0, 0, 0.65);
+      }
+
+      46% {
+        opacity: 0.98;
+      }
+
+      48% {
+        opacity: 0.87;
+        text-shadow: 0 0 18px rgba(194, 59, 90, 0.22), 0 4px 24px rgba(0, 0, 0, 0.65);
+      }
+
+      50% {
+        opacity: 1;
+        text-shadow: 0 0 38px rgba(240, 183, 117, 0.34), 0 4px 24px rgba(0, 0, 0, 0.65);
+      }
+
+      82% {
+        opacity: 0.95;
+      }
     }
 
     .hero-subtitle {
@@ -412,12 +481,10 @@
       content: "";
       position: absolute;
       inset: 0;
-      background: linear-gradient(
-        110deg,
-        transparent 20%,
-        rgba(255, 240, 214, 0.4) 50%,
-        transparent 80%
-      );
+      background: linear-gradient(110deg,
+          transparent 20%,
+          rgba(255, 240, 214, 0.4) 50%,
+          transparent 80%);
       transform: translateX(-120%);
       animation: shimmerSweep 3.8s ease-in-out infinite;
       z-index: -1;
@@ -442,13 +509,16 @@
     }
 
     @keyframes pulseGlow {
-      0%, 100% {
+
+      0%,
+      100% {
         box-shadow:
           0 0 0 1px rgba(194, 59, 90, 0.35),
           0 0 26px rgba(194, 59, 90, 0.55),
           0 0 58px rgba(240, 183, 117, 0.22),
           inset 0 1px 0 rgba(255, 232, 209, 0.45);
       }
+
       50% {
         box-shadow:
           0 0 0 6px rgba(194, 59, 90, 0.14),
@@ -459,8 +529,16 @@
     }
 
     @keyframes shimmerSweep {
-      0%, 35% { transform: translateX(-120%); }
-      75%, 100% { transform: translateX(120%); }
+
+      0%,
+      35% {
+        transform: translateX(-120%);
+      }
+
+      75%,
+      100% {
+        transform: translateX(120%);
+      }
     }
 
     .scroll-cue {
@@ -489,9 +567,23 @@
     }
 
     @keyframes scrollDrop {
-      0% { transform: scaleY(0.2); transform-origin: top; opacity: 0.3; }
-      50% { transform: scaleY(1); transform-origin: top; opacity: 1; }
-      100% { transform: scaleY(0.2); transform-origin: bottom; opacity: 0.2; }
+      0% {
+        transform: scaleY(0.2);
+        transform-origin: top;
+        opacity: 0.3;
+      }
+
+      50% {
+        transform: scaleY(1);
+        transform-origin: top;
+        opacity: 1;
+      }
+
+      100% {
+        transform: scaleY(0.2);
+        transform-origin: bottom;
+        opacity: 0.2;
+      }
     }
 
     /* =====================================================================
@@ -753,13 +845,11 @@
       z-index: 4;
       pointer-events: none;
       background:
-        repeating-linear-gradient(
-          90deg,
+        repeating-linear-gradient(90deg,
           rgba(255, 255, 255, 0.015) 0px,
           rgba(255, 255, 255, 0.015) 2px,
           transparent 2px,
-          transparent 28px
-        ),
+          transparent 28px),
         linear-gradient(180deg, #0b060e 0%, #190c1e 50%, #09050c 100%);
       box-shadow: inset 0 0 80px rgba(0, 0, 0, 0.85);
       will-change: transform;
@@ -846,8 +936,13 @@
     }
 
     @keyframes spinSlow {
-      from { transform: rotate(0deg); }
-      to { transform: rotate(360deg); }
+      from {
+        transform: rotate(0deg);
+      }
+
+      to {
+        transform: rotate(360deg);
+      }
     }
 
     .ritual-text {
@@ -1088,15 +1183,34 @@
     }
 
     @keyframes laserScan {
-      0% { top: 10%; opacity: 0.65; }
-      50% { top: 75%; opacity: 1; }
-      100% { top: 10%; opacity: 0.65; }
+      0% {
+        top: 10%;
+        opacity: 0.65;
+      }
+
+      50% {
+        top: 75%;
+        opacity: 1;
+      }
+
+      100% {
+        top: 10%;
+        opacity: 0.65;
+      }
     }
 
     @keyframes laserScanFast {
-      0% { top: 6%; }
-      50% { top: 82%; }
-      100% { top: 6%; }
+      0% {
+        top: 6%;
+      }
+
+      50% {
+        top: 82%;
+      }
+
+      100% {
+        top: 6%;
+      }
     }
 
     .barcode-digits-display {
@@ -1139,10 +1253,34 @@
       border-width: 0;
       opacity: 0.72;
     }
-    .scan-corner.tl { top: 8px; left: 8px; border-top-width: 2px; border-left-width: 2px; }
-    .scan-corner.tr { top: 8px; right: 8px; border-top-width: 2px; border-right-width: 2px; }
-    .scan-corner.bl { bottom: 8px; left: 8px; border-bottom-width: 2px; border-left-width: 2px; }
-    .scan-corner.br { bottom: 8px; right: 8px; border-bottom-width: 2px; border-right-width: 2px; }
+
+    .scan-corner.tl {
+      top: 8px;
+      left: 8px;
+      border-top-width: 2px;
+      border-left-width: 2px;
+    }
+
+    .scan-corner.tr {
+      top: 8px;
+      right: 8px;
+      border-top-width: 2px;
+      border-right-width: 2px;
+    }
+
+    .scan-corner.bl {
+      bottom: 8px;
+      left: 8px;
+      border-bottom-width: 2px;
+      border-left-width: 2px;
+    }
+
+    .scan-corner.br {
+      bottom: 8px;
+      right: 8px;
+      border-bottom-width: 2px;
+      border-right-width: 2px;
+    }
 
     .m1-barcode-hint {
       margin-top: 1.35rem;
@@ -1509,8 +1647,13 @@
     }
 
     @keyframes beamSlide {
-      0% { transform: translateX(-110%); }
-      100% { transform: translateX(240%); }
+      0% {
+        transform: translateX(-110%);
+      }
+
+      100% {
+        transform: translateX(240%);
+      }
     }
 
     .alert-actions {
@@ -1538,32 +1681,85 @@
     }
 
     @keyframes alertPartyPop {
-      0% { transform: scale(0.76) translateY(26px); opacity: 0; }
-      55% { transform: scale(1.06) translateY(-6px); opacity: 1; }
-      80% { transform: scale(0.98) translateY(2px); }
-      100% { transform: scale(1) translateY(0); }
+      0% {
+        transform: scale(0.76) translateY(26px);
+        opacity: 0;
+      }
+
+      55% {
+        transform: scale(1.06) translateY(-6px);
+        opacity: 1;
+      }
+
+      80% {
+        transform: scale(0.98) translateY(2px);
+      }
+
+      100% {
+        transform: scale(1) translateY(0);
+      }
     }
 
     @keyframes alertComicWobble {
-      0% { transform: translateX(0) rotate(0deg); }
-      18% { transform: translateX(-11px) rotate(-2.2deg); }
-      36% { transform: translateX(10px) rotate(2deg); }
-      54% { transform: translateX(-7px) rotate(-1.4deg); }
-      72% { transform: translateX(5px) rotate(1deg); }
-      100% { transform: translateX(0) rotate(0deg); }
+      0% {
+        transform: translateX(0) rotate(0deg);
+      }
+
+      18% {
+        transform: translateX(-11px) rotate(-2.2deg);
+      }
+
+      36% {
+        transform: translateX(10px) rotate(2deg);
+      }
+
+      54% {
+        transform: translateX(-7px) rotate(-1.4deg);
+      }
+
+      72% {
+        transform: translateX(5px) rotate(1deg);
+      }
+
+      100% {
+        transform: translateX(0) rotate(0deg);
+      }
     }
 
     @keyframes iconDance {
-      0%, 100% { transform: translateY(0) scale(1) rotate(0deg); }
-      25% { transform: translateY(-6px) scale(1.08) rotate(-8deg); }
-      50% { transform: translateY(0) scale(1.02) rotate(0deg); }
-      75% { transform: translateY(-5px) scale(1.08) rotate(8deg); }
+
+      0%,
+      100% {
+        transform: translateY(0) scale(1) rotate(0deg);
+      }
+
+      25% {
+        transform: translateY(-6px) scale(1.08) rotate(-8deg);
+      }
+
+      50% {
+        transform: translateY(0) scale(1.02) rotate(0deg);
+      }
+
+      75% {
+        transform: translateY(-5px) scale(1.08) rotate(8deg);
+      }
     }
 
     @keyframes iconNope {
-      0%, 100% { transform: rotate(0deg) scale(1); }
-      25% { transform: rotate(-14deg) scale(1.06); }
-      75% { transform: rotate(14deg) scale(1.06); }
+
+      0%,
+      100% {
+        transform: rotate(0deg) scale(1);
+      }
+
+      25% {
+        transform: rotate(-14deg) scale(1.06);
+      }
+
+      75% {
+        transform: rotate(14deg) scale(1.06);
+      }
     }
 
     .challenge-card {
@@ -1706,11 +1902,27 @@
     }
 
     @keyframes shakeX {
-      0%, 100% { transform: translateX(0); }
-      20% { transform: translateX(-8px); }
-      40% { transform: translateX(8px); }
-      60% { transform: translateX(-5px); }
-      80% { transform: translateX(5px); }
+
+      0%,
+      100% {
+        transform: translateX(0);
+      }
+
+      20% {
+        transform: translateX(-8px);
+      }
+
+      40% {
+        transform: translateX(8px);
+      }
+
+      60% {
+        transform: translateX(-5px);
+      }
+
+      80% {
+        transform: translateX(5px);
+      }
     }
 
     /* =====================================================================
@@ -1818,13 +2030,31 @@
       stroke-dasharray: 42 18;
       animation: steamRise 3.2s ease-in-out infinite;
     }
-    .steam-wisp.w2 { animation-delay: 0.9s; stroke: rgba(245, 207, 134, 0.45); }
-    .steam-wisp.w3 { animation-delay: 1.8s; stroke: rgba(255, 240, 218, 0.4); }
+
+    .steam-wisp.w2 {
+      animation-delay: 0.9s;
+      stroke: rgba(245, 207, 134, 0.45);
+    }
+
+    .steam-wisp.w3 {
+      animation-delay: 1.8s;
+      stroke: rgba(255, 240, 218, 0.4);
+    }
 
     @keyframes steamRise {
-      0% { transform: translateY(10px); opacity: 0; }
-      35% { opacity: 0.85; }
-      100% { transform: translateY(-22px); opacity: 0; }
+      0% {
+        transform: translateY(10px);
+        opacity: 0;
+      }
+
+      35% {
+        opacity: 0.85;
+      }
+
+      100% {
+        transform: translateY(-22px);
+        opacity: 0;
+      }
     }
 
     .pop-seed {
@@ -1832,25 +2062,66 @@
       transform-origin: center;
       animation: seedPop 1.9s ease-in-out infinite;
     }
-    .pop-seed.s2 { animation-delay: 0.38s; fill: #f2a65a; }
-    .pop-seed.s3 { animation-delay: 0.76s; fill: #ffe8b8; }
-    .pop-seed.s4 { animation-delay: 1.12s; fill: #e87d44; }
-    .pop-seed.s5 { animation-delay: 1.48s; fill: #f5cf86; }
+
+    .pop-seed.s2 {
+      animation-delay: 0.38s;
+      fill: #f2a65a;
+    }
+
+    .pop-seed.s3 {
+      animation-delay: 0.76s;
+      fill: #ffe8b8;
+    }
+
+    .pop-seed.s4 {
+      animation-delay: 1.12s;
+      fill: #e87d44;
+    }
+
+    .pop-seed.s5 {
+      animation-delay: 1.48s;
+      fill: #f5cf86;
+    }
 
     @keyframes seedPop {
-      0%, 100% { transform: translateY(0) scale(1); opacity: 0.9; }
-      30% { transform: translateY(-18px) scale(1.25); opacity: 1; }
-      55% { transform: translateY(-6px) scale(0.95); opacity: 0.65; }
-      75% { transform: translateY(-12px) scale(1.1); opacity: 0.95; }
+
+      0%,
+      100% {
+        transform: translateY(0) scale(1);
+        opacity: 0.9;
+      }
+
+      30% {
+        transform: translateY(-18px) scale(1.25);
+        opacity: 1;
+      }
+
+      55% {
+        transform: translateY(-6px) scale(0.95);
+        opacity: 0.65;
+      }
+
+      75% {
+        transform: translateY(-12px) scale(1.1);
+        opacity: 0.95;
+      }
     }
 
     .stove-flame {
       transform-origin: bottom center;
       animation: flamePulse 0.85s ease-in-out infinite alternate;
     }
+
     @keyframes flamePulse {
-      from { transform: scaleY(0.88); opacity: 0.72; }
-      to { transform: scaleY(1.12); opacity: 1; }
+      from {
+        transform: scaleY(0.88);
+        opacity: 0.72;
+      }
+
+      to {
+        transform: scaleY(1.12);
+        opacity: 1;
+      }
     }
 
     /* Mystery 2 Ember-Spine Scroll Riddle Timeline */
@@ -2004,8 +2275,15 @@
     }
 
     @keyframes pillowBreath {
-      0%, 100% { transform: translateY(0) scaleY(1); }
-      50% { transform: translateY(-4px) scaleY(1.03); }
+
+      0%,
+      100% {
+        transform: translateY(0) scaleY(1);
+      }
+
+      50% {
+        transform: translateY(-4px) scaleY(1.03);
+      }
     }
 
     .zzz-text {
@@ -2014,25 +2292,57 @@
       opacity: 0;
       animation: zzzDrift 3.8s ease-in-out infinite;
     }
-    .zzz-text.z2 { animation-delay: 1.2s; fill: var(--accent-gold); }
-    .zzz-text.z3 { animation-delay: 2.4s; fill: #e6dcff; }
+
+    .zzz-text.z2 {
+      animation-delay: 1.2s;
+      fill: var(--accent-gold);
+    }
+
+    .zzz-text.z3 {
+      animation-delay: 2.4s;
+      fill: #e6dcff;
+    }
 
     @keyframes zzzDrift {
-      0% { transform: translate(0, 8px) scale(0.75); opacity: 0; }
-      30% { opacity: 0.9; }
-      100% { transform: translate(16px, -24px) scale(1.15); opacity: 0; }
+      0% {
+        transform: translate(0, 8px) scale(0.75);
+        opacity: 0;
+      }
+
+      30% {
+        opacity: 0.9;
+      }
+
+      100% {
+        transform: translate(16px, -24px) scale(1.15);
+        opacity: 0;
+      }
     }
 
     .twinkle-star {
       fill: #ffe8b8;
       animation: starTwinkle 2.6s ease-in-out infinite alternate;
     }
-    .twinkle-star.st2 { animation-delay: 0.8s; fill: #d7cbff; }
-    .twinkle-star.st3 { animation-delay: 1.6s; }
+
+    .twinkle-star.st2 {
+      animation-delay: 0.8s;
+      fill: #d7cbff;
+    }
+
+    .twinkle-star.st3 {
+      animation-delay: 1.6s;
+    }
 
     @keyframes starTwinkle {
-      from { opacity: 0.25; transform: scale(0.8); }
-      to { opacity: 1; transform: scale(1.2); }
+      from {
+        opacity: 0.25;
+        transform: scale(0.8);
+      }
+
+      to {
+        opacity: 1;
+        transform: scale(1.2);
+      }
     }
 
     /* Mystery 2 Verification Stage */
@@ -2064,11 +2374,259 @@
       background: linear-gradient(90deg, #e87d44, var(--accent-gold), #a792e8, #ffffff);
     }
 
+    /* =====================================================================
+       MYSTERY 3 THEME — Molecular Night & Antique Library (Mobile-First)
+       ===================================================================== */
+    body.mystery-three-mode {
+      --bg-void: #040912;
+      --bg-plum: #0a1828;
+      --bg-velvet: #141c2c;
+      --border-eerie: rgba(94, 214, 232, 0.24);
+      --border-accent: rgba(245, 207, 134, 0.45);
+      background:
+        radial-gradient(ellipse 75% 48% at 50% 4%, rgba(34, 178, 214, 0.22), transparent 65%),
+        radial-gradient(ellipse 65% 45% at 18% 72%, rgba(214, 158, 66, 0.16), transparent 68%),
+        radial-gradient(ellipse 60% 45% at 85% 84%, rgba(86, 114, 204, 0.16), transparent 68%),
+        linear-gradient(180deg, #040912 0%, #091726 52%, #0e101c 100%);
+    }
+
+    body.mystery-three-mode .mist-layer {
+      opacity: 0.26;
+      background:
+        radial-gradient(ellipse 45% 28% at 22% 25%, rgba(72, 202, 228, 0.22), transparent 70%),
+        radial-gradient(ellipse 42% 26% at 78% 68%, rgba(245, 207, 134, 0.18), transparent 70%),
+        radial-gradient(ellipse 35% 20% at 50% 90%, rgba(144, 224, 239, 0.16), transparent 70%);
+    }
+
+    body.mystery-three-mode .scroll-thread {
+      background: linear-gradient(90deg, transparent, #48cae4, var(--accent-gold), #a8dadc);
+      box-shadow: 0 0 12px rgba(72, 202, 228, 0.6);
+    }
+
+    .mystery-three-flow {
+      width: 100%;
+      max-width: 54rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2.2rem;
+    }
+
+    .m3-badge {
+      padding: 0.36rem 1rem;
+      border-radius: 999px;
+      font-size: 0.7rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      border: 1px solid rgba(72, 202, 228, 0.42);
+      background: rgba(8, 28, 44, 0.65);
+      color: #ade8f4;
+      backdrop-filter: blur(6px);
+    }
+
+    .m3-stage {
+      width: 100%;
+      max-width: 44rem;
+      padding: 1.5rem 0.5rem;
+      text-align: center;
+      animation: fadeUp 0.8s var(--ease-out-expo) both;
+    }
+
+    .m3-section-tag {
+      font-size: 0.72rem;
+      letter-spacing: 0.26em;
+      text-transform: uppercase;
+      color: #72d6e8;
+      margin-bottom: 0.65rem;
+      display: block;
+    }
+
+    .m3-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.48rem, 6vw, 2.7rem);
+      line-height: 1.24;
+      color: #f0faff;
+      text-shadow: 0 0 28px rgba(72, 202, 228, 0.38);
+      margin-bottom: 1rem;
+    }
+
+    .m3-question {
+      font-family: var(--font-serif);
+      font-size: clamp(1.24rem, 4.8vw, 1.82rem);
+      line-height: 1.55;
+      color: #ffe8b8;
+      max-width: 34rem;
+      margin: 0.8rem auto 1.4rem;
+    }
+
+    .molecule-svg {
+      width: min(210px, 60vw);
+      height: auto;
+      margin: 0.6rem auto 1rem;
+      display: block;
+      filter: drop-shadow(0 0 22px rgba(72, 202, 228, 0.38));
+      animation: moleculeFloat 4.4s ease-in-out infinite alternate;
+    }
+
+    @keyframes moleculeFloat {
+      from {
+        transform: translateY(0) rotate(-3deg);
+      }
+
+      to {
+        transform: translateY(-10px) rotate(3deg);
+      }
+    }
+
+    .m3-math-inputs {
+      display: flex;
+      justify-content: center;
+      gap: 0.65rem;
+      margin: 1.25rem 0 1.35rem;
+    }
+
+    .m3-digit-box {
+      border-bottom-color: rgba(72, 202, 228, 0.55) !important;
+      background: linear-gradient(180deg, rgba(10, 42, 66, 0.16), rgba(10, 42, 66, 0.45)) !important;
+      color: #ade8f4 !important;
+    }
+
+    .m3-digit-box:focus {
+      border-bottom-color: var(--accent-gold) !important;
+      box-shadow: 0 12px 24px -10px rgba(72, 202, 228, 0.45) !important;
+    }
+
+    .m3-digit-box.verified {
+      border-bottom-color: #52b788 !important;
+      color: #b7e4c7 !important;
+    }
+
+    /* Funny help link revealed after 2 wrong attempts */
+    .m3-help-box {
+      margin: 1.4rem auto 0;
+      padding: 1.15rem 1.2rem;
+      max-width: 26rem;
+      border-radius: 14px;
+      border: 1px dashed rgba(245, 207, 134, 0.55);
+      background: rgba(245, 207, 134, 0.07);
+      animation: alertPartyPop 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+    }
+
+    .m3-help-text {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 1.12rem;
+      color: #ffe8b8;
+      margin-bottom: 0.9rem;
+      line-height: 1.5;
+    }
+
+    .m3-help-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      min-height: 46px;
+      width: 100%;
+      padding: 0.75rem 1.2rem;
+      border-radius: 999px;
+      border: 1px solid rgba(72, 202, 228, 0.65);
+      background: rgba(14, 52, 76, 0.68);
+      color: #caf0f8;
+      text-decoration: none;
+      font-family: var(--font-sans);
+      font-size: 0.8rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+    }
+
+    .m3-help-link:hover {
+      background: rgba(28, 92, 128, 0.8);
+      box-shadow: 0 0 22px rgba(72, 202, 228, 0.45);
+      transform: translateY(-2px);
+    }
+
+    /* Part B: Open Antique Book Reveal */
+    .book-svg {
+      width: min(240px, 68vw);
+      height: auto;
+      margin: 0.6rem auto 1.2rem;
+      display: block;
+      filter: drop-shadow(0 16px 32px rgba(245, 207, 134, 0.2));
+    }
+
+    .book-page-turn {
+      transform-origin: 120px 88px;
+      animation: pageFlutter 3.8s ease-in-out infinite;
+    }
+
+    @keyframes pageFlutter {
+
+      0%,
+      100% {
+        transform: scaleX(1);
+        opacity: 0.9;
+      }
+
+      50% {
+        transform: scaleX(0.35);
+        opacity: 0.55;
+      }
+    }
+
+    .m3-book-lines {
+      display: flex;
+      flex-direction: column;
+      gap: 0.95rem;
+      max-width: 34rem;
+      margin: 0 auto 2rem;
+      text-align: center;
+    }
+
+    .m3-book-line {
+      font-family: var(--font-serif);
+      font-size: clamp(1.18rem, 4.4vw, 1.56rem);
+      line-height: 1.55;
+      color: #e6f4f9;
+    }
+
+    .m3-book-line.highlight {
+      color: var(--accent-gold);
+      font-weight: 600;
+      text-shadow: 0 0 18px rgba(245, 207, 134, 0.35);
+    }
+
+    .m3-divider {
+      width: min(180px, 48vw);
+      height: 1px;
+      margin: 1rem auto 2rem;
+      background: linear-gradient(90deg, transparent, #48cae4, var(--accent-gold), transparent);
+    }
+
+    #m3-scan-fill {
+      background: linear-gradient(90deg, #48cae4, var(--accent-gold), #52b788, #ffffff);
+    }
+
     @media (max-width: 420px) {
-      .digit-inputs { gap: 0.55rem; }
-      .digit-box { width: 2.85rem; height: 3.45rem; font-size: 1.55rem; }
-      .m1-quote-text { font-size: 1.38rem; }
-      .m2-title { font-size: 1.7rem; }
+      .digit-inputs {
+        gap: 0.55rem;
+      }
+
+      .digit-box {
+        width: 2.85rem;
+        height: 3.45rem;
+        font-size: 1.55rem;
+      }
+
+      .m1-quote-text {
+        font-size: 1.38rem;
+      }
+
+      .m2-title {
+        font-size: 1.7rem;
+      }
     }
 
     /* =====================================================================
@@ -2087,17 +2645,18 @@
       touch-action: manipulation;
     }
 
-    h1, h2, h3, p, blockquote {
+    h1,
+    h2,
+    h3,
+    p,
+    blockquote {
       overflow-wrap: break-word;
     }
 
     /* Safe-area aware top bar */
     .top-bar {
       padding:
-        max(0.85rem, env(safe-area-inset-top))
-        max(0.95rem, env(safe-area-inset-right))
-        0.65rem
-        max(0.95rem, env(safe-area-inset-left));
+        max(0.85rem, env(safe-area-inset-top)) max(0.95rem, env(safe-area-inset-right)) 0.65rem max(0.95rem, env(safe-area-inset-left));
       gap: 0.75rem;
     }
 
@@ -2136,10 +2695,7 @@
     .hero {
       min-height: 100dvh;
       padding:
-        calc(5rem + env(safe-area-inset-top))
-        max(1rem, env(safe-area-inset-right))
-        3.25rem
-        max(1rem, env(safe-area-inset-left));
+        calc(5rem + env(safe-area-inset-top)) max(1rem, env(safe-area-inset-right)) 3.25rem max(1rem, env(safe-area-inset-left));
     }
 
     .hero-title {
@@ -2188,10 +2744,7 @@
     .challenge-view {
       min-height: 100dvh;
       padding:
-        calc(4.6rem + env(safe-area-inset-top))
-        max(0.95rem, env(safe-area-inset-right))
-        calc(3.5rem + env(safe-area-inset-bottom))
-        max(0.95rem, env(safe-area-inset-left));
+        calc(4.6rem + env(safe-area-inset-top)) max(0.95rem, env(safe-area-inset-right)) calc(3.5rem + env(safe-area-inset-bottom)) max(0.95rem, env(safe-area-inset-left));
     }
 
     .m1-hero,
@@ -2265,10 +2818,7 @@
     /* Safe-area aware Alert Modal */
     .scan-alert-overlay {
       padding:
-        max(1rem, env(safe-area-inset-top))
-        max(0.9rem, env(safe-area-inset-right))
-        max(1rem, env(safe-area-inset-bottom))
-        max(0.9rem, env(safe-area-inset-left));
+        max(1rem, env(safe-area-inset-top)) max(0.9rem, env(safe-area-inset-right)) max(1rem, env(safe-area-inset-bottom)) max(0.9rem, env(safe-area-inset-left));
     }
 
     .scan-alert-box {
@@ -2282,23 +2832,27 @@
     .wish-view {
       min-height: 100dvh;
       padding:
-        calc(4.6rem + env(safe-area-inset-top))
-        max(2rem, env(safe-area-inset-right))
-        calc(3rem + env(safe-area-inset-bottom))
-        max(2rem, env(safe-area-inset-left));
+        calc(4.6rem + env(safe-area-inset-top)) max(2rem, env(safe-area-inset-right)) calc(3rem + env(safe-area-inset-bottom)) max(2rem, env(safe-area-inset-left));
     }
 
     .side-decor {
       width: 24px;
       padding: 4.5rem 0 2.5rem;
     }
-    .side-decor.left { left: max(0.15rem, env(safe-area-inset-left)); }
-    .side-decor.right { right: max(0.15rem, env(safe-area-inset-right)); }
+
+    .side-decor.left {
+      left: max(0.15rem, env(safe-area-inset-left));
+    }
+
+    .side-decor.right {
+      right: max(0.15rem, env(safe-area-inset-right));
+    }
 
     .decor-bulb {
       width: 10px;
       height: 10px;
     }
+
     .decor-bulb.marigold {
       width: 14px;
       height: 14px;
@@ -2399,13 +2953,20 @@
       .side-decor {
         width: 56px;
       }
-      .side-decor.left { left: 0.45rem; }
-      .side-decor.right { right: 0.45rem; }
+
+      .side-decor.left {
+        left: 0.45rem;
+      }
+
+      .side-decor.right {
+        right: 0.45rem;
+      }
 
       .decor-bulb {
         width: 14px;
         height: 14px;
       }
+
       .decor-bulb.marigold {
         width: 22px;
         height: 22px;
@@ -2425,13 +2986,20 @@
       .side-decor {
         width: 88px;
       }
-      .side-decor.left { left: 1rem; }
-      .side-decor.right { right: 1rem; }
+
+      .side-decor.left {
+        left: 1rem;
+      }
+
+      .side-decor.right {
+        right: 1rem;
+      }
 
       .decor-bulb {
         width: 17px;
         height: 17px;
       }
+
       .decor-bulb.marigold {
         width: 25px;
         height: 25px;
@@ -2497,8 +3065,13 @@
       transition: opacity 0.18s ease;
     }
 
-    .bulb-room-glow.on { opacity: 1; }
-    .bulb-room-glow.dim { opacity: 0.28; }
+    .bulb-room-glow.on {
+      opacity: 1;
+    }
+
+    .bulb-room-glow.dim {
+      opacity: 0.28;
+    }
 
     /* Side Decorative Garlands (left & right fairy-light marigold strings) */
     .side-decor {
@@ -2518,8 +3091,13 @@
       padding: 3.5rem 0 2rem;
     }
 
-    .side-decor.left { left: 0.35rem; }
-    .side-decor.right { right: 0.35rem; }
+    .side-decor.left {
+      left: 0.35rem;
+    }
+
+    .side-decor.right {
+      right: 0.35rem;
+    }
 
     .side-decor.visible {
       opacity: 1;
@@ -2568,13 +3146,25 @@
     }
 
     @keyframes decorTwinkle {
-      from { opacity: 0.48; transform: scale(0.86); }
-      to { opacity: 1; transform: scale(1.16); }
+      from {
+        opacity: 0.48;
+        transform: scale(0.86);
+      }
+
+      to {
+        opacity: 1;
+        transform: scale(1.16);
+      }
     }
 
     @keyframes decorSway {
-      from { transform: translateX(-5px) rotate(-8deg); }
-      to { transform: translateX(5px) rotate(8deg); }
+      from {
+        transform: translateX(-5px) rotate(-8deg);
+      }
+
+      to {
+        transform: translateX(5px) rotate(8deg);
+      }
     }
 
     /* Stage 1: Indian Home Doorstep */
@@ -2601,18 +3191,36 @@
       transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
       transform-box: fill-box;
     }
-    .home-door-leaf.left { transform-origin: left center; }
-    .home-door-leaf.right { transform-origin: right center; }
-    .home-svg.door-open .home-door-leaf.left { transform: scaleX(0.18); }
-    .home-svg.door-open .home-door-leaf.right { transform: scaleX(0.18); }
+
+    .home-door-leaf.left {
+      transform-origin: left center;
+    }
+
+    .home-door-leaf.right {
+      transform-origin: right center;
+    }
+
+    .home-svg.door-open .home-door-leaf.left {
+      transform: scaleX(0.18);
+    }
+
+    .home-svg.door-open .home-door-leaf.right {
+      transform: scaleX(0.18);
+    }
 
     .home-lantern {
       animation: lanternBob 3.2s ease-in-out infinite alternate;
       transform-origin: top center;
     }
+
     @keyframes lanternBob {
-      from { transform: rotate(-4deg); }
-      to { transform: rotate(4deg); }
+      from {
+        transform: rotate(-4deg);
+      }
+
+      to {
+        transform: rotate(4deg);
+      }
     }
 
     .wish-fun-eyebrow {
@@ -2669,6 +3277,7 @@
       background: radial-gradient(circle at 35% 35%, #d6cec0, #7d7364);
       box-shadow: inset 0 0 2px rgba(0, 0, 0, 0.6);
     }
+
     .plate-screw::after {
       content: "";
       position: absolute;
@@ -2679,10 +3288,26 @@
       background: rgba(40, 34, 26, 0.65);
       transform: rotate(35deg);
     }
-    .plate-screw.tl { top: 10px; left: 10px; }
-    .plate-screw.tr { top: 10px; right: 10px; }
-    .plate-screw.bl { bottom: 10px; left: 10px; }
-    .plate-screw.br { bottom: 10px; right: 10px; }
+
+    .plate-screw.tl {
+      top: 10px;
+      left: 10px;
+    }
+
+    .plate-screw.tr {
+      top: 10px;
+      right: 10px;
+    }
+
+    .plate-screw.bl {
+      bottom: 10px;
+      left: 10px;
+    }
+
+    .plate-screw.br {
+      bottom: 10px;
+      right: 10px;
+    }
 
     .switch-led {
       width: 10px;
@@ -2692,6 +3317,7 @@
       box-shadow: 0 0 8px rgba(220, 47, 2, 0.85);
       transition: background 0.25s ease, box-shadow 0.25s ease;
     }
+
     .switch-led.on {
       background: #38b000;
       box-shadow: 0 0 12px rgba(56, 176, 0, 0.95);
@@ -2757,8 +3383,13 @@
     }
 
     @keyframes bulbSwing {
-      from { transform: rotate(-2.5deg); }
-      to { transform: rotate(2.5deg); }
+      from {
+        transform: rotate(-2.5deg);
+      }
+
+      to {
+        transform: rotate(2.5deg);
+      }
     }
 
     .bulb-cord {
@@ -2779,6 +3410,7 @@
       fill: #3d3834;
       fill-opacity: 0.65;
     }
+
     .gundu-bulb-svg.bulb-off .bulb-filament {
       stroke: #6e645b;
     }
@@ -2786,23 +3418,26 @@
     .gundu-bulb-svg.bulb-dim {
       filter: drop-shadow(0 0 18px rgba(245, 178, 72, 0.55));
     }
+
     .gundu-bulb-svg.bulb-dim .bulb-glass {
       fill: #d8973c;
       fill-opacity: 0.72;
     }
+
     .gundu-bulb-svg.bulb-dim .bulb-filament {
       stroke: #fff0b8;
     }
 
     .gundu-bulb-svg.bulb-on {
       filter:
-        drop-shadow(0 0 28px rgba(255, 214, 102, 0.95))
-        drop-shadow(0 0 68px rgba(245, 178, 72, 0.72));
+        drop-shadow(0 0 28px rgba(255, 214, 102, 0.95)) drop-shadow(0 0 68px rgba(245, 178, 72, 0.72));
     }
+
     .gundu-bulb-svg.bulb-on .bulb-glass {
       fill: #ffe699;
       fill-opacity: 0.96;
     }
+
     .gundu-bulb-svg.bulb-on .bulb-filament {
       stroke: #ffffff;
     }
@@ -2834,8 +3469,17 @@
     }
 
     @keyframes revealBloom {
-      from { opacity: 0; transform: translateY(28px) scale(0.95); filter: blur(6px); }
-      to { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
+      from {
+        opacity: 0;
+        transform: translateY(28px) scale(0.95);
+        filter: blur(6px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+        filter: blur(0);
+      }
     }
 
     .wish-corner {
@@ -2847,10 +3491,38 @@
       border-width: 0;
       pointer-events: none;
     }
-    .wish-corner.tl { top: 14px; left: 14px; border-top-width: 1.5px; border-left-width: 1.5px; border-top-left-radius: 6px; }
-    .wish-corner.tr { top: 14px; right: 14px; border-top-width: 1.5px; border-right-width: 1.5px; border-top-right-radius: 6px; }
-    .wish-corner.bl { bottom: 14px; left: 14px; border-bottom-width: 1.5px; border-left-width: 1.5px; border-bottom-left-radius: 6px; }
-    .wish-corner.br { bottom: 14px; right: 14px; border-bottom-width: 1.5px; border-right-width: 1.5px; border-bottom-right-radius: 6px; }
+
+    .wish-corner.tl {
+      top: 14px;
+      left: 14px;
+      border-top-width: 1.5px;
+      border-left-width: 1.5px;
+      border-top-left-radius: 6px;
+    }
+
+    .wish-corner.tr {
+      top: 14px;
+      right: 14px;
+      border-top-width: 1.5px;
+      border-right-width: 1.5px;
+      border-top-right-radius: 6px;
+    }
+
+    .wish-corner.bl {
+      bottom: 14px;
+      left: 14px;
+      border-bottom-width: 1.5px;
+      border-left-width: 1.5px;
+      border-bottom-left-radius: 6px;
+    }
+
+    .wish-corner.br {
+      bottom: 14px;
+      right: 14px;
+      border-bottom-width: 1.5px;
+      border-right-width: 1.5px;
+      border-bottom-right-radius: 6px;
+    }
 
     .wish-eyebrow {
       font-size: 0.74rem;
@@ -2875,7 +3547,9 @@
     }
 
     @keyframes goldShimmer {
-      to { background-position: 220% center; }
+      to {
+        background-position: 220% center;
+      }
     }
 
     .wish-divider {
@@ -2886,13 +3560,21 @@
     }
 
     .wish-description {
-      font-family: var(--font-serif);
-      font-size: clamp(1.2rem, 2.5vw, 1.55rem);
-      line-height: 1.75;
-      color: #f0e8f4;
+      font-family: "Noto Serif Tamil", var(--font-serif);
+      font-size: clamp(0.98rem, 3.8vw, 1.24rem);
+      line-height: 1.9;
+      color: #f4ecf7;
       max-width: 36rem;
       margin: 0 auto 1.6rem;
       white-space: pre-line;
+      text-align: center;
+    }
+
+    .wish-description strong {
+      color: var(--accent-gold);
+      font-weight: 700;
+      font-size: 1.12em;
+      display: inline-block;
     }
 
     .wish-signoff {
@@ -2956,30 +3638,63 @@
     }
 
     @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(22px); }
-      to { opacity: 1; transform: translateY(0); }
+      from {
+        opacity: 0;
+        transform: translateY(22px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
     }
 
     @keyframes fadeDown {
-      from { opacity: 0; transform: translateY(-14px); }
-      to { opacity: 1; transform: translateY(0); }
+      from {
+        opacity: 0;
+        transform: translateY(-14px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
     }
 
     /* Reduced motion accessibility */
     @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after {
+
+      *,
+      *::before,
+      *::after {
         animation-duration: 0.01ms !important;
         animation-iteration-count: 1 !important;
         transition-duration: 0.01ms !important;
         scroll-behavior: auto !important;
       }
-      .combine-part { transform: none !important; opacity: 1 !important; }
-      .scroll-lit-text .word { opacity: 1 !important; filter: none !important; }
-      .guidance-card { opacity: 1 !important; transform: none !important; }
-      .curtain-panel { display: none; }
+
+      .combine-part {
+        transform: none !important;
+        opacity: 1 !important;
+      }
+
+      .scroll-lit-text .word {
+        opacity: 1 !important;
+        filter: none !important;
+      }
+
+      .guidance-card {
+        opacity: 1 !important;
+        transform: none !important;
+      }
+
+      .curtain-panel {
+        display: none;
+      }
     }
   </style>
 </head>
+
 <body>
   <!-- Ambient Atmosphere -->
   <div class="mist-layer" aria-hidden="true"></div>
@@ -2990,51 +3705,52 @@
   <!-- Subtle Botanical / Forest Silhouettes for Mystery 1 -->
   <div class="nature-frame" aria-hidden="true">
     <svg class="vine tl" viewBox="0 0 220 220" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <path d="M-4 8C42 22 68 62 110 78C144 91 174 84 206 112" stroke="#1b4332" stroke-width="4" stroke-linecap="round"/>
-      <path d="M10 -2C20 44 12 88 38 130C54 156 50 186 68 212" stroke="#1b4332" stroke-width="3.5" stroke-linecap="round"/>
-      <ellipse cx="48" cy="34" rx="18" ry="8" transform="rotate(28 48 34)" fill="#2d6a4f"/>
-      <ellipse cx="86" cy="54" rx="20" ry="8" transform="rotate(-20 86 54)" fill="#1b4332"/>
-      <ellipse cx="122" cy="84" rx="18" ry="7" transform="rotate(34 122 84)" fill="#2d6a4f"/>
-      <ellipse cx="164" cy="96" rx="16" ry="7" transform="rotate(-28 164 96)" fill="#40916c"/>
-      <ellipse cx="26" cy="76" rx="19" ry="8" transform="rotate(64 26 76)" fill="#2d6a4f"/>
-      <ellipse cx="42" cy="128" rx="17" ry="7" transform="rotate(14 42 128)" fill="#1b4332"/>
-      <ellipse cx="56" cy="166" rx="16" ry="6.5" transform="rotate(56 56 166)" fill="#2d6a4f"/>
+      <path d="M-4 8C42 22 68 62 110 78C144 91 174 84 206 112" stroke="#1b4332" stroke-width="4"
+        stroke-linecap="round" />
+      <path d="M10 -2C20 44 12 88 38 130C54 156 50 186 68 212" stroke="#1b4332" stroke-width="3.5"
+        stroke-linecap="round" />
+      <ellipse cx="48" cy="34" rx="18" ry="8" transform="rotate(28 48 34)" fill="#2d6a4f" />
+      <ellipse cx="86" cy="54" rx="20" ry="8" transform="rotate(-20 86 54)" fill="#1b4332" />
+      <ellipse cx="122" cy="84" rx="18" ry="7" transform="rotate(34 122 84)" fill="#2d6a4f" />
+      <ellipse cx="164" cy="96" rx="16" ry="7" transform="rotate(-28 164 96)" fill="#40916c" />
+      <ellipse cx="26" cy="76" rx="19" ry="8" transform="rotate(64 26 76)" fill="#2d6a4f" />
+      <ellipse cx="42" cy="128" rx="17" ry="7" transform="rotate(14 42 128)" fill="#1b4332" />
+      <ellipse cx="56" cy="166" rx="16" ry="6.5" transform="rotate(56 56 166)" fill="#2d6a4f" />
     </svg>
     <svg class="vine tr" viewBox="0 0 220 220" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <path d="M-4 8C42 22 68 62 110 78C144 91 174 84 206 112" stroke="#1b4332" stroke-width="4" stroke-linecap="round"/>
-      <path d="M10 -2C20 44 12 88 38 130C54 156 50 186 68 212" stroke="#1b4332" stroke-width="3.5" stroke-linecap="round"/>
-      <ellipse cx="48" cy="34" rx="18" ry="8" transform="rotate(28 48 34)" fill="#2d6a4f"/>
-      <ellipse cx="86" cy="54" rx="20" ry="8" transform="rotate(-20 86 54)" fill="#1b4332"/>
-      <ellipse cx="122" cy="84" rx="18" ry="7" transform="rotate(34 122 84)" fill="#2d6a4f"/>
-      <ellipse cx="164" cy="96" rx="16" ry="7" transform="rotate(-28 164 96)" fill="#40916c"/>
-      <ellipse cx="26" cy="76" rx="19" ry="8" transform="rotate(64 26 76)" fill="#2d6a4f"/>
+      <path d="M-4 8C42 22 68 62 110 78C144 91 174 84 206 112" stroke="#1b4332" stroke-width="4"
+        stroke-linecap="round" />
+      <path d="M10 -2C20 44 12 88 38 130C54 156 50 186 68 212" stroke="#1b4332" stroke-width="3.5"
+        stroke-linecap="round" />
+      <ellipse cx="48" cy="34" rx="18" ry="8" transform="rotate(28 48 34)" fill="#2d6a4f" />
+      <ellipse cx="86" cy="54" rx="20" ry="8" transform="rotate(-20 86 54)" fill="#1b4332" />
+      <ellipse cx="122" cy="84" rx="18" ry="7" transform="rotate(34 122 84)" fill="#2d6a4f" />
+      <ellipse cx="164" cy="96" rx="16" ry="7" transform="rotate(-28 164 96)" fill="#40916c" />
+      <ellipse cx="26" cy="76" rx="19" ry="8" transform="rotate(64 26 76)" fill="#2d6a4f" />
     </svg>
     <svg class="vine bl" viewBox="0 0 220 220" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <path d="M-4 8C42 22 68 62 110 78C144 91 174 84 206 112" stroke="#1b4332" stroke-width="4" stroke-linecap="round"/>
-      <ellipse cx="48" cy="34" rx="18" ry="8" transform="rotate(28 48 34)" fill="#2d6a4f"/>
-      <ellipse cx="96" cy="68" rx="19" ry="8" transform="rotate(-22 96 68)" fill="#1b4332"/>
-      <ellipse cx="144" cy="88" rx="17" ry="7" transform="rotate(30 144 88)" fill="#40916c"/>
+      <path d="M-4 8C42 22 68 62 110 78C144 91 174 84 206 112" stroke="#1b4332" stroke-width="4"
+        stroke-linecap="round" />
+      <ellipse cx="48" cy="34" rx="18" ry="8" transform="rotate(28 48 34)" fill="#2d6a4f" />
+      <ellipse cx="96" cy="68" rx="19" ry="8" transform="rotate(-22 96 68)" fill="#1b4332" />
+      <ellipse cx="144" cy="88" rx="17" ry="7" transform="rotate(30 144 88)" fill="#40916c" />
     </svg>
     <svg class="vine br" viewBox="0 0 220 220" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <path d="M-4 8C42 22 68 62 110 78C144 91 174 84 206 112" stroke="#1b4332" stroke-width="4" stroke-linecap="round"/>
-      <ellipse cx="48" cy="34" rx="18" ry="8" transform="rotate(28 48 34)" fill="#2d6a4f"/>
-      <ellipse cx="96" cy="68" rx="19" ry="8" transform="rotate(-22 96 68)" fill="#1b4332"/>
-      <ellipse cx="144" cy="88" rx="17" ry="7" transform="rotate(30 144 88)" fill="#40916c"/>
+      <path d="M-4 8C42 22 68 62 110 78C144 91 174 84 206 112" stroke="#1b4332" stroke-width="4"
+        stroke-linecap="round" />
+      <ellipse cx="48" cy="34" rx="18" ry="8" transform="rotate(28 48 34)" fill="#2d6a4f" />
+      <ellipse cx="96" cy="68" rx="19" ry="8" transform="rotate(-22 96 68)" fill="#1b4332" />
+      <ellipse cx="144" cy="88" rx="17" ry="7" transform="rotate(30 144 88)" fill="#40916c" />
     </svg>
   </div>
 
   <!-- Minimal Top Bar -->
   <header class="top-bar">
     <span class="brand-mark" id="brand-mark">A Sealed Invitation</span>
-    <button
-      class="sound-toggle"
-      id="sound-toggle"
-      type="button"
-      aria-pressed="false"
-      aria-label="Toggle subtle sound effects"
-    >
+    <button class="sound-toggle" id="sound-toggle" type="button" aria-pressed="true"
+      aria-label="Toggle background music and sound effects">
       <span class="sound-dot"></span>
-      <span id="sound-label">Sound Off</span>
+      <span id="sound-label">Sound On</span>
     </button>
   </header>
 
@@ -3190,14 +3906,8 @@
             <span class="scan-corner bl" aria-hidden="true"></span>
             <span class="scan-corner br" aria-hidden="true"></span>
             <div class="barcode-laser" aria-hidden="true"></div>
-            <svg
-              id="barcode-svg"
-              class="barcode-svg"
-              viewBox="0 0 360 100"
-              preserveAspectRatio="none"
-              role="img"
-              aria-label="Barcode with last four digits hidden"
-            ></svg>
+            <svg id="barcode-svg" class="barcode-svg" viewBox="0 0 360 100" preserveAspectRatio="none" role="img"
+              aria-label="Barcode with last four digits hidden"></svg>
             <div class="barcode-digits-display" id="barcode-display" aria-live="polite">
               <span>XXXXXXXXXXXX</span>
               <span class="barcode-slot" data-slot="0">_</span>
@@ -3218,13 +3928,15 @@
           <h2 class="m1-stage-title">Follow the Trail of Frost</h2>
           <div class="clue-timeline" id="clue-timeline">
             <div class="clue-spine-fill" id="clue-spine-fill" aria-hidden="true"></div>
-            <p class="clue-step">Matter exists in different states: solid, liquid and gas.</p>
-            <p class="clue-step">I am looking for a place where thermal energy is continuously removed.</p>
-            <p class="clue-step">Find the appliance that slows down food spoilage through low-temperature storage.</p>
-            <p class="clue-step">Now think about the region where liquid water reaches its freezing point and becomes solid.</p>
-            <p class="clue-step emphasis">A few sweet compounds are waiting there.</p>
-            <p class="clue-step">Identify one, inspect its barcode, and retrieve the last four digits.</p>
-            <p class="clue-step final">They are your next access code.</p>
+            <p class="clue-step">Matter-ku three different states irukku – Solid, Liquid &amp; Gas.</p>
+            <p class="clue-step">Naan thedura idam, continuous-ah thermal energy-ah remove pannitu irukkum.</p>
+            <p class="clue-step">Food spoil aagama, low temperature-la preserve pannura oru appliance-ah kandupidikanum.
+            </p>
+            <p class="clue-step">Adhula water liquid state-lendhu solid state-ku maarura oru particular area irukku.</p>
+            <p class="clue-step emphasis">Anga oru sila sweet specimens unakkaga wait pannitu irukku!</p>
+            <p class="clue-step">Edhavadhu oru chocolate-ah select panni, adhodu barcode-ah inspect pannu.</p>
+            <p class="clue-step">Barcode-oda last 4 digits dhaan un next access code!</p>
+            <p class="clue-step final">Think scientifically, act like a detective. 😉</p>
           </div>
         </div>
 
@@ -3238,14 +3950,20 @@
 
           <form id="m1-form" autocomplete="off" novalidate>
             <div class="digit-inputs" role="group" aria-label="Last 4 barcode digits">
-              <input class="digit-box" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="1" aria-label="Digit 1" data-digit="0" />
-              <input class="digit-box" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="1" aria-label="Digit 2" data-digit="1" />
-              <input class="digit-box" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="1" aria-label="Digit 3" data-digit="2" />
-              <input class="digit-box" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="1" aria-label="Digit 4" data-digit="3" />
+              <input class="digit-box" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="1"
+                aria-label="Digit 1" data-digit="0" />
+              <input class="digit-box" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="1"
+                aria-label="Digit 2" data-digit="1" />
+              <input class="digit-box" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="1"
+                aria-label="Digit 3" data-digit="2" />
+              <input class="digit-box" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="1"
+                aria-label="Digit 4" data-digit="3" />
             </div>
 
             <div class="scan-status-bar" id="scan-status-bar" aria-live="polite">
-              <div class="scan-track"><div class="scan-fill" id="scan-fill"></div></div>
+              <div class="scan-track">
+                <div class="scan-fill" id="scan-fill"></div>
+              </div>
               <span class="scan-status-label" id="scan-status-label">Initializing scanner…</span>
             </div>
 
@@ -3272,11 +3990,13 @@
             </div>
             <h1 class="m2-title">A Quiet Spark<br />in the Shadows</h1>
             <p class="m2-subtitle">
-              When the night grows warm and something tiny begins to crackle, listen closely — the next secret hides inside the chatter.
+              When the night grows warm and something tiny begins to crackle, listen closely — the next secret hides
+              inside the chatter.
             </p>
 
             <!-- Abstract Animated Kitchen Vessel & Rising Steam / Sizzling Dots -->
-            <svg class="kitchen-scene" viewBox="0 0 280 170" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <svg class="kitchen-scene" viewBox="0 0 280 170" fill="none" xmlns="http://www.w3.org/2000/svg"
+              aria-hidden="true">
               <!-- Rising aroma steam wisps -->
               <path class="steam-wisp" d="M108 78C98 60 118 46 108 26" />
               <path class="steam-wisp w2" d="M140 72C130 52 152 38 140 16" />
@@ -3288,20 +4008,25 @@
               <circle class="pop-seed s4" cx="164" cy="79" r="2.6" />
               <circle class="pop-seed s5" cx="122" cy="92" r="2.4" />
               <!-- Skillet / vessel body -->
-              <path d="M74 96H206C203 122 184 138 140 138C96 138 77 122 74 96Z" fill="url(#panGrad)" stroke="#f0b775" stroke-opacity="0.45" stroke-width="1.5"/>
-              <rect x="64" y="92" width="152" height="6" rx="3" fill="#f0b775" fill-opacity="0.35"/>
+              <path d="M74 96H206C203 122 184 138 140 138C96 138 77 122 74 96Z" fill="url(#panGrad)" stroke="#f0b775"
+                stroke-opacity="0.45" stroke-width="1.5" />
+              <rect x="64" y="92" width="152" height="6" rx="3" fill="#f0b775" fill-opacity="0.35" />
               <!-- Handle -->
-              <path d="M204 97L252 84" stroke="#c98c54" stroke-width="7" stroke-linecap="round"/>
-              <circle cx="252" cy="84" r="2.5" fill="#1b100b"/>
+              <path d="M204 97L252 84" stroke="#c98c54" stroke-width="7" stroke-linecap="round" />
+              <circle cx="252" cy="84" r="2.5" fill="#1b100b" />
               <!-- Gentle flames underneath -->
-              <path class="stove-flame" d="M112 150C112 142 120 138 120 138C120 138 128 142 128 150C128 154 112 154 112 150Z" fill="#e87d44"/>
-              <path class="stove-flame" d="M132 152C132 142 140 136 140 136C140 136 148 142 148 152C148 156 132 156 132 152Z" fill="#f5cf86"/>
-              <path class="stove-flame" d="M152 150C152 142 160 138 160 138C160 138 168 142 168 150C168 154 152 154 152 150Z" fill="#e87d44"/>
-              <line x1="88" y1="158" x2="192" y2="158" stroke="#f0b775" stroke-opacity="0.25" stroke-width="2" stroke-linecap="round"/>
+              <path class="stove-flame"
+                d="M112 150C112 142 120 138 120 138C120 138 128 142 128 150C128 154 112 154 112 150Z" fill="#e87d44" />
+              <path class="stove-flame"
+                d="M132 152C132 142 140 136 140 136C140 136 148 142 148 152C148 156 132 156 132 152Z" fill="#f5cf86" />
+              <path class="stove-flame"
+                d="M152 150C152 142 160 138 160 138C160 138 168 142 168 150C168 154 152 154 152 150Z" fill="#e87d44" />
+              <line x1="88" y1="158" x2="192" y2="158" stroke="#f0b775" stroke-opacity="0.25" stroke-width="2"
+                stroke-linecap="round" />
               <defs>
                 <linearGradient id="panGrad" x1="140" y1="96" x2="140" y2="138" gradientUnits="userSpaceOnUse">
-                  <stop stop-color="#3b2217"/>
-                  <stop offset="1" stop-color="#170c08"/>
+                  <stop stop-color="#3b2217" />
+                  <stop offset="1" stop-color="#170c08" />
                 </linearGradient>
               </defs>
             </svg>
@@ -3322,7 +4047,7 @@
             <p class="m2-step">Naan romba chinnavan... urundaiya iruppen.</p>
             <p class="m2-step">Aana samayal-la en entry irundha, en presence kandippa theriyum!</p>
             <p class="m2-step">Ennai soodaana ennaila potta, naan summa irukka maatten... padapadanu satham poduven!</p>
-            <p class="m2-step question">Enna naan?</p>
+            <p class="m2-step question">Yaar naan?</p>
             <p class="m2-step secret">Unakku thevaiyaana next secret, en kootathukulla olinjirukku!</p>
             <p class="m2-step final">Find me, Detective!</p>
           </div>
@@ -3330,29 +4055,33 @@
 
         <!-- Stage C: Dreamy Night / Sleeping Ambient Animation (no spoiler text) -->
         <div class="sleep-scene-wrap m1-reveal" id="m2-sleep-section">
-          <svg class="sleep-svg" viewBox="0 0 300 155" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <svg class="sleep-svg" viewBox="0 0 300 155" fill="none" xmlns="http://www.w3.org/2000/svg"
+            aria-hidden="true">
             <!-- Soft stars -->
-            <circle class="twinkle-star" cx="56" cy="36" r="2.2"/>
-            <circle class="twinkle-star st2" cx="238" cy="30" r="2.6"/>
-            <circle class="twinkle-star st3" cx="256" cy="68" r="1.8"/>
-            <circle class="twinkle-star st2" cx="38" cy="82" r="1.8"/>
+            <circle class="twinkle-star" cx="56" cy="36" r="2.2" />
+            <circle class="twinkle-star st2" cx="238" cy="30" r="2.6" />
+            <circle class="twinkle-star st3" cx="256" cy="68" r="1.8" />
+            <circle class="twinkle-star st2" cx="38" cy="82" r="1.8" />
             <!-- Crescent moon -->
-            <path d="M90 22C74 26 66 44 74 58C81 70 98 74 111 66C99 67 88 59 86 47C84 37 86 28 90 22Z" fill="#f5cf86" fill-opacity="0.88"/>
+            <path d="M90 22C74 26 66 44 74 58C81 70 98 74 111 66C99 67 88 59 86 47C84 37 86 28 90 22Z" fill="#f5cf86"
+              fill-opacity="0.88" />
             <!-- Floating Zzz -->
             <text class="zzz-text" x="184" y="68" font-size="14" font-weight="700">Z</text>
             <text class="zzz-text z2" x="200" y="52" font-size="18" font-weight="700">Z</text>
             <text class="zzz-text z3" x="218" y="34" font-size="22" font-weight="700">Z</text>
             <!-- Soft resting pillow / bed silhouette -->
             <g class="pillow-float">
-              <path d="M78 106C78 90 100 84 150 84C200 84 222 90 222 106C222 119 204 124 150 124C96 124 78 119 78 106Z" fill="url(#pillowGrad)" stroke="#d7cbff" stroke-opacity="0.4" stroke-width="1.5"/>
-              <path d="M104 96C124 102 176 102 196 96" stroke="#ffffff" stroke-opacity="0.22" stroke-width="1.4" stroke-linecap="round"/>
+              <path d="M78 106C78 90 100 84 150 84C200 84 222 90 222 106C222 119 204 124 150 124C96 124 78 119 78 106Z"
+                fill="url(#pillowGrad)" stroke="#d7cbff" stroke-opacity="0.4" stroke-width="1.5" />
+              <path d="M104 96C124 102 176 102 196 96" stroke="#ffffff" stroke-opacity="0.22" stroke-width="1.4"
+                stroke-linecap="round" />
             </g>
             <!-- Minimal horizon / bed frame line -->
-            <path d="M46 130H254" stroke="#a792e8" stroke-opacity="0.32" stroke-width="2.5" stroke-linecap="round"/>
+            <path d="M46 130H254" stroke="#a792e8" stroke-opacity="0.32" stroke-width="2.5" stroke-linecap="round" />
             <defs>
               <linearGradient id="pillowGrad" x1="150" y1="84" x2="150" y2="124" gradientUnits="userSpaceOnUse">
-                <stop stop-color="#3e315e"/>
-                <stop offset="1" stop-color="#1e1633"/>
+                <stop stop-color="#3e315e" />
+                <stop offset="1" stop-color="#1e1633" />
               </linearGradient>
             </defs>
           </svg>
@@ -3368,14 +4097,20 @@
 
           <form id="m2-form" autocomplete="off" novalidate>
             <div class="digit-inputs" role="group" aria-label="Mystery 2 four-digit secret code">
-              <input class="digit-box" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="1" aria-label="Code digit 1" data-m2-digit="0" />
-              <input class="digit-box" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="1" aria-label="Code digit 2" data-m2-digit="1" />
-              <input class="digit-box" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="1" aria-label="Code digit 3" data-m2-digit="2" />
-              <input class="digit-box" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="1" aria-label="Code digit 4" data-m2-digit="3" />
+              <input class="digit-box" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="1"
+                aria-label="Code digit 1" data-m2-digit="0" />
+              <input class="digit-box" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="1"
+                aria-label="Code digit 2" data-m2-digit="1" />
+              <input class="digit-box" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="1"
+                aria-label="Code digit 3" data-m2-digit="2" />
+              <input class="digit-box" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="1"
+                aria-label="Code digit 4" data-m2-digit="3" />
             </div>
 
             <div class="scan-status-bar" id="m2-scan-status-bar" aria-live="polite">
-              <div class="scan-track"><div class="scan-fill" id="m2-scan-fill"></div></div>
+              <div class="scan-track">
+                <div class="scan-fill" id="m2-scan-fill"></div>
+              </div>
               <span class="scan-status-label" id="m2-scan-status-label">Decoding sequence…</span>
             </div>
 
@@ -3384,6 +4119,153 @@
               <button class="btn-challenge" id="m2-submit-btn" type="submit">
                 <span aria-hidden="true">✦</span>
                 <span>Verify Secret Code</span>
+                <span aria-hidden="true">✦</span>
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <!-- Dedicated Mystery 3 Experience (Water Molecule → Rachkumar's Book Page 123 → 4-Digit Code) -->
+      <div id="mystery-three-flow" class="mystery-three-flow view-hidden">
+        <!-- Part A: Chemistry Multiplication Riddle -->
+        <div class="m3-stage" id="m3-part-a">
+          <div class="m1-badge-row">
+            <span class="m3-badge">Mystery 3 of <span id="m3-total-count">3</span></span>
+            <span class="m3-badge">Final Trial • Part I</span>
+          </div>
+
+          <!-- Animated H2O Water Molecule SVG -->
+          <svg class="molecule-svg" viewBox="0 0 220 140" fill="none" xmlns="http://www.w3.org/2000/svg"
+            aria-hidden="true">
+            <line x1="110" y1="54" x2="54" y2="96" stroke="#90e0ef" stroke-width="5" stroke-linecap="round" />
+            <line x1="110" y1="54" x2="166" y2="96" stroke="#90e0ef" stroke-width="5" stroke-linecap="round" />
+            <!-- Oxygen Atom -->
+            <circle cx="110" cy="52" r="28" fill="url(#oxyGrad)" stroke="#caf0f8" stroke-width="2" />
+            <text x="110" y="59" text-anchor="middle" fill="#041524" font-family="Inter, sans-serif" font-size="18"
+              font-weight="700">O</text>
+            <!-- Hydrogen Atoms -->
+            <circle cx="52" cy="98" r="19" fill="url(#hydGrad)" stroke="#e0fbfc" stroke-width="1.8" />
+            <text x="52" y="104" text-anchor="middle" fill="#041524" font-family="Inter, sans-serif" font-size="14"
+              font-weight="700">H</text>
+            <circle cx="168" cy="98" r="19" fill="url(#hydGrad)" stroke="#e0fbfc" stroke-width="1.8" />
+            <text x="168" y="104" text-anchor="middle" fill="#041524" font-family="Inter, sans-serif" font-size="14"
+              font-weight="700">H</text>
+            <defs>
+              <radialGradient id="oxyGrad" cx="0.35" cy="0.35" r="0.7">
+                <stop stop-color="#caf0f8" />
+                <stop offset="1" stop-color="#0077b6" />
+              </radialGradient>
+              <radialGradient id="hydGrad" cx="0.35" cy="0.35" r="0.7">
+                <stop stop-color="#fff4d6" />
+                <stop offset="1" stop-color="#e09f3e" />
+              </radialGradient>
+            </defs>
+          </svg>
+
+          <span class="m3-section-tag">Science Warm-Up • Quick Brain Check</span>
+          <h1 class="m3-title">Crack the Number</h1>
+          <p class="m3-question">
+            Water molecule-la ethana atoms irukku? Adhai 41 times multiply pannu.
+          </p>
+
+          <form id="m3-math-form" autocomplete="off" novalidate>
+            <div class="m3-math-inputs" role="group" aria-label="Three digit answer">
+              <input class="digit-box m3-digit-box" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="1"
+                aria-label="Answer digit 1" data-m3-math="0" />
+              <input class="digit-box m3-digit-box" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="1"
+                aria-label="Answer digit 2" data-m3-math="1" />
+              <input class="digit-box m3-digit-box" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="1"
+                aria-label="Answer digit 3" data-m3-math="2" />
+            </div>
+
+            <div class="m1-inline-actions">
+              <span class="auto-scan-note" style="color: #8adbe8;">3 Digits • Auto-Check Armed</span>
+              <button class="btn-challenge" id="m3-math-submit" type="submit">
+                <span aria-hidden="true">✦</span>
+                <span>Check Pannu!</span>
+                <span aria-hidden="true">✦</span>
+              </button>
+            </div>
+          </form>
+
+          <!-- Revealed only after 2 wrong attempts -->
+          <div class="m3-help-box view-hidden" id="m3-help-box" role="region" aria-label="Optional hint">
+            <p class="m3-help-text">
+              Aiyayo rendu vaati miss aayiduchu pa! Tension aagadha… Google Anna kitta oru chinna help kekkalama? 😉
+            </p>
+            <a class="m3-help-link" id="m3-google-link"
+              href="https://www.google.com/search?q=atoms+in+water+molecule+x+41&sca_esv=a45f85ef9a74bed4&sxsrf=AKL5yDiuZgJfqU4nCl8Uym_mv5LSYRluXA%3A1798015231137&ei=_4gra-vmB93useMP0ZTy-AY&biw=1920&bih=911&uact=5&oq=atoms+in+water+molecule+x+41&gs_lp=Egxnd3Mtd2l6LXNlcnAiHGF0b21zIGluIHdhdGVyIG1vbGVjdWxlIHggNDEyBRAhGKABMgUQIRifBTIFECEYnwUyBRAhGJ8FMgUQIRifBTIFECEYnwUyBRAhGJ8FMgUQIRifBTIFECEYnwUyBRAhGJ8FSO9BUKgEWI9AcAF4AZABAJgBxwGgAesEqgEDMC40uAEDyAEA-AEBmAIFoAL7BMICChAAGEcY1gQYsAPCAhcQLhjcBhi4BhjaBhjYAhjIAxiwA9gBAcICBhAAGBYYHpgDAIgGAZAGDboGBAgBGBmSBwUxLjMuMaAH1xSyBwUwLjMuMbgH9wTCBwMwLjXIBwqACAE&sclient=gws-wiz-serp"
+              target="_blank" rel="noopener noreferrer">
+              <span>Google Anna-va Kelu</span>
+              <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Part B: Unlocked after entering 123 → Rachkumar's Book Clue + Final 4-Digit Code -->
+        <div class="m3-stage view-hidden" id="m3-part-b">
+          <div class="m3-divider" aria-hidden="true"></div>
+          <div class="m1-badge-row">
+            <span class="m3-badge">Unlocked • Page 123</span>
+          </div>
+
+          <!-- Animated Open Book SVG -->
+          <svg class="book-svg" viewBox="0 0 240 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <!-- Book Cover -->
+            <path d="M16 96C50 84 86 84 120 96C154 84 190 84 224 96V28C190 16 154 16 120 28C86 16 50 16 16 28V96Z"
+              fill="#2b1e16" stroke="#f5cf86" stroke-opacity="0.55" stroke-width="2" />
+            <!-- Left & Right Pages -->
+            <path d="M24 88C54 78 88 78 120 88V32C88 22 54 22 24 32V88Z" fill="#f5ebdc" />
+            <path d="M216 88C186 78 152 78 120 88V32C152 22 186 22 216 32V88Z" fill="#efe1cb" />
+            <!-- Animated turning page -->
+            <path class="book-page-turn" d="M120 88C148 76 180 76 206 84V30C180 22 148 22 120 32V88Z" fill="#fffaf0"
+              stroke="#d8c3a5" stroke-width="1" />
+            <!-- Faint text lines -->
+            <line x1="40" y1="46" x2="104" y2="44" stroke="#8a7459" stroke-opacity="0.45" stroke-width="2" />
+            <line x1="40" y1="58" x2="98" y2="56" stroke="#8a7459" stroke-opacity="0.35" stroke-width="2" />
+            <line x1="40" y1="70" x2="102" y2="68" stroke="#8a7459" stroke-opacity="0.3" stroke-width="2" />
+            <!-- Page number 123 -->
+            <text x="168" y="60" text-anchor="middle" fill="#8d243c" font-family="Georgia, serif" font-size="14"
+              font-weight="700">123</text>
+          </svg>
+
+          <span class="m3-section-tag">Final Clue • Quiet Reading</span>
+          <h2 class="m3-title">Turn to Page 123</h2>
+
+          <div class="m3-book-lines">
+            <p class="m3-book-line">Ippo veetula nee padichitu irukkira oru book irukke…</p>
+            <p class="m3-book-line highlight">Author peru: Rachkumar.</p>
+            <p class="m3-book-line">Adhoda <strong>123rd page</strong>-la oru secret paper unakkaga wait pannitu irukku!
+            </p>
+            <p class="m3-book-line highlight">Adhula irukkira clue-ah follow panni, final 4-digit code-ah inga podu,
+              Detective! 😉</p>
+          </div>
+
+          <form id="m3-code-form" autocomplete="off" novalidate>
+            <div class="digit-inputs" role="group" aria-label="Mystery 3 final four-digit code">
+              <input class="digit-box m3-digit-box" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="1"
+                aria-label="Final code digit 1" data-m3-code="0" />
+              <input class="digit-box m3-digit-box" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="1"
+                aria-label="Final code digit 2" data-m3-code="1" />
+              <input class="digit-box m3-digit-box" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="1"
+                aria-label="Final code digit 3" data-m3-code="2" />
+              <input class="digit-box m3-digit-box" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="1"
+                aria-label="Final code digit 4" data-m3-code="3" />
+            </div>
+
+            <div class="scan-status-bar" id="m3-scan-status-bar" aria-live="polite">
+              <div class="scan-track">
+                <div class="scan-fill" id="m3-scan-fill"></div>
+              </div>
+              <span class="scan-status-label" id="m3-scan-status-label">Checking final seal…</span>
+            </div>
+
+            <div class="m1-inline-actions">
+              <span class="auto-scan-note" style="color: #8adbe8;">Auto-Scan Armed • 4 Digits</span>
+              <button class="btn-challenge" id="m3-code-submit" type="submit">
+                <span aria-hidden="true">✦</span>
+                <span>Verify Final Code</span>
                 <span aria-hidden="true">✦</span>
               </button>
             </div>
@@ -3409,14 +4291,8 @@
         </div>
 
         <form class="challenge-form" id="challenge-form" autocomplete="off">
-          <input
-            class="challenge-input"
-            id="challenge-input"
-            type="text"
-            placeholder="Whisper your answer…"
-            aria-label="Your answer to the mystery challenge"
-            required
-          />
+          <input class="challenge-input" id="challenge-input" type="text" placeholder="Whisper your answer…"
+            aria-label="Your answer to the mystery challenge" required />
           <div class="challenge-feedback" id="challenge-feedback" role="status"></div>
           <button class="btn-challenge" type="submit" style="width: 100%; margin-top: 0.25rem;">
             <span>Unlock Seal</span>
@@ -3454,66 +4330,72 @@
 
       <!-- Stage 1: Indian Home Entrance -->
       <div class="wish-stage" id="wish-home-stage">
-        <p class="wish-fun-eyebrow">Final Destination Reached</p>
-        <h2 class="wish-fun-title">Veedu Vaa… Secret-ah Kulla Vaa!</h2>
+        <p class="wish-fun-eyebrow">Final Stop • Almost Anga!</p>
+        <h2 class="wish-fun-title">Vaasal-ku Vandhuta… Ulle Vaanga!</h2>
 
-        <svg class="home-svg" id="indian-home-svg" viewBox="0 0 320 220" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <svg class="home-svg" id="indian-home-svg" viewBox="0 0 320 220" fill="none" xmlns="http://www.w3.org/2000/svg"
+          aria-hidden="true">
           <!-- Terracotta Sloped Roof -->
-          <path d="M22 92L160 22L298 92H22Z" fill="#7c2d12" stroke="#f0b775" stroke-opacity="0.45" stroke-width="2"/>
-          <path d="M40 88L160 28L280 88" stroke="#c2410c" stroke-width="4" stroke-dasharray="10 6" stroke-opacity="0.6"/>
+          <path d="M22 92L160 22L298 92H22Z" fill="#7c2d12" stroke="#f0b775" stroke-opacity="0.45" stroke-width="2" />
+          <path d="M40 88L160 28L280 88" stroke="#c2410c" stroke-width="4" stroke-dasharray="10 6"
+            stroke-opacity="0.6" />
           <!-- House Walls -->
-          <rect x="48" y="92" width="224" height="104" fill="#2a1a15" stroke="#f0b775" stroke-opacity="0.3" stroke-width="1.5"/>
+          <rect x="48" y="92" width="224" height="104" fill="#2a1a15" stroke="#f0b775" stroke-opacity="0.3"
+            stroke-width="1.5" />
           <!-- Mango Leaf Thoranam across top -->
-          <path d="M56 96C110 108 210 108 264 96" stroke="#d97706" stroke-width="2"/>
-          <polygon points="84,101 90,115 96,102" fill="#40916c"/>
-          <polygon points="116,104 122,118 128,104" fill="#52b788"/>
-          <polygon points="154,106 160,121 166,106" fill="#40916c"/>
-          <polygon points="192,104 198,118 204,104" fill="#52b788"/>
-          <polygon points="224,101 230,115 236,102" fill="#40916c"/>
+          <path d="M56 96C110 108 210 108 264 96" stroke="#d97706" stroke-width="2" />
+          <polygon points="84,101 90,115 96,102" fill="#40916c" />
+          <polygon points="116,104 122,118 128,104" fill="#52b788" />
+          <polygon points="154,106 160,121 166,106" fill="#40916c" />
+          <polygon points="192,104 198,118 204,104" fill="#52b788" />
+          <polygon points="224,101 230,115 236,102" fill="#40916c" />
           <!-- Door Frame Interior Glow -->
-          <rect x="122" y="114" width="76" height="82" fill="url(#doorGlow)" stroke="#f0b775" stroke-width="3"/>
+          <rect x="122" y="114" width="76" height="82" fill="url(#doorGlow)" stroke="#f0b775" stroke-width="3" />
           <!-- Double Wooden Doors -->
-          <rect class="home-door-leaf left" x="124" y="116" width="36" height="78" fill="#5c2f1a" stroke="#f0b775" stroke-opacity="0.45"/>
-          <rect class="home-door-leaf right" x="160" y="116" width="36" height="78" fill="#5c2f1a" stroke="#f0b775" stroke-opacity="0.45"/>
-          <circle class="home-door-leaf left" cx="152" cy="156" r="3" fill="#f5cf86"/>
-          <circle class="home-door-leaf right" cx="168" cy="156" r="3" fill="#f5cf86"/>
+          <rect class="home-door-leaf left" x="124" y="116" width="36" height="78" fill="#5c2f1a" stroke="#f0b775"
+            stroke-opacity="0.45" />
+          <rect class="home-door-leaf right" x="160" y="116" width="36" height="78" fill="#5c2f1a" stroke="#f0b775"
+            stroke-opacity="0.45" />
+          <circle class="home-door-leaf left" cx="152" cy="156" r="3" fill="#f5cf86" />
+          <circle class="home-door-leaf right" cx="168" cy="156" r="3" fill="#f5cf86" />
           <!-- Hanging Brass Lanterns on Left & Right -->
           <g class="home-lantern" transform="translate(86, 108)">
-            <line x1="0" y1="0" x2="0" y2="12" stroke="#f0b775" stroke-width="1.5"/>
-            <rect x="-7" y="12" width="14" height="18" rx="4" fill="#f5cf86" fill-opacity="0.88"/>
+            <line x1="0" y1="0" x2="0" y2="12" stroke="#f0b775" stroke-width="1.5" />
+            <rect x="-7" y="12" width="14" height="18" rx="4" fill="#f5cf86" fill-opacity="0.88" />
           </g>
           <g class="home-lantern" transform="translate(234, 108)">
-            <line x1="0" y1="0" x2="0" y2="12" stroke="#f0b775" stroke-width="1.5"/>
-            <rect x="-7" y="12" width="14" height="18" rx="4" fill="#f5cf86" fill-opacity="0.88"/>
+            <line x1="0" y1="0" x2="0" y2="12" stroke="#f0b775" stroke-width="1.5" />
+            <rect x="-7" y="12" width="14" height="18" rx="4" fill="#f5cf86" fill-opacity="0.88" />
           </g>
           <!-- Doorstep & Simple Kolam Motif -->
-          <rect x="34" y="196" width="252" height="10" rx="4" fill="#44291d"/>
-          <ellipse cx="160" cy="211" rx="28" ry="4" fill="none" stroke="#fff3e0" stroke-opacity="0.65" stroke-width="1.5" stroke-dasharray="4 3"/>
+          <rect x="34" y="196" width="252" height="10" rx="4" fill="#44291d" />
+          <ellipse cx="160" cy="211" rx="28" ry="4" fill="none" stroke="#fff3e0" stroke-opacity="0.65"
+            stroke-width="1.5" stroke-dasharray="4 3" />
           <defs>
             <radialGradient id="doorGlow" cx="0.5" cy="0.5" r="0.65">
-              <stop stop-color="#ffe699"/>
-              <stop offset="1" stop-color="#9a3d12"/>
+              <stop stop-color="#ffe699" />
+              <stop offset="1" stop-color="#9a3d12" />
             </radialGradient>
           </defs>
         </svg>
 
         <p class="wish-fun-sub">
-          Semma travel-u detective! Namma veetu vaasal-ku vandhuta… ulle romba dark-ah irukku pa. Door-ah thorantha udane switch box-ah thedi podu!
+          Semma travel-u detective! Ella mystery-yum thaandi namma veetu vaasal-ku vandhuta… ulle romba irutta irukku pa. Kadhava thorantha udane switch box-ah thedi light-ah podu!
         </p>
 
         <button class="btn-challenge" id="btn-enter-home" type="button">
           <span aria-hidden="true">✦</span>
-          <span>Enter Home</span>
+          <span>Ulle Poga!</span>
           <span aria-hidden="true">✦</span>
         </button>
       </div>
 
       <!-- Stage 2: Pitch-Dark Room + Classic Indian Switch Box -->
       <div class="wish-stage view-hidden" id="wish-switch-stage">
-        <p class="wish-fun-eyebrow">Inside the Room • Zero Voltage Vibes</p>
+        <p class="wish-fun-eyebrow">Ulle Romba Iruttu • EB Mood Illa Pola</p>
         <h2 class="wish-fun-title">Aiyo! Full Dark-ah Irukke!</h2>
         <p class="wish-fun-sub">
-          EB bill katta marandhutaangala enna?! Idho wall-la namma traditional switch box irukku — konjam switch-ah ON pannu pa!
+          EB bill katta marandhutaangala enna?! Idho wall-la namma old-school switch box irukku — konjam switch-ah ON pannu pa!
         </p>
 
         <div class="switchbox-plate" aria-label="Wall switch box">
@@ -3522,17 +4404,12 @@
           <span class="plate-screw bl" aria-hidden="true"></span>
           <span class="plate-screw br" aria-hidden="true"></span>
           <span class="switch-led" id="switch-led" aria-hidden="true"></span>
-          <button
-            class="indian-switch-btn"
-            id="indian-switch-btn"
-            type="button"
-            aria-pressed="false"
-            aria-label="Turn on the light switch"
-          >
+          <button class="indian-switch-btn" id="indian-switch-btn" type="button" aria-pressed="false"
+            aria-label="Turn on the light switch">
             <span>ON</span>
             <span>OFF</span>
           </button>
-          <span class="switch-hint-label" id="switch-hint-label">Tap to Switch ON</span>
+          <span class="switch-hint-label" id="switch-hint-label">Thatti ON Pannu!</span>
         </div>
       </div>
 
@@ -3540,17 +4417,22 @@
       <div class="wish-stage view-hidden" id="wish-bulb-stage">
         <div class="gundu-bulb-rig" aria-hidden="true">
           <div class="bulb-cord"></div>
-          <svg class="gundu-bulb-svg bulb-off" id="gundu-bulb-svg" viewBox="0 0 120 148" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <svg class="gundu-bulb-svg bulb-off" id="gundu-bulb-svg" viewBox="0 0 120 148" fill="none"
+            xmlns="http://www.w3.org/2000/svg">
             <!-- Screw cap -->
-            <rect x="44" y="6" width="32" height="24" rx="4" fill="#a89a84" stroke="#6b5e4c" stroke-width="1.5"/>
-            <line x1="44" y1="13" x2="76" y2="13" stroke="#6b5e4c" stroke-width="2"/>
-            <line x1="44" y1="20" x2="76" y2="20" stroke="#6b5e4c" stroke-width="2"/>
+            <rect x="44" y="6" width="32" height="24" rx="4" fill="#a89a84" stroke="#6b5e4c" stroke-width="1.5" />
+            <line x1="44" y1="13" x2="76" y2="13" stroke="#6b5e4c" stroke-width="2" />
+            <line x1="44" y1="20" x2="76" y2="20" stroke="#6b5e4c" stroke-width="2" />
             <!-- Rounded Gundu Bulb Glass -->
-            <path class="bulb-glass" d="M44 30C44 40 20 52 20 84C20 108 38 128 60 128C82 128 100 108 100 84C100 52 76 40 76 30H44Z" fill="#ffe699" stroke="#f0b775" stroke-width="2"/>
+            <path class="bulb-glass"
+              d="M44 30C44 40 20 52 20 84C20 108 38 128 60 128C82 128 100 108 100 84C100 52 76 40 76 30H44Z"
+              fill="#ffe699" stroke="#f0b775" stroke-width="2" />
             <!-- Coiled Tungsten Filament -->
-            <path class="bulb-filament" d="M51 34V74L56 80L60 72L64 80L69 74V34" stroke="#fff9db" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+            <path class="bulb-filament" d="M51 34V74L56 80L60 72L64 80L69 74V34" stroke="#fff9db" stroke-width="2.6"
+              stroke-linecap="round" stroke-linejoin="round" />
             <!-- Glass highlight -->
-            <path d="M36 68C32 82 36 98 44 106" stroke="#ffffff" stroke-opacity="0.45" stroke-width="4" stroke-linecap="round"/>
+            <path d="M36 68C32 82 36 98 44 106" stroke="#ffffff" stroke-opacity="0.45" stroke-width="4"
+              stroke-linecap="round" />
           </svg>
         </div>
 
@@ -3571,14 +4453,14 @@
           <div class="wish-actions">
             <button class="btn-challenge" id="btn-spark" type="button">
               <span aria-hidden="true">✦</span>
-              <span>Light Another Wish</span>
+              <span>Innoru Spark Vidu!</span>
               <span aria-hidden="true">✦</span>
             </button>
             <button class="btn-ghost" id="btn-blink-again" type="button">
-              Blink Gundu Bulb Again
+              Bulb-ah Thirumbi Blink Pannu!
             </button>
             <button class="btn-ghost" id="btn-replay" type="button">
-              Revisit the Mystery
+              Start-lendhu Vilayadu
             </button>
           </div>
           <p class="blessing-note" id="blessing-note" role="status"></p>
@@ -3603,6 +4485,19 @@
     </div>
   </div>
 
+  <!-- Background Music Player (YouTube IFrame API: UWpyWhgrYC8)
+       Kept inside viewport at tiny opacity to avoid Chrome/Safari off-screen throttling -->
+  <div id="yt-music-player" aria-hidden="true"
+    style="position:fixed;width:200px;height:113px;right:0;bottom:0;opacity:0.001;pointer-events:none;z-index:-1;overflow:hidden;">
+  </div>
+
+  <!-- Subtle Tap-for-Music prompt shown only when browser blocks initial autoplay -->
+  <button id="music-tap-hint" type="button"
+    style="position:fixed;left:50%;bottom:max(1rem, env(safe-area-inset-bottom));transform:translateX(-50%);z-index:45;display:none;align-items:center;gap:0.45rem;padding:0.55rem 1.05rem;border-radius:999px;border:1px solid rgba(245,207,134,0.5);background:rgba(16,10,20,0.88);color:#f5cf86;font-family:var(--font-sans);font-size:0.74rem;letter-spacing:0.1em;text-transform:uppercase;backdrop-filter:blur(10px);box-shadow:0 8px 24px rgba(0,0,0,0.55);cursor:pointer;white-space:nowrap;">
+    <span aria-hidden="true">♪</span>
+    <span>Tap to Start Song</span>
+  </button>
+
   <!-- Transition Overlay -->
   <div class="ritual-overlay" id="ritual-overlay" aria-live="polite">
     <div class="ritual-sigil" aria-hidden="true">✦</div>
@@ -3616,18 +4511,27 @@
     const WISH_CONFIG = {
       recipient: "Yamuna",
       heading: "Happy Birthday Yamuna",
-      // Replace this placeholder with your planned final description message:
-      description:
-        "You walked through the quiet shadows and broke the final seal.\n\n" +
-        "[Your special birthday description message will appear right here — " +
-        "update WISH_CONFIG.description in index.html whenever you are ready.]\n\n" +
-        "May your year ahead glow gently with wonder, laughter, and every light you deserve.",
-      signOff: "— With warmest wishes from beyond the mystery",
+      descriptionHtml:
+        "<strong>என் யமுனாவுக்கு… ❤️</strong>\n\n" +
+        "இந்தப் பிறந்தநாள் கொஞ்சம் தனித்துவமானது…\n\n" +
+        "ஏனென்றால், இந்த வருடம் உன் வாழ்க்கையில் ஒரு அழகான புதிய அத்தியாயம் தொடங்கியிருக்கிறது.\n\n" +
+        "நீ இப்போது ஒரு புதிய பயணத்தில் இருக்கிறாய்…\n" +
+        "ஒரு அம்மாவாக மாறிக்கொண்டிருக்கும் உன் இந்தப் பயணம், இந்தப் பிறந்தநாளை இன்னும் கொஞ்சம் சிறப்பானதாக மாற்றியிருக்கிறது.\n\n" +
+        "நேற்று வரை உன் கனவுகளுக்காக வாழ்ந்த நீ, இன்று உனக்குள் இன்னொரு உயிரின் கனவுகளையும் சுமந்து கொண்டிருக்கிறாய்.\n\n" +
+        "இந்தப் புதிய அனுபவத்தின் ஒவ்வொரு தருணமும் உனக்கு இனிமையாக அமையட்டும். உன் மனதில் அமைதி நிறையட்டும், உன் நாட்களில் மகிழ்ச்சி மலரட்டும், உன் உடலும் மனமும் ஆரோக்கியமாக இருக்கட்டும்.\n\n" +
+        "வாழ்க்கையின் அழகு என்பது பெரிய பெரிய விஷயங்களில் மட்டுமல்ல… சில சின்னச் சின்ன தருணங்களிலும், எதிர்பாராத புன்னகைகளிலும், அன்பு நிறைந்த நினைவுகளிலும்தான் இருக்கிறது.\n\n" +
+        "அப்படிப்பட்ட சில அழகான தருணங்களை இன்று உனக்காகச் சேர்த்து வைத்திருக்கிறேன்.\n\n" +
+        "சில பூக்கள், சில சிறிய பரிசுகள், சில ஆச்சரியங்கள்… இன்னும் சில ரகசியங்கள்!\n\n" +
+        "ஒவ்வொன்றாகத் தேடிக் கண்டுபிடி.\n" +
+        "இன்றைய நாள் முழுவதும் உனக்கானது!\n\n" +
+        "நம் வாழ்க்கையில் எத்தனை புதிய அத்தியாயங்கள் தொடங்கினாலும், உன்னுடன் சேர்ந்து அவற்றை அனுபவிப்பதுதான் எனக்கு மிகவும் அழகான விஷயம்.\n\n" +
+        "<strong>இனிய பிறந்தநாள் வாழ்த்துகள், என் யமுனா!</strong>",
+      signOff: "என்றும் உன் துணையாக,\nஉன்னை நேசிக்கும் நான். ❤️",
       blessings: [
-        "A golden spark rises for a bright and peaceful year.",
-        "May every quiet wish you hold find its way to you.",
-        "May laughter chase away every shadow this year.",
-        "Here is to new stories, gentle magic, and joyful days."
+        "Indha varusham full-ah jolly-ah, bright-ah irukkatum!",
+        "Un manasula irukkira ella aasaiyum nalla padiya nadakkatum!",
+        "Sirippu never stop aaga koodadhu… always keep smiling!",
+        "Pudhu memories, pudhu fun, semma peaceful days unakku!"
       ]
     };
 
@@ -3649,8 +4553,16 @@
         type: "mustard",
         title: "A Quiet Spark in the Shadows",
         answers: ["2412"]
+      },
+      {
+        id: "mystery-3",
+        type: "molecule",
+        title: "Crack the Number",
+        mathAnswer: "123",
+        answers: ["3003"],
+        helpUrl: "https://www.google.com/search?q=atoms+in+water+molecule+x+41&sca_esv=a45f85ef9a74bed4&sxsrf=AKL5yDiuZgJfqU4nCl8Uym_mv5LSYRluXA%3A1798015231137&ei=_4gra-vmB93useMP0ZTy-AY&biw=1920&bih=911&uact=5&oq=atoms+in+water+molecule+x+41&gs_lp=Egxnd3Mtd2l6LXNlcnAiHGF0b21zIGluIHdhdGVyIG1vbGVjdWxlIHggNDEyBRAhGKABMgUQIRifBTIFECEYnwUyBRAhGJ8FMgUQIRifBTIFECEYnwUyBRAhGJ8FMgUQIRifBTIFECEYnwUyBRAhGJ8FSO9BUKgEWI9AcAF4AZABAJgBxwGgAesEqgEDMC40uAEDyAEA-AEBmAIFoAL7BMICChAAGEcY1gQYsAPCAhcQLhjcBhi4BhjaBhjYAhjIAxiwA9gBAcICBhAAGBYYHpgDAIgGAZAGDboGBAgBGBmSBwUxLjMuMaAH1xSyBwUwLjMuMbgH9wTCBwMwLjXIBwqACAE&sclient=gws-wiz-serp"
       }
-      // Add Mystery 3+ here later and it will automatically run before the final reveal.
+      // Add Mystery 4+ here later if needed.
     ];
 
     /* =====================================================================
@@ -3662,6 +4574,7 @@
     const challengeView = document.getElementById("challenge-view");
     const mysteryOneFlow = document.getElementById("mystery-one-flow");
     const mysteryTwoFlow = document.getElementById("mystery-two-flow");
+    const mysteryThreeFlow = document.getElementById("mystery-three-flow");
     const challengeCardEl = document.getElementById("challenge-card");
     const wishView = document.getElementById("wish-view");
     const ritualOverlay = document.getElementById("ritual-overlay");
@@ -3685,8 +4598,10 @@
 
     // Populate Wish View
     document.getElementById("wish-title").textContent = WISH_CONFIG.heading;
-    document.getElementById("wish-description").textContent = WISH_CONFIG.description;
+    document.getElementById("wish-description").innerHTML = WISH_CONFIG.descriptionHtml;
     document.getElementById("wish-signoff").textContent = WISH_CONFIG.signOff;
+    document.getElementById("wish-signoff").style.whiteSpace = "pre-line";
+    document.getElementById("wish-signoff").style.fontFamily = '"Noto Serif Tamil", var(--font-serif)';
 
     // Populate Scroll-Lit Letter
     const letterContent = [
@@ -3705,10 +4620,135 @@
     });
 
     /* =====================================================================
-       SUBTLE SYNTHESIZED SOUND (zero external files)
+       BACKGROUND MUSIC (YouTube Music: UWpyWhgrYC8) + SYNTHESIZED CHIMES
+       Sound is ON by default; browsers that block autoplay start it on first tap.
        ===================================================================== */
-    let soundEnabled = false;
+    const BG_MUSIC_VIDEO_ID = "UWpyWhgrYC8";
+    const musicTapHint = document.getElementById("music-tap-hint");
+    let soundEnabled = true;
     let audioCtx = null;
+    let ytPlayer = null;
+    let ytReady = false;
+    let musicStarted = false;
+    let ytErrorCode = null;
+
+    function updateMusicHint() {
+      if (!musicTapHint) return;
+      const shouldShow = soundEnabled && !musicStarted && ytErrorCode === null;
+      musicTapHint.style.display = shouldShow ? "inline-flex" : "none";
+    }
+
+    function playBgMusic() {
+      if (!soundEnabled || !ytReady || !ytPlayer) return;
+      try {
+        ytPlayer.unMute();
+        ytPlayer.setVolume(75);
+        ytPlayer.playVideo();
+        // NOTE: Do NOT set musicStarted=true here — wait for YT.PlayerState.PLAYING
+      } catch (_) {
+        // Browser blocked playback until user gesture
+      }
+      updateMusicHint();
+    }
+
+    function pauseBgMusic() {
+      if (!ytReady || !ytPlayer) return;
+      try {
+        ytPlayer.pauseVideo();
+      } catch (_) {
+        // Ignore player errors
+      }
+      updateMusicHint();
+    }
+
+    function unlockAudioOnFirstGesture(e) {
+      if (!soundEnabled || musicStarted) return;
+      if (e && e.target && e.target.closest && e.target.closest("#sound-toggle")) return;
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        if (audioCtx.state === "suspended") audioCtx.resume();
+      } catch (_) {
+        // Ignore audio context errors
+      }
+      playBgMusic();
+    }
+
+    ["pointerdown", "touchstart", "click", "keydown"].forEach((ev) => {
+      window.addEventListener(ev, unlockAudioOnFirstGesture, { capture: true, passive: true });
+    });
+
+    if (musicTapHint) {
+      musicTapHint.addEventListener("click", (e) => {
+        e.stopPropagation();
+        soundEnabled = true;
+        soundToggle.setAttribute("aria-pressed", "true");
+        soundLabel.textContent = "Sound On";
+        playBgMusic();
+      });
+    }
+
+    window.onYouTubeIframeAPIReady = function () {
+      const playerVars = {
+        autoplay: 1,
+        controls: 0,
+        disablekb: 1,
+        fs: 0,
+        loop: 1,
+        playlist: BG_MUSIC_VIDEO_ID,
+        modestbranding: 1,
+        playsinline: 1,
+        rel: 0
+      };
+      // Include origin when served over http/https (e.g. GitHub Pages)
+      if (window.location.protocol === "http:" || window.location.protocol === "https:") {
+        playerVars.origin = window.location.origin;
+      }
+
+      ytPlayer = new YT.Player("yt-music-player", {
+        height: "113",
+        width: "200",
+        videoId: BG_MUSIC_VIDEO_ID,
+        playerVars,
+        events: {
+          onReady: () => {
+            ytReady = true;
+            if (soundEnabled) {
+              playBgMusic();
+              // Show subtle tap-to-play pill if browser blocked immediate autoplay
+              setTimeout(() => {
+                if (!musicStarted && soundEnabled) updateMusicHint();
+              }, 900);
+            }
+          },
+          onStateChange: (event) => {
+            if (event.data === YT.PlayerState.PLAYING) {
+              musicStarted = true;
+              updateMusicHint();
+              ["pointerdown", "touchstart", "click", "keydown"].forEach((ev) => {
+                window.removeEventListener(ev, unlockAudioOnFirstGesture, true);
+              });
+            } else if (event.data === YT.PlayerState.ENDED && soundEnabled) {
+              playBgMusic();
+            } else if (event.data === YT.PlayerState.PAUSED && soundEnabled && !musicStarted) {
+              updateMusicHint();
+            }
+          },
+          onError: (event) => {
+            ytErrorCode = event.data;
+            updateMusicHint();
+            console.warn("YouTube player error:", event.data);
+          }
+        }
+      });
+    };
+
+    // Load YouTube IFrame API asynchronously
+    (function loadYouTubeApi() {
+      const tag = document.createElement("script");
+      tag.src = "https://www.youtube.com/iframe_api";
+      tag.async = true;
+      document.head.appendChild(tag);
+    })();
 
     function playChime(freq = 523.25, duration = 0.9, type = "sine", gainLevel = 0.045) {
       if (!soundEnabled) return;
@@ -3740,7 +4780,12 @@
       soundEnabled = !soundEnabled;
       soundToggle.setAttribute("aria-pressed", String(soundEnabled));
       soundLabel.textContent = soundEnabled ? "Sound On" : "Sound Off";
-      if (soundEnabled) playChime(440, 0.5, "sine", 0.035);
+      if (soundEnabled) {
+        playBgMusic();
+        playChime(440, 0.5, "sine", 0.035);
+      } else {
+        pauseBgMusic();
+      }
     });
 
     /* =====================================================================
@@ -3753,6 +4798,7 @@
     let revealedMode = false;
     let mysteryMode = false;
     let mysteryTwoMode = false;
+    let mysteryThreeMode = false;
     const particles = [];
     const bursts = [];
 
@@ -3828,6 +4874,14 @@
             : `rgba(245, 207, 134, ${a})`;
           ctx.shadowColor = "rgba(245, 207, 134, 0.55)";
           ctx.shadowBlur = 8;
+        } else if (mysteryThreeMode) {
+          ctx.fillStyle = p.hue === "crimson"
+            ? `rgba(245, 207, 134, ${a * 0.9})`
+            : `rgba(72, 202, 228, ${a * 0.92})`;
+          ctx.shadowColor = p.hue === "crimson"
+            ? "rgba(245, 207, 134, 0.55)"
+            : "rgba(72, 202, 228, 0.55)";
+          ctx.shadowBlur = 9;
         } else if (mysteryTwoMode) {
           ctx.fillStyle = p.hue === "crimson"
             ? `rgba(240, 167, 106, ${a * 0.92})`
@@ -4061,8 +5115,8 @@
     // Generate a crisp, authentic-looking SVG barcode pattern
     (function buildBarcodeSvg() {
       const pattern = [
-        3,1,1,2,2,1,3,1,2,1,1,3,1,2,1,1,2,3,1,1,2,1,3,2,1,1,2,2,1,3,1,2,
-        1,1,2,3,1,2,1,1,3,1,1,2,2,1,3,1,1,2,1,3,1,2,2,1,1,3,1,2,1,1,2,3
+        3, 1, 1, 2, 2, 1, 3, 1, 2, 1, 1, 3, 1, 2, 1, 1, 2, 3, 1, 1, 2, 1, 3, 2, 1, 1, 2, 2, 1, 3, 1, 2,
+        1, 1, 2, 3, 1, 2, 1, 1, 3, 1, 1, 2, 2, 1, 3, 1, 1, 2, 1, 3, 1, 2, 2, 1, 1, 3, 1, 2, 1, 1, 2, 3
       ];
       let x = 14;
       const svgNS = "http://www.w3.org/2000/svg";
@@ -4139,9 +5193,11 @@
       wishView.classList.add("view-hidden");
       challengeView.classList.remove("view-hidden");
       mysteryTwoFlow.classList.remove("view-hidden");
-      body.classList.remove("mystery-mode", "revealed");
+      mysteryThreeFlow.classList.add("view-hidden");
+      body.classList.remove("mystery-mode", "mystery-three-mode", "revealed");
       body.classList.add("mystery-two-mode");
       mysteryMode = false;
+      mysteryThreeMode = false;
       revealedMode = false;
       mysteryTwoMode = true;
       document.title = "Mystery 2 — A Quiet Spark";
@@ -4372,6 +5428,7 @@
 
     document.getElementById("m1-total-count").textContent = String(MYSTERY_CHALLENGES.length);
     document.getElementById("m2-total-count").textContent = String(MYSTERY_CHALLENGES.length);
+    document.getElementById("m3-total-count").textContent = String(MYSTERY_CHALLENGES.length);
 
     /* =====================================================================
        MYSTERY 2: AUTO-VERIFY SECRET CODE (2412) & SCANNING MODAL
@@ -4418,20 +5475,406 @@
       if (m2Spine) m2Spine.style.height = "0%";
     }
 
+    function openMysteryThree() {
+      mysteryOneFlow.classList.add("view-hidden");
+      mysteryTwoFlow.classList.add("view-hidden");
+      challengeCardEl.classList.add("view-hidden");
+      wishView.classList.add("view-hidden");
+      challengeView.classList.remove("view-hidden");
+      mysteryThreeFlow.classList.remove("view-hidden");
+      body.classList.remove("mystery-mode", "mystery-two-mode", "revealed", "wish-dark-mode", "wish-lit-mode");
+      body.classList.add("mystery-three-mode");
+      mysteryMode = false;
+      mysteryTwoMode = false;
+      mysteryThreeMode = true;
+      revealedMode = false;
+      document.title = "Mystery 3 — Crack the Number";
+      document.getElementById("brand-mark").textContent = "Mystery 3 • Final Trial";
+      resetMysteryThree();
+      window.scrollTo({ top: 0, behavior: "instant" });
+      updateScrollEffects();
+    }
+
     function advanceFromMysteryTwo() {
       closeScanAlert();
       currentChallengeIndex = 2;
       if (currentChallengeIndex < MYSTERY_CHALLENGES.length) {
-        showRitual("Seal II unlocked! Opening the next trial…", 1200, () => {
-          mysteryTwoFlow.classList.add("view-hidden");
-          challengeCardEl.classList.remove("view-hidden");
-          renderChallenge(currentChallengeIndex);
-          window.scrollTo({ top: 0, behavior: "instant" });
+        const nextChallenge = MYSTERY_CHALLENGES[currentChallengeIndex];
+        showRitual("Seal II unlocked! Ippo final mystery-ku ready-aa?…", 1300, () => {
+          if (nextChallenge.type === "molecule") {
+            openMysteryThree();
+          } else {
+            mysteryTwoFlow.classList.add("view-hidden");
+            mysteryThreeFlow.classList.add("view-hidden");
+            challengeCardEl.classList.remove("view-hidden");
+            renderChallenge(currentChallengeIndex);
+            window.scrollTo({ top: 0, behavior: "instant" });
+          }
         });
       } else {
         showRitual("Every seal is broken. The night warms to unveil your hidden message…", 1600, openWishView);
       }
     }
+
+    /* =====================================================================
+       MYSTERY 3: PART A (123 + 2-fail Google Anna hint) → PART B (3003)
+       ===================================================================== */
+    const m3PartB = document.getElementById("m3-part-b");
+    const m3MathForm = document.getElementById("m3-math-form");
+    const m3MathInputs = Array.from(document.querySelectorAll("#m3-math-form .digit-box"));
+    const m3MathSubmit = document.getElementById("m3-math-submit");
+    const m3HelpBox = document.getElementById("m3-help-box");
+
+    const m3CodeForm = document.getElementById("m3-code-form");
+    const m3CodeInputs = Array.from(document.querySelectorAll("#m3-code-form .digit-box"));
+    const m3CodeSubmit = document.getElementById("m3-code-submit");
+    const m3ScanStatusBar = document.getElementById("m3-scan-status-bar");
+    const m3ScanFill = document.getElementById("m3-scan-fill");
+    const m3ScanStatusLabel = document.getElementById("m3-scan-status-label");
+
+    let m3MathFailCount = 0;
+    let m3CodeFailIdx = 0;
+    let isM3Scanning = false;
+    let m3ScanTimer = null;
+
+    const M3_MATH_FAIL_MESSAGES = [
+      {
+        title: "Aiyayo! Chemistry Skip Pannitiya?",
+        message: "Thappana number-u detective! H₂O-la ethana atoms irukku nu konjam yosi… aprom 41-aala multiply pannu!"
+      },
+      {
+        title: "Rendu Vaati Miss Aayiduchu!",
+        message: "Tension aagadha pa! Kilae Google Anna-voda help link open panniruken — click panni paathutu mass-ah 3 digits adichidu! 😉"
+      }
+    ];
+
+    const M3_CODE_FAIL_MESSAGES = [
+      {
+        title: "Aiyayo! Wrong 4-Digit Code-u!",
+        message: "Thappana code pa! Rachkumar book-oda 123rd page clue-ah thirumbi check panni paaru detective!",
+        btn: "Thirumbi Check Pannu!"
+      },
+      {
+        title: "Oops! Final Lock Open Aagala!",
+        message: "Almost! Aana indha number match aagala… clue-la sonna edathula irukkara code-ah correct-ah paaru!",
+        btn: "One More Try!"
+      }
+    ];
+
+    function clearM3MathForRetry() {
+      m3MathInputs.forEach((inp) => {
+        inp.value = "";
+        inp.disabled = false;
+        inp.classList.remove("verified");
+      });
+      setTimeout(() => m3MathInputs[0].focus(), 180);
+    }
+
+    function clearM3CodeForRetry() {
+      m3CodeInputs.forEach((inp) => {
+        inp.value = "";
+        inp.disabled = false;
+        inp.classList.remove("verified");
+      });
+      m3ScanStatusBar.classList.remove("active");
+      m3ScanFill.style.width = "0%";
+      setTimeout(() => m3CodeInputs[0].focus(), 180);
+    }
+
+    function resetMysteryThree() {
+      if (m3ScanTimer) clearTimeout(m3ScanTimer);
+      isM3Scanning = false;
+      m3MathFailCount = 0;
+      m3CodeFailIdx = 0;
+      closeScanAlert();
+      m3PartB.classList.add("view-hidden");
+      m3HelpBox.classList.add("view-hidden");
+      m3MathSubmit.style.display = "";
+      m3CodeSubmit.style.display = "";
+      m3MathInputs.forEach((inp) => {
+        inp.value = "";
+        inp.disabled = false;
+        inp.classList.remove("verified");
+      });
+      m3CodeInputs.forEach((inp) => {
+        inp.value = "";
+        inp.disabled = false;
+        inp.classList.remove("verified");
+      });
+      m3ScanStatusBar.classList.remove("active");
+      m3ScanFill.style.width = "0%";
+    }
+
+    function checkM3Math(entered) {
+      const challenge = MYSTERY_CHALLENGES.find((c) => c.id === "mystery-3");
+      const target = (challenge && challenge.mathAnswer) || "123";
+      const helpUrl = (challenge && challenge.helpUrl) || "https://www.google.com/search?q=atoms+in+water+molecule+x+41";
+
+      alertBox.classList.remove("is-scanning", "is-pass", "is-fail");
+      void alertBox.offsetWidth;
+      alertActions.innerHTML = "";
+      alertCodePill.textContent = `CALC • ${entered || "___"}`;
+
+      if (entered.length < 3) {
+        alertBox.classList.add("is-fail");
+        alertIcon.textContent = "!";
+        alertTitle.textContent = "Moonu Digits Vendum!";
+        alertMessage.textContent = "3 digits-um fill pannitu check pannu detective!";
+        const okBtn = document.createElement("button");
+        okBtn.type = "button";
+        okBtn.className = "btn-ghost";
+        okBtn.textContent = "Okay Pa";
+        okBtn.addEventListener("click", () => {
+          closeScanAlert();
+          (m3MathInputs.find((i) => !i.value.trim()) || m3MathInputs[0]).focus();
+        });
+        alertActions.appendChild(okBtn);
+        alertOverlay.classList.add("active");
+        return;
+      }
+
+      if (entered === target) {
+        m3MathInputs.forEach((inp) => {
+          inp.disabled = true;
+          inp.classList.add("verified");
+        });
+        m3MathSubmit.style.display = "none";
+        m3HelpBox.classList.add("view-hidden");
+
+        alertBox.classList.add("is-pass");
+        alertIcon.textContent = "✦";
+        alertTitle.textContent = "Mass-u! Einstein Shock Aayidupaaru!";
+        alertMessage.textContent = "H₂O (3 atoms) × 41 = 123! Super sharp pa… ippo Rachkumar book clue open aagudhu!";
+
+        const revealBtn = document.createElement("button");
+        revealBtn.type = "button";
+        revealBtn.className = "btn-challenge";
+        revealBtn.innerHTML = '<span aria-hidden="true">✦</span><span>Page 123 Clue Paaru!</span><span aria-hidden="true">✦</span>';
+        revealBtn.addEventListener("click", () => {
+          closeScanAlert();
+          m3PartB.classList.remove("view-hidden");
+          setTimeout(() => m3PartB.scrollIntoView({ behavior: "smooth", block: "start" }), 120);
+        });
+        alertActions.appendChild(revealBtn);
+
+        playChime(523.25, 0.85, "sine", 0.045);
+        setTimeout(() => playChime(659.25, 0.9, "triangle", 0.035), 140);
+        spawnCelebrationBurst(cw * 0.5, ch * 0.45, 50);
+        alertOverlay.classList.add("active");
+      } else {
+        m3MathFailCount += 1;
+        const msg = m3MathFailCount >= 2 ? M3_MATH_FAIL_MESSAGES[1] : M3_MATH_FAIL_MESSAGES[0];
+        alertBox.classList.add("is-fail");
+        alertIcon.textContent = "✕";
+        alertTitle.textContent = msg.title;
+        alertMessage.textContent = `${msg.message} (Entered: ${entered})`;
+
+        if (m3MathFailCount >= 2) {
+          m3HelpBox.classList.remove("view-hidden");
+          const gBtn = document.createElement("a");
+          gBtn.href = helpUrl;
+          gBtn.target = "_blank";
+          gBtn.rel = "noopener noreferrer";
+          gBtn.className = "m3-help-link";
+          gBtn.innerHTML = '<span>Google Anna-va Kelu</span><span aria-hidden="true">↗</span>';
+          alertActions.appendChild(gBtn);
+        }
+
+        const retryBtn = document.createElement("button");
+        retryBtn.type = "button";
+        retryBtn.className = m3MathFailCount >= 2 ? "btn-ghost" : "btn-challenge";
+        retryBtn.innerHTML = "<span>Thirumbi Try Pannu!</span>";
+        retryBtn.addEventListener("click", () => {
+          closeScanAlert();
+          clearM3MathForRetry();
+        });
+        alertActions.appendChild(retryBtn);
+
+        playChime(196, 0.36, "sawtooth", 0.025);
+        alertOverlay.classList.add("active");
+      }
+    }
+
+    m3MathInputs.forEach((input, idx) => {
+      input.addEventListener("input", (e) => {
+        const cleaned = e.target.value.replace(/\D/g, "").slice(-1);
+        e.target.value = cleaned;
+        if (cleaned && idx < m3MathInputs.length - 1) m3MathInputs[idx + 1].focus();
+        const full = m3MathInputs.map((i) => i.value.trim()).join("");
+        if (full.length === 3) {
+          input.blur();
+          setTimeout(() => checkM3Math(full), 180);
+        }
+      });
+      input.addEventListener("keydown", (e) => {
+        if (e.key === "Backspace" && !input.value && idx > 0) {
+          m3MathInputs[idx - 1].focus();
+          m3MathInputs[idx - 1].value = "";
+        }
+      });
+      input.addEventListener("paste", (e) => {
+        e.preventDefault();
+        const pasted = (e.clipboardData || window.clipboardData).getData("text").replace(/\D/g, "").slice(0, 3);
+        pasted.split("").forEach((ch, offset) => { if (m3MathInputs[offset]) m3MathInputs[offset].value = ch; });
+        const nextIdx = Math.min(pasted.length, m3MathInputs.length - 1);
+        m3MathInputs[nextIdx].focus();
+        if (pasted.length === 3) {
+          m3MathInputs[nextIdx].blur();
+          setTimeout(() => checkM3Math(pasted), 180);
+        }
+      });
+    });
+
+    m3MathForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      checkM3Math(m3MathInputs.map((i) => i.value.trim()).join(""));
+    });
+
+    function runMysteryThreeScan(entered) {
+      if (isM3Scanning) return;
+      if (entered.length < 4) {
+        alertBox.classList.remove("is-scanning", "is-pass", "is-fail");
+        alertBox.classList.add("is-fail");
+        alertIcon.textContent = "!";
+        alertCodePill.textContent = "INCOMPLETE CODE";
+        alertTitle.textContent = "Naalu Digits Vendum!";
+        alertMessage.textContent = "4 digits-um fill pannitu scan pannu detective!";
+        alertActions.innerHTML = "";
+        const okBtn = document.createElement("button");
+        okBtn.type = "button";
+        okBtn.className = "btn-ghost";
+        okBtn.textContent = "Back to Entry";
+        okBtn.addEventListener("click", () => {
+          closeScanAlert();
+          (m3CodeInputs.find((i) => !i.value.trim()) || m3CodeInputs[0]).focus();
+        });
+        alertActions.appendChild(okBtn);
+        alertOverlay.classList.add("active");
+        return;
+      }
+
+      isM3Scanning = true;
+      m3ScanStatusBar.classList.add("active");
+      m3ScanFill.style.width = "0%";
+      m3ScanStatusLabel.textContent = "Final seal check pogudhu…";
+      void m3ScanFill.offsetWidth;
+      m3ScanFill.style.width = "100%";
+
+      alertBox.classList.remove("is-pass", "is-fail");
+      alertBox.classList.add("is-scanning");
+      alertIcon.textContent = "◈";
+      alertCodePill.textContent = `CHECKING • ${entered}`;
+      alertTitle.textContent = "Final Code Scan Nadakkudhu…";
+      alertMessage.textContent = "Climax-ku door open aagudha nu paapom…";
+      alertActions.innerHTML = "";
+      alertOverlay.classList.add("active");
+
+      playChime(392, 0.28, "triangle", 0.03);
+
+      setTimeout(() => {
+        if (!isM3Scanning) return;
+        m3ScanStatusLabel.textContent = "Almost unlocked…";
+        alertMessage.textContent = "Heart beat increase aagudha? Hold on…";
+      }, 780);
+
+      m3ScanTimer = setTimeout(() => {
+        isM3Scanning = false;
+        const challenge = MYSTERY_CHALLENGES.find((c) => c.id === "mystery-3");
+        const validAnswers = ((challenge && challenge.answers) || []).map((a) => String(a).trim());
+        const passed = validAnswers.includes(entered);
+
+        alertBox.classList.remove("is-scanning", "is-pass", "is-fail");
+        void alertBox.offsetWidth;
+        alertActions.innerHTML = "";
+        alertCodePill.textContent = `FINAL • ${entered.split("").join(" ")}`;
+
+        if (passed) {
+          m3ScanStatusLabel.textContent = "Final seal broken!";
+          m3CodeInputs.forEach((inp) => {
+            inp.disabled = true;
+            inp.classList.add("verified");
+          });
+          m3CodeSubmit.style.display = "none";
+
+          alertBox.classList.add("is-pass");
+          alertIcon.textContent = "✦";
+          alertTitle.textContent = "SEMMA! Final Seal-um Udachita!";
+          alertMessage.textContent = "Oru chinna confusion-um illama moonu mysteries-um finish pannita! Ippo… surprise-ku ready-aa?";
+
+          const goBtn = document.createElement("button");
+          goBtn.type = "button";
+          goBtn.className = "btn-challenge";
+          goBtn.innerHTML = '<span aria-hidden="true">✦</span><span>Vaasal-ku Poga!</span><span aria-hidden="true">✦</span>';
+          goBtn.addEventListener("click", () => {
+            closeScanAlert();
+            showRitual("Moonu mysteries-um clear! Ippo namma vaasal-ku vazhi open aagudhu…", 1500, openWishView);
+          });
+          alertActions.appendChild(goBtn);
+
+          playChime(523.25, 0.85, "sine", 0.045);
+          setTimeout(() => playChime(659.25, 0.9, "triangle", 0.035), 140);
+          setTimeout(() => playChime(783.99, 1.0, "sine", 0.04), 280);
+          spawnCelebrationBurst(cw * 0.5, ch * 0.45, 64);
+        } else {
+          const pick = M3_CODE_FAIL_MESSAGES[m3CodeFailIdx % M3_CODE_FAIL_MESSAGES.length];
+          m3CodeFailIdx += 1;
+          m3ScanStatusLabel.textContent = "No match found • Retry";
+          alertBox.classList.add("is-fail");
+          alertIcon.textContent = "✕";
+          alertTitle.textContent = pick.title;
+          alertMessage.textContent = `${pick.message} (Code: ${entered})`;
+
+          const retryBtn = document.createElement("button");
+          retryBtn.type = "button";
+          retryBtn.className = "btn-challenge";
+          retryBtn.innerHTML = `<span>${pick.btn}</span>`;
+          retryBtn.addEventListener("click", () => {
+            closeScanAlert();
+            clearM3CodeForRetry();
+          });
+          alertActions.appendChild(retryBtn);
+
+          playChime(196, 0.38, "sawtooth", 0.025);
+        }
+      }, 1620);
+    }
+
+    m3CodeInputs.forEach((input, idx) => {
+      input.addEventListener("input", (e) => {
+        if (isM3Scanning) return;
+        const cleaned = e.target.value.replace(/\D/g, "").slice(-1);
+        e.target.value = cleaned;
+        if (cleaned && idx < m3CodeInputs.length - 1) m3CodeInputs[idx + 1].focus();
+        const full = m3CodeInputs.map((i) => i.value.trim()).join("");
+        if (full.length === 4) {
+          input.blur();
+          setTimeout(() => runMysteryThreeScan(full), 180);
+        }
+      });
+      input.addEventListener("keydown", (e) => {
+        if (e.key === "Backspace" && !input.value && idx > 0) {
+          m3CodeInputs[idx - 1].focus();
+          m3CodeInputs[idx - 1].value = "";
+        }
+      });
+      input.addEventListener("paste", (e) => {
+        e.preventDefault();
+        if (isM3Scanning) return;
+        const pasted = (e.clipboardData || window.clipboardData).getData("text").replace(/\D/g, "").slice(0, 4);
+        pasted.split("").forEach((ch, offset) => { if (m3CodeInputs[offset]) m3CodeInputs[offset].value = ch; });
+        const nextIdx = Math.min(pasted.length, m3CodeInputs.length - 1);
+        m3CodeInputs[nextIdx].focus();
+        if (pasted.length === 4) {
+          m3CodeInputs[nextIdx].blur();
+          setTimeout(() => runMysteryThreeScan(pasted), 200);
+        }
+      });
+    });
+
+    m3CodeForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      runMysteryThreeScan(m3CodeInputs.map((i) => i.value.trim()).join(""));
+    });
 
     const M2_WRONG_PAPER_MESSAGES = [
       {
@@ -4714,21 +6157,23 @@
       challengeView.classList.add("view-hidden");
       mysteryOneFlow.classList.add("view-hidden");
       mysteryTwoFlow.classList.add("view-hidden");
+      mysteryThreeFlow.classList.add("view-hidden");
       challengeCardEl.classList.add("view-hidden");
       wishView.classList.remove("view-hidden");
 
       // Reset to Indian Home Doorstep first (keep birthday title hidden until bulb lights!)
-      body.classList.remove("mystery-mode", "mystery-two-mode", "revealed", "wish-lit-mode");
+      body.classList.remove("mystery-mode", "mystery-two-mode", "mystery-three-mode", "revealed", "wish-lit-mode");
       body.classList.add("wish-dark-mode");
       mysteryMode = false;
       mysteryTwoMode = false;
+      mysteryThreeMode = false;
       revealedMode = false;
 
       indianHomeSvg.classList.remove("door-open");
       switchBtn.classList.remove("is-on");
       switchBtn.setAttribute("aria-pressed", "false");
       switchLed.classList.remove("on");
-      switchHintLabel.textContent = "Tap to Switch ON";
+      switchHintLabel.textContent = "Thatti ON Pannu!";
       setBulbState("off");
       sideDecorLeft.classList.remove("visible");
       sideDecorRight.classList.remove("visible");
@@ -4737,8 +6182,8 @@
       wishSwitchStage.classList.add("view-hidden");
       wishBulbStage.classList.add("view-hidden");
 
-      document.title = "Veedu Vaa — Almost There!";
-      document.getElementById("brand-mark").textContent = "Home Entrance";
+      document.title = "Vaasal-ku Vandhuta — Almost Anga!";
+      document.getElementById("brand-mark").textContent = "Veetu Vaasal";
       window.scrollTo({ top: 0, behavior: "instant" });
       playChime(330, 0.65, "triangle", 0.032);
     }
@@ -4749,7 +6194,7 @@
       setTimeout(() => {
         wishHomeStage.classList.add("view-hidden");
         wishSwitchStage.classList.remove("view-hidden");
-        document.getElementById("brand-mark").textContent = "Dark Room • Find the Switch";
+        document.getElementById("brand-mark").textContent = "Iruttu Room • Switch-ah Thedu";
         window.scrollTo({ top: 0, behavior: "smooth" });
       }, 650);
     });
@@ -4759,13 +6204,13 @@
       switchBtn.classList.add("is-on");
       switchBtn.setAttribute("aria-pressed", "true");
       switchLed.classList.add("on");
-      switchHintLabel.textContent = "SWITCHED ON! CLICK!";
+      switchHintLabel.textContent = "ON Aayiduchu! CLICK!";
       playChime(620, 0.07, "square", 0.025);
 
       setTimeout(() => {
         wishSwitchStage.classList.add("view-hidden");
         wishBulbStage.classList.remove("view-hidden");
-        document.getElementById("brand-mark").textContent = "Gundu Bulb Warming Up…";
+        document.getElementById("brand-mark").textContent = "Gundu Bulb Ready Aagudhu…";
         runGunduBulbSequence(true);
       }, 520);
     });
@@ -4814,11 +6259,13 @@
           introView.classList.add("view-hidden");
           wishView.classList.add("view-hidden");
           mysteryTwoFlow.classList.add("view-hidden");
+          mysteryThreeFlow.classList.add("view-hidden");
           challengeView.classList.remove("view-hidden");
-          body.classList.remove("revealed", "mystery-two-mode");
+          body.classList.remove("revealed", "mystery-two-mode", "mystery-three-mode");
           body.classList.add("mystery-mode");
           revealedMode = false;
           mysteryTwoMode = false;
+          mysteryThreeMode = false;
           mysteryMode = true;
           document.title = "Mystery 1 — The Frozen Barcode";
           document.getElementById("brand-mark").textContent = "Mystery 1 • Active";
@@ -4903,17 +6350,19 @@
 
     document.getElementById("btn-replay").addEventListener("click", () => {
       clearBulbTimers();
-      body.classList.remove("revealed", "mystery-mode", "mystery-two-mode", "wish-dark-mode", "wish-lit-mode");
+      body.classList.remove("revealed", "mystery-mode", "mystery-two-mode", "mystery-three-mode", "wish-dark-mode", "wish-lit-mode");
       setBulbState("off");
       sideDecorLeft.classList.remove("visible");
       sideDecorRight.classList.remove("visible");
       revealedMode = false;
       mysteryMode = false;
       mysteryTwoMode = false;
+      mysteryThreeMode = false;
       wishView.classList.add("view-hidden");
       challengeView.classList.add("view-hidden");
       mysteryOneFlow.classList.add("view-hidden");
       mysteryTwoFlow.classList.add("view-hidden");
+      mysteryThreeFlow.classList.add("view-hidden");
       challengeCardEl.classList.add("view-hidden");
       introView.classList.remove("view-hidden");
       document.title = "Mystery Awaits — A Sealed Invitation";
@@ -4924,4 +6373,5 @@
     });
   </script>
 </body>
+
 </html>
