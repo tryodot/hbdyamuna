@@ -3693,6 +3693,123 @@
         display: none;
       }
     }
+    /* =====================================================================
+       PHOTO & VIDEO REMINDER SECTION (Between Hero & Scroll-Combine)
+       ===================================================================== */
+    .photo-video-section {
+      min-height: 76dvh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 4.5rem max(1.1rem, env(safe-area-inset-right)) 4.5rem max(1.1rem, env(safe-area-inset-left));
+      position: relative;
+    }
+
+    .pv-wrap {
+      max-width: 38rem;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1.35rem;
+    }
+
+    .pv-icons-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: clamp(1.2rem, 6vw, 2.4rem);
+      margin-bottom: 0.4rem;
+    }
+
+    .pv-icon-tile {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.55rem;
+    }
+
+    .pv-svg {
+      width: clamp(78px, 21vw, 108px);
+      height: auto;
+      display: block;
+      filter: drop-shadow(0 12px 26px rgba(240, 183, 117, 0.25));
+    }
+
+    .pv-photo-svg {
+      animation: pvPhotoBob 3.4s ease-in-out infinite alternate;
+    }
+
+    .pv-video-svg {
+      animation: pvVideoBob 3.4s ease-in-out infinite alternate-reverse;
+    }
+
+    @keyframes pvPhotoBob {
+      from { transform: translateY(0) rotate(-3deg); }
+      to { transform: translateY(-7px) rotate(3deg); }
+    }
+
+    @keyframes pvVideoBob {
+      from { transform: translateY(0) rotate(3deg); }
+      to { transform: translateY(-7px) rotate(-3deg); }
+    }
+
+    .pv-flash-ring {
+      transform-origin: 76px 30px;
+      animation: pvFlash 2.6s ease-out infinite;
+    }
+
+    @keyframes pvFlash {
+      0%, 70%, 100% { transform: scale(0.4); opacity: 0; }
+      78% { transform: scale(1.25); opacity: 0.95; }
+      88% { transform: scale(1.9); opacity: 0; }
+    }
+
+    .pv-rec-dot {
+      animation: pvRecBlink 1.1s steps(2, start) infinite;
+    }
+
+    @keyframes pvRecBlink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.2; }
+    }
+
+    .pv-chip-label {
+      font-size: 0.68rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--accent-candle);
+      opacity: 0.9;
+    }
+
+    .pv-eyebrow {
+      font-size: 0.72rem;
+      letter-spacing: 0.26em;
+      text-transform: uppercase;
+      color: var(--accent-crimson);
+    }
+
+    .pv-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.55rem, 6vw, 2.75rem);
+      line-height: 1.24;
+      color: var(--accent-gold);
+      text-shadow:
+        0 0 26px rgba(245, 207, 134, 0.36),
+        0 4px 18px rgba(0, 0, 0, 0.75);
+    }
+
+    .pv-sub {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: clamp(1.1rem, 4.2vw, 1.38rem);
+      line-height: 1.6;
+      color: var(--text-secondary);
+      max-width: 28rem;
+    }
   </style>
 </head>
 
@@ -3765,10 +3882,53 @@
           vechirukkira unmaiya kandupidi!
         </p>
         <div class="hero-actions">
-          <a href="#scroll-combine" class="scroll-cue">
+          <a href="#scroll-photo-video" class="scroll-cue">
             <span>Keezhe scroll panni paaru</span>
             <span class="scroll-line" aria-hidden="true"></span>
           </a>
+        </div>
+      </section>
+
+      <!-- Scroll Reminder: Photo & Video eduka Marandhidatha -->
+      <section class="photo-video-section" id="scroll-photo-video" aria-label="Memory Reminder">
+        <div class="pv-wrap m1-reveal">
+          <span class="pv-eyebrow">Oru Chinna Reminder</span>
+
+          <div class="pv-icons-row" aria-hidden="true">
+            <!-- Animated Photo Camera SVG -->
+            <div class="pv-icon-tile">
+              <svg class="pv-svg pv-photo-svg" viewBox="0 0 110 88" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect x="12" y="22" width="86" height="54" rx="12" fill="#231429" stroke="#f5cf86" stroke-width="2.4"/>
+                <path d="M36 22L42 12H68L74 22" fill="#2e1934" stroke="#f5cf86" stroke-width="2.2" stroke-linejoin="round"/>
+                <circle cx="55" cy="49" r="16" fill="#0d0710" stroke="#f0b775" stroke-width="2.4"/>
+                <circle cx="55" cy="49" r="9" fill="#3a2542" stroke="#ffe8b8" stroke-opacity="0.6" stroke-width="1.5"/>
+                <circle cx="58" cy="45" r="2.6" fill="#ffffff" fill-opacity="0.85"/>
+                <!-- Animated Flash Burst -->
+                <circle cx="76" cy="30" r="3.6" fill="#ffe08a"/>
+                <circle class="pv-flash-ring" cx="76" cy="30" r="9" stroke="#fff3c4" stroke-width="2.2"/>
+              </svg>
+              <span class="pv-chip-label">Photo</span>
+            </div>
+
+            <!-- Animated Video Camera SVG -->
+            <div class="pv-icon-tile">
+              <svg class="pv-svg pv-video-svg" viewBox="0 0 110 88" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect x="10" y="24" width="66" height="44" rx="10" fill="#231429" stroke="#f5cf86" stroke-width="2.4"/>
+                <path d="M76 38L98 26V66L76 54V38Z" fill="#2e1934" stroke="#f5cf86" stroke-width="2.4" stroke-linejoin="round"/>
+                <!-- Blinking REC dot -->
+                <circle class="pv-rec-dot" cx="26" cy="38" r="5" fill="#e63946"/>
+                <text x="36" y="42" fill="#ff99ad" font-family="Inter, sans-serif" font-size="10" font-weight="700" letter-spacing="0.8">REC</text>
+                <!-- Subtle reel bars -->
+                <rect x="22" y="53" width="38" height="4" rx="2" fill="#f0b775" fill-opacity="0.45"/>
+              </svg>
+              <span class="pv-chip-label">Video</span>
+            </div>
+          </div>
+
+          <h2 class="pv-title">Photo video eduka Marandhidatha</h2>
+          <p class="pv-sub">
+            Indha chinna moments ellam miss aagama capture pannidu — nalla memories eppovume forever irukkanum! 😉
+          </p>
         </div>
       </section>
 
