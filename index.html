@@ -3810,6 +3810,293 @@
       color: var(--text-secondary);
       max-width: 28rem;
     }
+
+    /* =====================================================================
+       MYSTERY 4 THEME — Rose-Gold Mirror Twilight (Mobile-First, NO CARDS)
+       ===================================================================== */
+    body.mystery-four-mode {
+      --bg-void: #0e060b;
+      --bg-plum: #210e1a;
+      --bg-velvet: #2c1422;
+      --border-eerie: rgba(244, 172, 192, 0.25);
+      --border-accent: rgba(245, 207, 134, 0.48);
+      background:
+        radial-gradient(ellipse 75% 48% at 50% 6%, rgba(214, 108, 146, 0.24), transparent 65%),
+        radial-gradient(ellipse 65% 45% at 18% 72%, rgba(245, 207, 134, 0.16), transparent 68%),
+        radial-gradient(ellipse 60% 45% at 85% 84%, rgba(164, 72, 128, 0.18), transparent 68%),
+        linear-gradient(180deg, #0e060b 0%, #200e19 50%, #110811 100%);
+    }
+
+    body.mystery-four-mode .mist-layer {
+      opacity: 0.28;
+      background:
+        radial-gradient(ellipse 45% 28% at 24% 26%, rgba(244, 168, 190, 0.24), transparent 70%),
+        radial-gradient(ellipse 40% 26% at 76% 68%, rgba(245, 207, 134, 0.2), transparent 70%),
+        radial-gradient(ellipse 35% 20% at 50% 90%, rgba(255, 214, 224, 0.16), transparent 70%);
+    }
+
+    body.mystery-four-mode .scroll-thread {
+      background: linear-gradient(90deg, transparent, #f48fb1, var(--accent-gold), #ffe5ec);
+      box-shadow: 0 0 12px rgba(244, 143, 177, 0.6);
+    }
+
+    .mystery-four-flow {
+      width: 100%;
+      max-width: 56rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2.2rem;
+    }
+
+    .m4-badge {
+      padding: 0.36rem 1rem;
+      border-radius: 999px;
+      font-size: 0.7rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      border: 1px solid rgba(244, 168, 190, 0.45);
+      background: rgba(46, 16, 32, 0.65);
+      color: #ffd6e0;
+      backdrop-filter: blur(6px);
+    }
+
+    .m4-hero {
+      min-height: 76dvh;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 1.5rem 0.5rem;
+    }
+
+    .m4-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.58rem, 6vw, 2.9rem);
+      line-height: 1.24;
+      color: #fff2f6;
+      text-shadow: 0 0 28px rgba(244, 143, 177, 0.42);
+      margin-bottom: 0.9rem;
+    }
+
+    .mirror-svg {
+      width: min(176px, 48vw);
+      height: auto;
+      margin: 0.7rem auto 1.2rem;
+      display: block;
+      filter: drop-shadow(0 16px 34px rgba(244, 143, 177, 0.28));
+      animation: mirrorFloat 4.2s ease-in-out infinite alternate;
+    }
+
+    @keyframes mirrorFloat {
+      from { transform: translateY(0); }
+      to { transform: translateY(-8px); }
+    }
+
+    .mirror-glint {
+      animation: mirrorGlintSweep 3.4s ease-in-out infinite;
+    }
+
+    @keyframes mirrorGlintSweep {
+      0%, 40% { transform: translateX(-60px); opacity: 0; }
+      55% { opacity: 0.55; }
+      85%, 100% { transform: translateX(90px); opacity: 0; }
+    }
+
+    .m4-section-tag {
+      font-size: 0.72rem;
+      letter-spacing: 0.26em;
+      text-transform: uppercase;
+      color: #f7a8c4;
+      margin-bottom: 0.65rem;
+      display: block;
+    }
+
+    .m4-clue-stage {
+      width: 100%;
+      max-width: 44rem;
+      padding: 2.5rem 0.65rem 3rem;
+      text-align: center;
+    }
+
+    .m4-tamil-lines {
+      position: relative;
+      margin: 2rem auto 0;
+      padding-left: 1.85rem;
+      max-width: 38rem;
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      gap: 1.85rem;
+    }
+
+    .m4-tamil-lines::before {
+      content: "";
+      position: absolute;
+      left: 0.55rem;
+      top: 0.4rem;
+      bottom: 0.4rem;
+      width: 2px;
+      background: rgba(244, 168, 190, 0.18);
+    }
+
+    .m4-spine-fill {
+      position: absolute;
+      left: 0.55rem;
+      top: 0.4rem;
+      width: 2px;
+      height: 0%;
+      background: linear-gradient(180deg, #f48fb1, var(--accent-gold), #ffe5ec);
+      box-shadow: 0 0 12px rgba(244, 143, 177, 0.75);
+      transition: height 0.08s linear;
+    }
+
+    .m4-step {
+      position: relative;
+      font-family: "Noto Serif Tamil", var(--font-serif);
+      font-size: clamp(1.02rem, 4vw, 1.3rem);
+      line-height: 1.82;
+      color: rgba(255, 232, 240, 0.22);
+      filter: blur(1.8px);
+      transform: translateX(12px);
+      transition: color 0.65s ease, filter 0.65s ease, transform 0.75s var(--ease-out-expo), text-shadow 0.65s ease;
+    }
+
+    .m4-step::before {
+      content: "";
+      position: absolute;
+      left: calc(-1.85rem + 0.55rem - 5px);
+      top: 0.62em;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: #200e19;
+      border: 1.5px solid rgba(244, 168, 190, 0.4);
+      transition: background 0.45s ease, border-color 0.45s ease, box-shadow 0.45s ease, transform 0.45s ease;
+    }
+
+    .m4-step.lit {
+      color: #fff2f6;
+      filter: blur(0);
+      transform: translateX(0);
+    }
+
+    .m4-step.lit::before {
+      background: #f48fb1;
+      border-color: #fff0f5;
+      box-shadow: 0 0 14px rgba(244, 143, 177, 0.9);
+      transform: scale(1.18);
+    }
+
+    .m4-step.final.lit {
+      color: var(--accent-gold);
+      text-shadow: 0 0 22px rgba(245, 207, 134, 0.4);
+    }
+
+    .m4-step.final.lit::before {
+      background: var(--accent-gold);
+      border-color: #fff7d6;
+      box-shadow: 0 0 16px rgba(245, 207, 134, 0.95);
+    }
+
+    @media (min-width: 640px) {
+      .m4-tamil-lines {
+        padding-left: 3.4rem;
+        gap: 2.3rem;
+      }
+      .m4-tamil-lines::before,
+      .m4-spine-fill {
+        left: 1.05rem;
+      }
+      .m4-step::before {
+        left: calc(-3.4rem + 1.05rem - 5px);
+      }
+    }
+
+    .m4-verify-stage {
+      width: 100%;
+      max-width: 44rem;
+      padding: 1.5rem 0.5rem 4rem;
+      text-align: center;
+    }
+
+    .m4-char-box {
+      border-bottom-color: rgba(244, 168, 190, 0.55) !important;
+      background: linear-gradient(180deg, rgba(64, 22, 44, 0.16), rgba(46, 16, 32, 0.46)) !important;
+      color: #ffe5ec !important;
+      text-transform: uppercase;
+    }
+
+    .m4-char-box:focus {
+      border-bottom-color: var(--accent-gold) !important;
+      box-shadow: 0 12px 24px -10px rgba(244, 143, 177, 0.48) !important;
+    }
+
+    .m4-char-box.verified {
+      border-bottom-color: #52b788 !important;
+      color: #b7e4c7 !important;
+    }
+
+    #m4-scan-fill {
+      background: linear-gradient(90deg, #f48fb1, var(--accent-gold), #ffe5ec, #ffffff);
+    }
+
+    /* 10-second countdown badge inside Ulle Poga popup */
+    .countdown-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.45rem;
+      margin: 0.35rem 0 1.15rem;
+    }
+
+    .countdown-num {
+      width: 82px;
+      height: 82px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-family: var(--font-display);
+      font-size: 2.35rem;
+      font-weight: 900;
+      color: var(--accent-gold);
+      border: 2.5px solid rgba(245, 207, 134, 0.75);
+      background: radial-gradient(circle at 35% 30%, rgba(245, 207, 134, 0.2), rgba(20, 10, 22, 0.92));
+      box-shadow: 0 0 28px rgba(245, 207, 134, 0.45), inset 0 0 14px rgba(194, 59, 90, 0.28);
+      transition: transform 0.16s ease, border-color 0.25s ease, color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .countdown-num.tick-pop {
+      animation: cdTickPop 0.36s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .countdown-num.zero {
+      color: #fff6d6;
+      border-color: #52b788;
+      background: radial-gradient(circle at 35% 30%, rgba(82, 183, 136, 0.45), rgba(16, 46, 34, 0.95));
+      box-shadow: 0 0 42px rgba(82, 183, 136, 0.8), 0 0 70px rgba(245, 207, 134, 0.5);
+    }
+
+    @keyframes cdTickPop {
+      0% { transform: scale(1.22); }
+      100% { transform: scale(1); }
+    }
+
+    .countdown-status {
+      font-family: "Courier New", Courier, monospace;
+      font-size: 0.76rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #f6d79c;
+    }
+
+    /* Clean balanced padding in final wish view now that side strip lights are removed */
+    .wish-view {
+      padding-left: max(1.1rem, env(safe-area-inset-left)) !important;
+      padding-right: max(1.1rem, env(safe-area-inset-right)) !important;
+    }
   </style>
 </head>
 
@@ -4425,6 +4712,100 @@
         </div>
       </div>
 
+      <!-- Dedicated Mystery 4 Experience (Tamil Mirror Clue → DY24 Alphanumeric Code) -->
+      <div id="mystery-four-flow" class="mystery-four-flow view-hidden">
+        <div class="m4-hero">
+          <div class="m1-badge-row">
+            <span class="m4-badge">Mystery 4 of <span id="m4-total-count">4</span></span>
+            <span class="m4-badge">Kadaisi Ragasiyam</span>
+          </div>
+
+          <!-- Animated Mystery Star-Compass & Sealed Envelope SVG (no mirror/gift spoiler) -->
+          <svg class="mirror-svg" viewBox="0 0 180 180" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <defs>
+              <linearGradient id="envGrad" x1="20" y1="40" x2="160" y2="145" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#4a1e36"/>
+                <stop offset="1" stop-color="#220c1a"/>
+              </linearGradient>
+              <linearGradient id="goldTrim" x1="20" y1="40" x2="160" y2="145" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#ffe5b4"/>
+                <stop offset="0.5" stop-color="#f48fb1"/>
+                <stop offset="1" stop-color="#d493a8"/>
+              </linearGradient>
+              <radialGradient id="sealGlow" cx="0.5" cy="0.5" r="0.55">
+                <stop stop-color="#ffd6e0"/>
+                <stop offset="1" stop-color="#c23b5a"/>
+              </radialGradient>
+            </defs>
+            <!-- Soft halo circle -->
+            <circle cx="90" cy="90" r="68" stroke="#f5cf86" stroke-opacity="0.22" stroke-width="1.5" stroke-dasharray="6 6"/>
+            <!-- Floating sparkle stars -->
+            <path d="M90 12L92.5 21L101 23.5L92.5 26L90 35L87.5 26L79 23.5L87.5 21L90 12Z" fill="#ffe8b8"/>
+            <path d="M28 52L29.5 57L34.5 58.5L29.5 60L28 65L26.5 60L21.5 58.5L26.5 57L28 52Z" fill="#ffd6e0"/>
+            <path d="M152 46L153.5 51L158.5 52.5L153.5 54L152 59L150.5 54L145.5 52.5L150.5 51L152 46Z" fill="#ffe8b8"/>
+            <!-- Velvet Sealed Envelope -->
+            <rect x="26" y="56" width="128" height="82" rx="12" fill="url(#envGrad)" stroke="url(#goldTrim)" stroke-width="2.2"/>
+            <path d="M28 62L90 106L152 62" stroke="url(#goldTrim)" stroke-width="2.2" stroke-linejoin="round" fill="none"/>
+            <path d="M28 134L70 96" stroke="#f48fb1" stroke-opacity="0.32" stroke-width="1.6"/>
+            <path d="M152 134L110 96" stroke="#f48fb1" stroke-opacity="0.32" stroke-width="1.6"/>
+            <!-- Wax Seal Heart-Star Emblem -->
+            <circle cx="90" cy="102" r="17" fill="url(#sealGlow)" stroke="#ffe5b4" stroke-width="2"/>
+            <path d="M90 93L92.2 98.8L98.5 99.5L93.8 103.6L95.2 109.8L90 106.5L84.8 109.8L86.2 103.6L81.5 99.5L87.8 98.8L90 93Z" fill="#fff5e0"/>
+          </svg>
+
+          <span class="m4-section-tag">Final Step • Oru Azhagaana Clue</span>
+          <h1 class="m4-title">Kadaisi Surprise Wait Pannudhu</h1>
+          <a href="#m4-clue-section" class="scroll-cue" style="margin-top: 1.2rem;">
+            <span>Keezhe scroll panni clue paaru</span>
+            <span class="scroll-line" aria-hidden="true"></span>
+          </a>
+        </div>
+
+        <!-- Scroll-illuminated Tamil Clue Timeline (NO card boxes) -->
+        <div class="m4-clue-stage" id="m4-clue-section">
+          <span class="m4-section-tag">Clue • Nalla Padi</span>
+          <h2 class="m4-title" style="font-size: clamp(1.38rem, 4.8vw, 2.2rem);">Enga Olinjirukku?</h2>
+          <div class="m4-tamil-lines" id="m4-timeline">
+            <div class="m4-spine-fill" id="m4-spine-fill" aria-hidden="true"></div>
+            <p class="m4-step">சுற்றிச் சுற்றி உன் பயணம் தொடர்ந்தது…<br />அடுத்த பரிசு மட்டும் சற்று அழகானது!</p>
+            <p class="m4-step">உன் முகம் பார்த்து நீ சிரிக்கும் இடம்,<br />உன்னை நீயே ரசிக்கும் இடம்,<br />தினமும் உன் அழகுக்கு துணையாக இருக்கும் இடம்…</p>
+            <p class="m4-step final">அங்கே தேடு யமுனா,<br />உனக்காக ஒரு சின்ன surprise காத்திருக்கிறது!</p>
+          </div>
+        </div>
+
+        <!-- Alphanumeric 4-Character Code Terminal (DY24 / dy24) -->
+        <div class="m4-verify-stage m1-reveal" id="m4-verify-section">
+          <span class="m4-section-tag">Final Key • Letters + Numbers</span>
+          <h2 class="m4-title" style="font-size: clamp(1.35rem, 4.6vw, 2.15rem);">Secret Code-ah Enter Pannu</h2>
+          <p class="m1-barcode-hint" style="margin-top: -0.4rem; color: #f6cedc;">
+            4 characters enter panna udane auto-verify aagidum! (Capital / Small — rendume OK)
+          </p>
+
+          <form id="m4-form" autocomplete="off" novalidate>
+            <div class="digit-inputs" role="group" aria-label="Mystery 4 four-character gift code">
+              <input class="digit-box m4-char-box" type="text" autocapitalize="characters" maxlength="1" aria-label="Character 1" data-m4-char="0" />
+              <input class="digit-box m4-char-box" type="text" autocapitalize="characters" maxlength="1" aria-label="Character 2" data-m4-char="1" />
+              <input class="digit-box m4-char-box" type="text" autocapitalize="characters" maxlength="1" aria-label="Character 3" data-m4-char="2" />
+              <input class="digit-box m4-char-box" type="text" autocapitalize="characters" maxlength="1" aria-label="Character 4" data-m4-char="3" />
+            </div>
+
+            <div class="scan-status-bar" id="m4-scan-status-bar" aria-live="polite">
+              <div class="scan-track"><div class="scan-fill" id="m4-scan-fill"></div></div>
+              <span class="scan-status-label" id="m4-scan-status-label">Secret code check aagudhu…</span>
+            </div>
+
+            <div class="m1-inline-actions">
+              <span class="auto-scan-note" style="color: #f4b6cc;">Auto-Verify Armed • 4 Characters</span>
+              <button class="btn-challenge" id="m4-submit-btn" type="submit">
+                <span aria-hidden="true">✦</span>
+                <span>Check Secret Code</span>
+                <span aria-hidden="true">✦</span>
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+
       <!-- Generic Challenge Card (used automatically for future Mystery 2, 3, etc.) -->
       <div class="challenge-card view-hidden" id="challenge-card">
         <div class="challenge-progress">
@@ -4459,26 +4840,6 @@
     <section id="wish-view" class="wish-view view-hidden" aria-label="Final Reveal">
       <!-- Warm tungsten room glow -->
       <div class="bulb-room-glow" id="bulb-room-glow" aria-hidden="true"></div>
-
-      <!-- Decorative Side Garlands (Left & Right) -->
-      <div class="side-decor left" id="side-decor-left" aria-hidden="true">
-        <span class="decor-bulb marigold"></span>
-        <span class="decor-bulb pink"></span>
-        <span class="decor-bulb"></span>
-        <span class="decor-bulb marigold"></span>
-        <span class="decor-bulb green"></span>
-        <span class="decor-bulb"></span>
-        <span class="decor-bulb marigold"></span>
-      </div>
-      <div class="side-decor right" id="side-decor-right" aria-hidden="true">
-        <span class="decor-bulb marigold"></span>
-        <span class="decor-bulb green"></span>
-        <span class="decor-bulb"></span>
-        <span class="decor-bulb marigold"></span>
-        <span class="decor-bulb pink"></span>
-        <span class="decor-bulb"></span>
-        <span class="decor-bulb marigold"></span>
-      </div>
 
       <!-- Stage 1: Indian Home Entrance -->
       <div class="wish-stage" id="wish-home-stage">
@@ -4705,8 +5066,13 @@
         mathAnswer: "123",
         answers: ["3003"],
         helpUrl: "https://www.google.com/search?q=atoms+in+water+molecule+x+41&sca_esv=a45f85ef9a74bed4&sxsrf=AKL5yDiuZgJfqU4nCl8Uym_mv5LSYRluXA%3A1798015231137&ei=_4gra-vmB93useMP0ZTy-AY&biw=1920&bih=911&uact=5&oq=atoms+in+water+molecule+x+41&gs_lp=Egxnd3Mtd2l6LXNlcnAiHGF0b21zIGluIHdhdGVyIG1vbGVjdWxlIHggNDEyBRAhGKABMgUQIRifBTIFECEYnwUyBRAhGJ8FMgUQIRifBTIFECEYnwUyBRAhGJ8FMgUQIRifBTIFECEYnwUyBRAhGJ8FSO9BUKgEWI9AcAF4AZABAJgBxwGgAesEqgEDMC40uAEDyAEA-AEBmAIFoAL7BMICChAAGEcY1gQYsAPCAhcQLhjcBhi4BhjaBhjYAhjIAxiwA9gBAcICBhAAGBYYHpgDAIgGAZAGDboGBAgBGBmSBwUxLjMuMaAH1xSyBwUwLjMuMbgH9wTCBwMwLjXIBwqACAE&sclient=gws-wiz-serp"
+      },
+      {
+        id: "mystery-4",
+        type: "mirror",
+        title: "Kadaisi Surprise Wait Pannudhu",
+        answers: ["DY24", "dy24"]
       }
-      // Add Mystery 4+ here later if needed.
     ];
 
     /* =====================================================================
@@ -4719,6 +5085,7 @@
     const mysteryOneFlow = document.getElementById("mystery-one-flow");
     const mysteryTwoFlow = document.getElementById("mystery-two-flow");
     const mysteryThreeFlow = document.getElementById("mystery-three-flow");
+    const mysteryFourFlow = document.getElementById("mystery-four-flow");
     const challengeCardEl = document.getElementById("challenge-card");
     const wishView = document.getElementById("wish-view");
     const ritualOverlay = document.getElementById("ritual-overlay");
@@ -4835,6 +5202,7 @@
     let mysteryMode = false;
     let mysteryTwoMode = false;
     let mysteryThreeMode = false;
+    let mysteryFourMode = false;
     const particles = [];
     const bursts = [];
 
@@ -4910,6 +5278,14 @@
             : `rgba(245, 207, 134, ${a})`;
           ctx.shadowColor = "rgba(245, 207, 134, 0.55)";
           ctx.shadowBlur = 8;
+        } else if (mysteryFourMode) {
+          ctx.fillStyle = p.hue === "crimson"
+            ? `rgba(244, 143, 177, ${a * 0.92})`
+            : `rgba(245, 207, 134, ${a * 0.9})`;
+          ctx.shadowColor = p.hue === "crimson"
+            ? "rgba(244, 143, 177, 0.58)"
+            : "rgba(245, 207, 134, 0.55)";
+          ctx.shadowBlur = 9;
         } else if (mysteryThreeMode) {
           ctx.fillStyle = p.hue === "crimson"
             ? `rgba(245, 207, 134, ${a * 0.9})`
@@ -5057,6 +5433,22 @@
           m2Timeline.querySelectorAll(".m2-step").forEach((step) => {
             const sRect = step.getBoundingClientRect();
             step.classList.toggle("lit", sRect.top < window.innerHeight * 0.74);
+          });
+        }
+        return;
+      }
+
+      // Mystery 4 scroll-driven Tamil mirror timeline spine
+      if (!mysteryFourFlow.classList.contains("view-hidden")) {
+        const m4Timeline = document.getElementById("m4-timeline");
+        const m4SpineFill = document.getElementById("m4-spine-fill");
+        if (m4Timeline && m4SpineFill) {
+          const tRect = m4Timeline.getBoundingClientRect();
+          const tp = clamp01((window.innerHeight * 0.72 - tRect.top) / Math.max(1, tRect.height * 0.9));
+          m4SpineFill.style.height = `${(tp * 100).toFixed(1)}%`;
+          m4Timeline.querySelectorAll(".m4-step").forEach((step) => {
+            const sRect = step.getBoundingClientRect();
+            step.classList.toggle("lit", sRect.top < window.innerHeight * 0.76);
           });
         }
         return;
@@ -5230,10 +5622,12 @@
       challengeView.classList.remove("view-hidden");
       mysteryTwoFlow.classList.remove("view-hidden");
       mysteryThreeFlow.classList.add("view-hidden");
-      body.classList.remove("mystery-mode", "mystery-three-mode", "revealed");
+      mysteryFourFlow.classList.add("view-hidden");
+      body.classList.remove("mystery-mode", "mystery-three-mode", "mystery-four-mode", "revealed");
       body.classList.add("mystery-two-mode");
       mysteryMode = false;
       mysteryThreeMode = false;
+      mysteryFourMode = false;
       revealedMode = false;
       mysteryTwoMode = true;
       document.title = "Mystery 2 — A Quiet Spark";
@@ -5465,6 +5859,7 @@
     document.getElementById("m1-total-count").textContent = String(MYSTERY_CHALLENGES.length);
     document.getElementById("m2-total-count").textContent = String(MYSTERY_CHALLENGES.length);
     document.getElementById("m3-total-count").textContent = String(MYSTERY_CHALLENGES.length);
+    document.getElementById("m4-total-count").textContent = String(MYSTERY_CHALLENGES.length);
 
     /* =====================================================================
        MYSTERY 2: AUTO-VERIFY SECRET CODE (2412) & SCANNING MODAL
@@ -5518,11 +5913,13 @@
       wishView.classList.add("view-hidden");
       challengeView.classList.remove("view-hidden");
       mysteryThreeFlow.classList.remove("view-hidden");
-      body.classList.remove("mystery-mode", "mystery-two-mode", "revealed", "wish-dark-mode", "wish-lit-mode");
+      mysteryFourFlow.classList.add("view-hidden");
+      body.classList.remove("mystery-mode", "mystery-two-mode", "mystery-four-mode", "revealed", "wish-dark-mode", "wish-lit-mode");
       body.classList.add("mystery-three-mode");
       mysteryMode = false;
       mysteryTwoMode = false;
       mysteryThreeMode = true;
+      mysteryFourMode = false;
       revealedMode = false;
       document.title = "Mystery 3 — Crack the Number";
       document.getElementById("brand-mark").textContent = "Mystery 3 • Final Trial";
@@ -5834,16 +6231,16 @@
 
           alertBox.classList.add("is-pass");
           alertIcon.textContent = "✦";
-          alertTitle.textContent = "SEMMA! Final Seal-um Udachita!";
-          alertMessage.textContent = "Oru chinna confusion-um illama moonu mysteries-um finish pannita! Ippo… surprise-ku ready-aa?";
+          alertTitle.textContent = "SEMMA! Mystery 3 Clear!";
+          alertMessage.textContent = "Super detective pa! Ippo kadaisi oru azhagaana mystery mattum dhaan irukku… ready-aa?";
 
           const goBtn = document.createElement("button");
           goBtn.type = "button";
           goBtn.className = "btn-challenge";
-          goBtn.innerHTML = '<span aria-hidden="true">✦</span><span>Vaasal-ku Poga!</span><span aria-hidden="true">✦</span>';
+          goBtn.innerHTML = '<span aria-hidden="true">✦</span><span>Kadaisi Mystery-ku Poga!</span><span aria-hidden="true">✦</span>';
           goBtn.addEventListener("click", () => {
             closeScanAlert();
-            showRitual("Moonu mysteries-um clear! Ippo namma vaasal-ku vazhi open aagudhu…", 1500, openWishView);
+            showRitual("Seal III unlocked! Kadaisi surprise-ku vazhi open aagudhu…", 1350, openMysteryFour);
           });
           alertActions.appendChild(goBtn);
 
@@ -5910,6 +6307,240 @@
     m3CodeForm.addEventListener("submit", (e) => {
       e.preventDefault();
       runMysteryThreeScan(m3CodeInputs.map((i) => i.value.trim()).join(""));
+    });
+
+    /* =====================================================================
+       MYSTERY 4: MIRROR CLUE & ALPHANUMERIC GIFT CODE (DY24 / dy24)
+       ===================================================================== */
+    const m4Form = document.getElementById("m4-form");
+    const m4Inputs = Array.from(document.querySelectorAll("#m4-form .m4-char-box"));
+    const m4SubmitBtn = document.getElementById("m4-submit-btn");
+    const m4ScanStatusBar = document.getElementById("m4-scan-status-bar");
+    const m4ScanFill = document.getElementById("m4-scan-fill");
+    const m4ScanStatusLabel = document.getElementById("m4-scan-status-label");
+
+    let isM4Scanning = false;
+    let m4ScanTimer = null;
+    let m4FailIdx = 0;
+
+    const M4_FAIL_MESSAGES = [
+      {
+        title: "Aiyayo! Wrong Code-u!",
+        message: "Thappana code pa detective! Clue-ah thirumbi nalla padichu correct-ah adichidu!",
+        btn: "Thirumbi Check Pannu!"
+      },
+      {
+        title: "Oops! Idhu Illa Pa!",
+        message: "Andha 4 characters-ah oru vaati thirumbi paaru… letters + numbers rendume correct-ah irukkanum!",
+        btn: "One More Try!"
+      },
+      {
+        title: "Close! Aana Match Aagala!",
+        message: "Semma try pa, aana indha lock open aaga matengudhu… chinna typo irukka nu check pannu!",
+        btn: "Adutha Try!"
+      }
+    ];
+
+    function clearM4ForRetry() {
+      m4Inputs.forEach((inp) => {
+        inp.value = "";
+        inp.disabled = false;
+        inp.classList.remove("verified");
+      });
+      m4ScanStatusBar.classList.remove("active");
+      m4ScanFill.style.width = "0%";
+      setTimeout(() => m4Inputs[0].focus(), 180);
+    }
+
+    function resetMysteryFour() {
+      if (m4ScanTimer) clearTimeout(m4ScanTimer);
+      isM4Scanning = false;
+      m4FailIdx = 0;
+      closeScanAlert();
+      m4Inputs.forEach((inp) => {
+        inp.value = "";
+        inp.disabled = false;
+        inp.classList.remove("verified");
+      });
+      m4ScanStatusBar.classList.remove("active");
+      m4ScanFill.style.width = "0%";
+      m4SubmitBtn.style.display = "";
+      document.querySelectorAll("#mystery-four-flow .m1-reveal").forEach((el) => {
+        el.classList.remove("in-view");
+        revealObserver.observe(el);
+      });
+      document.querySelectorAll("#m4-timeline .m4-step").forEach((s) => s.classList.remove("lit"));
+      const m4Spine = document.getElementById("m4-spine-fill");
+      if (m4Spine) m4Spine.style.height = "0%";
+    }
+
+    function openMysteryFour() {
+      mysteryOneFlow.classList.add("view-hidden");
+      mysteryTwoFlow.classList.add("view-hidden");
+      mysteryThreeFlow.classList.add("view-hidden");
+      challengeCardEl.classList.add("view-hidden");
+      wishView.classList.add("view-hidden");
+      challengeView.classList.remove("view-hidden");
+      mysteryFourFlow.classList.remove("view-hidden");
+      body.classList.remove("mystery-mode", "mystery-two-mode", "mystery-three-mode", "revealed", "wish-dark-mode", "wish-lit-mode");
+      body.classList.add("mystery-four-mode");
+      mysteryMode = false;
+      mysteryTwoMode = false;
+      mysteryThreeMode = false;
+      mysteryFourMode = true;
+      revealedMode = false;
+      document.title = "Mystery 4 — Kadaisi Ragasiyam";
+      document.getElementById("brand-mark").textContent = "Mystery 4 • Kadaisi Step";
+      resetMysteryFour();
+      window.scrollTo({ top: 0, behavior: "instant" });
+      updateScrollEffects();
+    }
+
+    function runMysteryFourScan(entered) {
+      if (isM4Scanning) return;
+      const clean = entered.trim().toUpperCase();
+      if (clean.length < 4) {
+        alertBox.classList.remove("is-scanning", "is-pass", "is-fail");
+        alertBox.classList.add("is-fail");
+        alertIcon.textContent = "!";
+        alertCodePill.textContent = "INCOMPLETE CODE";
+        alertTitle.textContent = "Naalu Characters Vendum!";
+        alertMessage.textContent = "4 characters-um fill pannitu verify pannu detective!";
+        alertActions.innerHTML = "";
+        const okBtn = document.createElement("button");
+        okBtn.type = "button";
+        okBtn.className = "btn-ghost";
+        okBtn.textContent = "Back to Entry";
+        okBtn.addEventListener("click", () => {
+          closeScanAlert();
+          (m4Inputs.find((i) => !i.value.trim()) || m4Inputs[0]).focus();
+        });
+        alertActions.appendChild(okBtn);
+        alertOverlay.classList.add("active");
+        return;
+      }
+
+      isM4Scanning = true;
+      m4ScanStatusBar.classList.add("active");
+      m4ScanFill.style.width = "0%";
+      m4ScanStatusLabel.textContent = "Gift code check pogudhu…";
+      void m4ScanFill.offsetWidth;
+      m4ScanFill.style.width = "100%";
+
+      alertBox.classList.remove("is-pass", "is-fail");
+      alertBox.classList.add("is-scanning");
+      alertIcon.textContent = "◈";
+      alertCodePill.textContent = `CHECKING • ${clean}`;
+      alertTitle.textContent = "Kadaisi Lock Scan Aagudhu…";
+      alertMessage.textContent = "Surprise door open aagudha nu paapom…";
+      alertActions.innerHTML = "";
+      alertOverlay.classList.add("active");
+
+      playChime(392, 0.28, "triangle", 0.03);
+
+      setTimeout(() => {
+        if (!isM4Scanning) return;
+        m4ScanStatusLabel.textContent = "Almost unlocked…";
+        alertMessage.textContent = "Ready-aa? Suspense climax-ku vandhuta…";
+      }, 780);
+
+      m4ScanTimer = setTimeout(() => {
+        isM4Scanning = false;
+        const challenge = MYSTERY_CHALLENGES.find((c) => c.id === "mystery-4");
+        const validAnswers = ((challenge && challenge.answers) || []).map((a) => String(a).trim().toUpperCase());
+        const passed = validAnswers.includes(clean);
+
+        alertBox.classList.remove("is-scanning", "is-pass", "is-fail");
+        void alertBox.offsetWidth;
+        alertActions.innerHTML = "";
+        alertCodePill.textContent = `GIFT • ${clean.split("").join(" ")}`;
+
+        if (passed) {
+          m4ScanStatusLabel.textContent = "Match confirmed • All cleared!";
+          m4Inputs.forEach((inp) => {
+            inp.disabled = true;
+            inp.classList.add("verified");
+          });
+          m4SubmitBtn.style.display = "none";
+
+          alertBox.classList.add("is-pass");
+          alertIcon.textContent = "✦";
+          alertTitle.textContent = "AHAHA! Azhagu + Brain Combo!";
+          alertMessage.textContent = "Ella 4 mysteries-um mass-ah finish pannita detective! Ippo climax-ku ready-aa?";
+
+          const goBtn = document.createElement("button");
+          goBtn.type = "button";
+          goBtn.className = "btn-challenge";
+          goBtn.innerHTML = '<span aria-hidden="true">✦</span><span>Vaasal-ku Poga!</span><span aria-hidden="true">✦</span>';
+          goBtn.addEventListener("click", () => {
+            closeScanAlert();
+            showRitual("Ella 4 mysteries-um clear! Ippo namma vaasal-ku vazhi open aagudhu…", 1500, openWishView);
+          });
+          alertActions.appendChild(goBtn);
+
+          playChime(523.25, 0.85, "sine", 0.045);
+          setTimeout(() => playChime(659.25, 0.9, "triangle", 0.035), 140);
+          setTimeout(() => playChime(783.99, 1.0, "sine", 0.04), 280);
+          spawnCelebrationBurst(cw * 0.5, ch * 0.45, 68);
+        } else {
+          const pick = M4_FAIL_MESSAGES[m4FailIdx % M4_FAIL_MESSAGES.length];
+          m4FailIdx += 1;
+          m4ScanStatusLabel.textContent = "No match found • Retry";
+          alertBox.classList.add("is-fail");
+          alertIcon.textContent = "✕";
+          alertTitle.textContent = pick.title;
+          alertMessage.textContent = `${pick.message} (Code: ${clean})`;
+
+          const retryBtn = document.createElement("button");
+          retryBtn.type = "button";
+          retryBtn.className = "btn-challenge";
+          retryBtn.innerHTML = `<span>${pick.btn}</span>`;
+          retryBtn.addEventListener("click", () => {
+            closeScanAlert();
+            clearM4ForRetry();
+          });
+          alertActions.appendChild(retryBtn);
+
+          playChime(196, 0.38, "sawtooth", 0.025);
+        }
+      }, 1620);
+    }
+
+    m4Inputs.forEach((input, idx) => {
+      input.addEventListener("input", (e) => {
+        if (isM4Scanning) return;
+        const cleaned = e.target.value.replace(/[^a-zA-Z0-9]/g, "").slice(-1).toUpperCase();
+        e.target.value = cleaned;
+        if (cleaned && idx < m4Inputs.length - 1) m4Inputs[idx + 1].focus();
+        const full = m4Inputs.map((i) => i.value.trim()).join("");
+        if (full.length === 4) {
+          input.blur();
+          setTimeout(() => runMysteryFourScan(full), 180);
+        }
+      });
+      input.addEventListener("keydown", (e) => {
+        if (e.key === "Backspace" && !input.value && idx > 0) {
+          m4Inputs[idx - 1].focus();
+          m4Inputs[idx - 1].value = "";
+        }
+      });
+      input.addEventListener("paste", (e) => {
+        e.preventDefault();
+        if (isM4Scanning) return;
+        const pasted = (e.clipboardData || window.clipboardData).getData("text").replace(/[^a-zA-Z0-9]/g, "").slice(0, 4).toUpperCase();
+        pasted.split("").forEach((ch, offset) => { if (m4Inputs[offset]) m4Inputs[offset].value = ch; });
+        const nextIdx = Math.min(pasted.length, m4Inputs.length - 1);
+        m4Inputs[nextIdx].focus();
+        if (pasted.length === 4) {
+          m4Inputs[nextIdx].blur();
+          setTimeout(() => runMysteryFourScan(pasted), 200);
+        }
+      });
+    });
+
+    m4Form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      runMysteryFourScan(m4Inputs.map((i) => i.value.trim()).join(""));
     });
 
     const M2_WRONG_PAPER_MESSAGES = [
@@ -6119,9 +6750,117 @@
     const gunduBulbSvg = document.getElementById("gundu-bulb-svg");
     const bulbRoomGlow = document.getElementById("bulb-room-glow");
     const bulbCaption = document.getElementById("bulb-caption");
-    const sideDecorLeft = document.getElementById("side-decor-left");
-    const sideDecorRight = document.getElementById("side-decor-right");
     let bulbTimers = [];
+    let countdownInterval = null;
+    let whistleLoopInterval = null;
+    let activeWhistleNodes = [];
+
+    function stopWhistleLoop() {
+      if (whistleLoopInterval) {
+        clearInterval(whistleLoopInterval);
+        whistleLoopInterval = null;
+      }
+      activeWhistleNodes.forEach((node) => {
+        try { node.stop(); } catch (_) {}
+      });
+      activeWhistleNodes = [];
+    }
+
+    function stopCountdown() {
+      if (countdownInterval) {
+        clearInterval(countdownInterval);
+        countdownInterval = null;
+      }
+      stopWhistleLoop();
+    }
+
+    function ensureAudioCtx() {
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        if (audioCtx.state === "suspended") audioCtx.resume();
+      } catch (_) {}
+      return audioCtx;
+    }
+
+    function playClockTick(isEven) {
+      const ctxA = ensureAudioCtx();
+      if (!ctxA) return;
+      try {
+        const now = ctxA.currentTime;
+        // Crisp tick-tock alternating tone
+        const osc = ctxA.createOscillator();
+        const gain = ctxA.createGain();
+        osc.type = "triangle";
+        osc.frequency.setValueAtTime(isEven ? 1150 : 860, now);
+        osc.frequency.exponentialRampToValueAtTime(isEven ? 420 : 320, now + 0.045);
+
+        gain.gain.setValueAtTime(0.0001, now);
+        gain.gain.linearRampToValueAtTime(0.32, now + 0.004);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.065);
+
+        osc.connect(gain);
+        gain.connect(ctxA.destination);
+        osc.start(now);
+        osc.stop(now + 0.08);
+      } catch (_) {}
+    }
+
+    function playLoudWhistle() {
+      const ctxA = ensureAudioCtx();
+      if (!ctxA) return;
+      try {
+        const now = ctxA.currentTime;
+        // Bright loud dual-oscillator rising whistle with subtle vibrato
+        const osc1 = ctxA.createOscillator();
+        const osc2 = ctxA.createOscillator();
+        const lfo = ctxA.createOscillator();
+        const lfoGain = ctxA.createGain();
+        const master = ctxA.createGain();
+
+        osc1.type = "sine";
+        osc2.type = "triangle";
+        osc1.frequency.setValueAtTime(1650, now);
+        osc1.frequency.exponentialRampToValueAtTime(2480, now + 0.22);
+        osc1.frequency.setValueAtTime(2420, now + 0.55);
+        osc1.frequency.exponentialRampToValueAtTime(2780, now + 0.95);
+        osc1.frequency.exponentialRampToValueAtTime(2200, now + 1.55);
+
+        osc2.frequency.setValueAtTime(1655, now);
+        osc2.frequency.exponentialRampToValueAtTime(2490, now + 0.22);
+        osc2.frequency.exponentialRampToValueAtTime(2795, now + 0.95);
+        osc2.frequency.exponentialRampToValueAtTime(2210, now + 1.55);
+
+        lfo.frequency.setValueAtTime(18, now);
+        lfoGain.gain.setValueAtTime(55, now);
+        lfo.connect(lfoGain);
+        lfoGain.connect(osc1.frequency);
+
+        master.gain.setValueAtTime(0.0001, now);
+        master.gain.linearRampToValueAtTime(0.62, now + 0.05);
+        master.gain.setValueAtTime(0.58, now + 1.25);
+        master.gain.exponentialRampToValueAtTime(0.0001, now + 1.75);
+
+        osc1.connect(master);
+        osc2.connect(master);
+        master.connect(ctxA.destination);
+
+        lfo.start(now);
+        osc1.start(now);
+        osc2.start(now);
+        lfo.stop(now + 1.8);
+        osc1.stop(now + 1.8);
+        osc2.stop(now + 1.8);
+        activeWhistleNodes.push(lfo, osc1, osc2);
+      } catch (_) {}
+    }
+
+    function startWhistleLoop() {
+      stopWhistleLoop();
+      playLoudWhistle();
+      whistleLoopInterval = setInterval(() => {
+        playLoudWhistle();
+      }, 2000);
+    }
 
     function clearBulbTimers() {
       bulbTimers.forEach((t) => clearTimeout(t));
@@ -6165,8 +6904,6 @@
             body.classList.remove("wish-dark-mode");
             body.classList.add("revealed", "wish-lit-mode");
             revealedMode = true;
-            sideDecorLeft.classList.add("visible");
-            sideDecorRight.classList.add("visible");
             if (revealCardAfter) {
               wishFrameEl.classList.remove("view-hidden");
             }
@@ -6194,15 +6931,17 @@
       mysteryOneFlow.classList.add("view-hidden");
       mysteryTwoFlow.classList.add("view-hidden");
       mysteryThreeFlow.classList.add("view-hidden");
+      mysteryFourFlow.classList.add("view-hidden");
       challengeCardEl.classList.add("view-hidden");
       wishView.classList.remove("view-hidden");
 
       // Reset to Indian Home Doorstep first (keep birthday title hidden until bulb lights!)
-      body.classList.remove("mystery-mode", "mystery-two-mode", "mystery-three-mode", "revealed", "wish-lit-mode");
+      body.classList.remove("mystery-mode", "mystery-two-mode", "mystery-three-mode", "mystery-four-mode", "revealed", "wish-lit-mode");
       body.classList.add("wish-dark-mode");
       mysteryMode = false;
       mysteryTwoMode = false;
       mysteryThreeMode = false;
+      mysteryFourMode = false;
       revealedMode = false;
 
       indianHomeSvg.classList.remove("door-open");
@@ -6211,8 +6950,7 @@
       switchLed.classList.remove("on");
       switchHintLabel.textContent = "Thatti ON Pannu!";
       setBulbState("off");
-      sideDecorLeft.classList.remove("visible");
-      sideDecorRight.classList.remove("visible");
+      stopCountdown();
       wishFrameEl.classList.add("view-hidden");
       wishHomeStage.classList.remove("view-hidden");
       wishSwitchStage.classList.add("view-hidden");
@@ -6225,13 +6963,78 @@
     }
 
     document.getElementById("btn-enter-home").addEventListener("click", () => {
+      stopCountdown();
+      ensureAudioCtx();
       indianHomeSvg.classList.add("door-open");
       playChime(220, 0.45, "sine", 0.035);
       setTimeout(() => {
-        wishHomeStage.classList.add("view-hidden");
-        wishSwitchStage.classList.remove("view-hidden");
-        document.getElementById("brand-mark").textContent = "Iruttu Room • Switch-ah Thedu";
-        window.scrollTo({ top: 0, behavior: "smooth" });
+        alertBox.classList.remove("is-scanning", "is-pass", "is-fail");
+        void alertBox.offsetWidth;
+        alertBox.classList.add("is-pass");
+        alertIcon.textContent = "⏱";
+        alertCodePill.textContent = "NALLA NERAM • COUNTDOWN";
+        alertTitle.textContent = "Aiyo Stop Stop! 24 Seconds Dhaan!";
+        alertMessage.innerHTML =
+          '<div class="countdown-wrap">' +
+          '<div class="countdown-num" id="ulla-countdown-num">24</div>' +
+          '<div class="countdown-status" id="ulla-countdown-status">Tick… Tock…</div>' +
+          '</div>' +
+          "Innum <strong>24 seconds</strong>-la nalla neram start aagudhu pa!<br /><br />" +
+          "Adhu munnadi <strong>Dressing Table</strong>-la irukkara gift-ah open panni paathutu vaa!<br /><br />" +
+          "Aana marandhu poidadha — <strong>website-la innum konjam pending irukku!</strong> Thirumbi vandhu switch-ah ON pannu! 😉";
+        alertActions.innerHTML = "";
+        const enterBtn = document.createElement("button");
+        enterBtn.type = "button";
+        enterBtn.className = "btn-challenge";
+        enterBtn.innerHTML = '<span aria-hidden="true">✦</span><span>Sari, Ulle Polaam!</span><span aria-hidden="true">✦</span>';
+        enterBtn.addEventListener("click", () => {
+          stopCountdown();
+          closeScanAlert();
+          wishHomeStage.classList.add("view-hidden");
+          wishSwitchStage.classList.remove("view-hidden");
+          document.getElementById("brand-mark").textContent = "Iruttu Room • Switch-ah Thedu";
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        });
+        alertActions.appendChild(enterBtn);
+        alertOverlay.classList.add("active");
+
+        // Live 24 → 0 countdown with clock tick-tock and repeating loud whistle at 0!
+        let remaining = 24;
+        const numEl = document.getElementById("ulla-countdown-num");
+        const statusEl = document.getElementById("ulla-countdown-status");
+        playClockTick(true);
+
+        countdownInterval = setInterval(() => {
+          remaining -= 1;
+          if (numEl) {
+            numEl.textContent = String(Math.max(0, remaining));
+            numEl.classList.remove("tick-pop");
+            void numEl.offsetWidth;
+            numEl.classList.add("tick-pop");
+          }
+
+          if (remaining > 0) {
+            playClockTick(remaining % 2 === 0);
+            if (statusEl) {
+              statusEl.textContent = remaining % 2 === 0 ? "Tick… Tock…" : "Tock… Tick…";
+            }
+          } else {
+            if (countdownInterval) {
+              clearInterval(countdownInterval);
+              countdownInterval = null;
+            }
+            if (numEl) {
+              numEl.textContent = "🎉";
+              numEl.classList.add("zero");
+            }
+            if (statusEl) {
+              statusEl.textContent = "WHISTLEEE! Nalla Neram Start Aayiduchu!";
+            }
+            alertCodePill.textContent = "TIME UP • WHISTLE!";
+            startWhistleLoop();
+            spawnCelebrationBurst(cw * 0.5, ch * 0.42, 54);
+          }
+        }, 1000);
       }, 650);
     });
 
@@ -6298,12 +7101,14 @@
           wishView.classList.add("view-hidden");
           mysteryTwoFlow.classList.add("view-hidden");
           mysteryThreeFlow.classList.add("view-hidden");
+          mysteryFourFlow.classList.add("view-hidden");
           challengeView.classList.remove("view-hidden");
-          body.classList.remove("revealed", "mystery-two-mode", "mystery-three-mode");
+          body.classList.remove("revealed", "mystery-two-mode", "mystery-three-mode", "mystery-four-mode");
           body.classList.add("mystery-mode");
           revealedMode = false;
           mysteryTwoMode = false;
           mysteryThreeMode = false;
+          mysteryFourMode = false;
           mysteryMode = true;
           document.title = "Mystery 1 — The Frozen Barcode";
           document.getElementById("brand-mark").textContent = "Mystery 1 • Active";
@@ -6388,20 +7193,21 @@
 
     document.getElementById("btn-replay").addEventListener("click", () => {
       clearBulbTimers();
+      stopCountdown();
       pauseBgMusic();
-      body.classList.remove("revealed", "mystery-mode", "mystery-two-mode", "mystery-three-mode", "wish-dark-mode", "wish-lit-mode");
+      body.classList.remove("revealed", "mystery-mode", "mystery-two-mode", "mystery-three-mode", "mystery-four-mode", "wish-dark-mode", "wish-lit-mode");
       setBulbState("off");
-      sideDecorLeft.classList.remove("visible");
-      sideDecorRight.classList.remove("visible");
       revealedMode = false;
       mysteryMode = false;
       mysteryTwoMode = false;
       mysteryThreeMode = false;
+      mysteryFourMode = false;
       wishView.classList.add("view-hidden");
       challengeView.classList.add("view-hidden");
       mysteryOneFlow.classList.add("view-hidden");
       mysteryTwoFlow.classList.add("view-hidden");
       mysteryThreeFlow.classList.add("view-hidden");
+      mysteryFourFlow.classList.add("view-hidden");
       challengeCardEl.classList.add("view-hidden");
       introView.classList.remove("view-hidden");
       document.title = "Mystery Awaits — A Sealed Invitation";
