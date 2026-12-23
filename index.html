@@ -4235,6 +4235,174 @@
           0 0 88px rgba(255, 96, 138, 0.8);
       }
     }
+
+    /* =====================================================================
+       NEW MYSTERY 4 THEME — Two-Half Riddle (Indigo Rose, Mobile-First)
+       ===================================================================== */
+    body.mystery-half-mode {
+      --bg-void: #0a0714;
+      --bg-plum: #1d102c;
+      --bg-velvet: #271333;
+      --border-eerie: rgba(214, 152, 232, 0.26);
+      --border-accent: rgba(245, 207, 134, 0.45);
+      background:
+        radial-gradient(ellipse 75% 48% at 50% 6%, rgba(168, 86, 214, 0.22), transparent 65%),
+        radial-gradient(ellipse 65% 45% at 18% 72%, rgba(244, 120, 158, 0.18), transparent 68%),
+        radial-gradient(ellipse 60% 45% at 85% 84%, rgba(245, 207, 134, 0.14), transparent 68%),
+        linear-gradient(180deg, #0a0714 0%, #1b0f2a 52%, #11081b 100%);
+    }
+
+    body.mystery-half-mode .mist-layer {
+      opacity: 0.26;
+      background:
+        radial-gradient(ellipse 45% 28% at 24% 28%, rgba(196, 122, 240, 0.22), transparent 70%),
+        radial-gradient(ellipse 42% 26% at 76% 68%, rgba(244, 143, 177, 0.2), transparent 70%),
+        radial-gradient(ellipse 35% 20% at 50% 88%, rgba(245, 207, 134, 0.15), transparent 70%);
+    }
+
+    body.mystery-half-mode .scroll-thread {
+      background: linear-gradient(90deg, transparent, #c77dff, #f48fb1, var(--accent-gold));
+      box-shadow: 0 0 12px rgba(199, 125, 255, 0.6);
+    }
+
+    .mystery-half-flow {
+      width: 100%;
+      max-width: 52rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 1.8rem;
+      padding: 1rem 0.5rem 3.5rem;
+      animation: fadeUp 0.8s var(--ease-out-expo) both;
+    }
+
+    .mh-badge {
+      padding: 0.36rem 1rem;
+      border-radius: 999px;
+      font-size: 0.7rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      border: 1px solid rgba(199, 125, 255, 0.45);
+      background: rgba(34, 16, 52, 0.68);
+      color: #ebd0ff;
+      backdrop-filter: blur(6px);
+    }
+
+    .mh-svg {
+      width: min(220px, 64vw);
+      height: auto;
+      margin: 0.4rem auto 0.2rem;
+      display: block;
+      filter: drop-shadow(0 0 24px rgba(199, 125, 255, 0.35));
+    }
+
+    .mh-half-left {
+      animation: mhDriftL 3s ease-in-out infinite alternate;
+    }
+
+    .mh-half-right {
+      animation: mhDriftR 3s ease-in-out infinite alternate;
+    }
+
+    @keyframes mhDriftL {
+      from {
+        transform: translateX(-8px);
+      }
+
+      to {
+        transform: translateX(3px);
+      }
+    }
+
+    @keyframes mhDriftR {
+      from {
+        transform: translateX(8px);
+      }
+
+      to {
+        transform: translateX(-3px);
+      }
+    }
+
+    .mh-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.5rem, 6vw, 2.7rem);
+      line-height: 1.24;
+      color: #f9f0ff;
+      text-shadow: 0 0 28px rgba(199, 125, 255, 0.42);
+    }
+
+    .mh-clue-stack {
+      width: 100%;
+      max-width: 38rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.6rem;
+      margin: 0.5rem auto 1rem;
+    }
+
+    .mh-secret-block {
+      padding: 1.25rem 1rem;
+      border-top: 1px solid rgba(199, 125, 255, 0.24);
+      border-bottom: 1px solid rgba(244, 143, 177, 0.24);
+      background: linear-gradient(135deg, rgba(42, 18, 62, 0.26), rgba(68, 22, 46, 0.18));
+      border-radius: 14px;
+    }
+
+    .mh-secret-label {
+      display: block;
+      font-family: "Noto Serif Tamil", var(--font-serif);
+      font-size: clamp(0.88rem, 3.4vw, 1.04rem);
+      font-weight: 700;
+      color: var(--accent-gold);
+      margin-bottom: 0.45rem;
+      letter-spacing: 0.02em;
+    }
+
+    .mh-secret-text {
+      font-family: "Noto Serif Tamil", var(--font-serif);
+      font-size: clamp(1.06rem, 4.2vw, 1.38rem);
+      line-height: 1.75;
+      color: #f7eefc;
+    }
+
+    .mh-final-line {
+      font-family: "Noto Serif Tamil", var(--font-serif);
+      font-size: clamp(1.08rem, 4.2vw, 1.36rem);
+      font-weight: 600;
+      color: #ffd6e0;
+      text-shadow: 0 0 18px rgba(244, 143, 177, 0.4);
+      line-height: 1.7;
+    }
+
+    .mh-text-input {
+      width: min(100%, 22rem);
+      min-height: 54px;
+      padding: 0.85rem 1.2rem;
+      border: none;
+      border-bottom: 2.5px solid rgba(199, 125, 255, 0.55);
+      border-radius: 8px 8px 0 0;
+      background: linear-gradient(180deg, rgba(42, 18, 62, 0.18), rgba(42, 18, 62, 0.48));
+      color: #fff3d6;
+      font-family: var(--font-sans);
+      font-size: max(16px, 1.12rem);
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      text-align: center;
+      outline: none;
+      transition: border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .mh-text-input:focus {
+      border-bottom-color: var(--accent-gold);
+      box-shadow: 0 12px 26px -10px rgba(199, 125, 255, 0.55);
+    }
+
+    .mh-text-input.verified {
+      border-bottom-color: #52b788;
+      color: #b7e4c7;
+    }
   </style>
 </head>
 
@@ -4853,11 +5021,64 @@
         </div>
       </div>
 
-      <!-- Dedicated Mystery 4 Experience (Tamil Mirror Clue → DY24 Alphanumeric Code) -->
+      <!-- NEW Mystery 4 Experience (Two Secrets Book Clue → page 24 code: 0000) -->
+      <div id="mystery-half-flow" class="mystery-half-flow view-hidden">
+        <div class="m1-badge-row">
+          <span class="mh-badge">Mystery 4 of <span id="mh-total-count">5</span></span>
+          <span class="mh-badge">Rendu Ragasiyam • Oru Peyar</span>
+        </div>
+
+        <!-- Animated Two Halves Joining SVG -->
+        <svg class="mh-svg" viewBox="0 0 220 110" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <g class="mh-half-left">
+            <circle cx="82" cy="55" r="30" fill="#c77dff" fill-opacity="0.24" stroke="#c77dff" stroke-width="2.2" />
+            <text x="82" y="61" text-anchor="middle" fill="#f3d9ff" font-family="Inter, sans-serif" font-size="16"
+              font-weight="700">1/2</text>
+          </g>
+          <text x="110" y="61" text-anchor="middle" fill="#f5cf86" font-family="Inter, sans-serif" font-size="20"
+            font-weight="700">+</text>
+          <g class="mh-half-right">
+            <circle cx="138" cy="55" r="30" fill="#f48fb1" fill-opacity="0.24" stroke="#f48fb1" stroke-width="2.2" />
+            <text x="138" y="62" text-anchor="middle" fill="#ffd6e0" font-family="Inter, sans-serif" font-size="18"
+              font-weight="700">?</text>
+          </g>
+        </svg>
+
+        <span class="m4-section-tag" style="color:#dbb0ff;">Double Clue • Serthu Yosi</span>
+        <h1 class="mh-title">Rendu Secrets-ah Seru!</h1>
+
+        <div class="mh-clue-stack">
+          <div class="mh-secret-block m1-reveal">
+            <span class="mh-secret-label">முதல் ரகசியம்:</span>
+            <p class="mh-secret-text">Full ஓட பாதி என்ன?</p>
+          </div>
+          <div class="mh-secret-block m1-reveal">
+            <span class="mh-secret-label">இரண்டாவது ரகசியம்:</span>
+            <p class="mh-secret-text">Boyfriend-ன் எதிர்ப்பால் என்ன?</p>
+          </div>
+          <p class="mh-final-line m1-reveal">இரண்டையும் சேர்த்தால் கிடைக்கும், அலமாரியில் இருக்கும் புத்தகத்தின் பெயரைத்
+            தேடு! 😉</p>
+          <p class="mh-final-line m1-reveal" style="color: var(--accent-gold);">Book name kandu pudicha pinnadi — andha
+            book la 24th page la oru clue iruku. Find out pannu Yamuna! 🔍</p>
+        </div>
+
+        <form id="mh-form" autocomplete="off" novalidate
+          style="width:100%;display:flex;flex-direction:column;align-items:center;gap:1.15rem;">
+          <input class="mh-text-input" id="mh-input" type="text" inputmode="numeric" maxlength="4"
+            placeholder="4-digit code podu…" aria-label="Enter the 4-digit code from page 24" />
+          <button class="btn-challenge" id="mh-submit-btn" type="submit">
+            <span aria-hidden="true">✦</span>
+            <span>Check Pannu!</span>
+            <span aria-hidden="true">✦</span>
+          </button>
+        </form>
+      </div>
+
+      <!-- Dedicated Mystery 5 Experience (Tamil Mirror Clue → DY24 Alphanumeric Code) -->
       <div id="mystery-four-flow" class="mystery-four-flow view-hidden">
         <div class="m4-hero">
           <div class="m1-badge-row">
-            <span class="m4-badge">Mystery 4 of <span id="m4-total-count">4</span></span>
+            <span class="m4-badge">Mystery 5 of <span id="m4-total-count">5</span></span>
             <span class="m4-badge">Kadaisi Ragasiyam</span>
           </div>
 
@@ -5210,13 +5431,13 @@
         id: "mystery-1",
         type: "barcode",
         title: "No Laboratory Coat Required",
-        answers: ["0000"]
+        answers: ["5763"]
       },
       {
         id: "mystery-2",
         type: "mustard",
         title: "A Quiet Spark in the Shadows",
-        answers: ["2412"]
+        answers: ["3024"]
       },
       {
         id: "mystery-3",
@@ -5227,10 +5448,16 @@
         helpUrl: "https://www.google.com/search?q=atoms+in+water+molecule+x+41&sca_esv=a45f85ef9a74bed4&sxsrf=AKL5yDiuZgJfqU4nCl8Uym_mv5LSYRluXA%3A1798015231137&ei=_4gra-vmB93useMP0ZTy-AY&biw=1920&bih=911&uact=5&oq=atoms+in+water+molecule+x+41&gs_lp=Egxnd3Mtd2l6LXNlcnAiHGF0b21zIGluIHdhdGVyIG1vbGVjdWxlIHggNDEyBRAhGKABMgUQIRifBTIFECEYnwUyBRAhGJ8FMgUQIRifBTIFECEYnwUyBRAhGJ8FMgUQIRifBTIFECEYnwUyBRAhGJ8FSO9BUKgEWI9AcAF4AZABAJgBxwGgAesEqgEDMC40uAEDyAEA-AEBmAIFoAL7BMICChAAGEcY1gQYsAPCAhcQLhjcBhi4BhjaBhjYAhjIAxiwA9gBAcICBhAAGBYYHpgDAIgGAZAGDboGBAgBGBmSBwUxLjMuMaAH1xSyBwUwLjMuMbgH9wTCBwMwLjXIBwqACAE&sclient=gws-wiz-serp"
       },
       {
+        id: "mystery-half",
+        type: "halfgf",
+        title: "Rendu Secrets-ah Seru!",
+        answers: ["0000"]
+      },
+      {
         id: "mystery-4",
         type: "mirror",
         title: "Kadaisi Surprise Wait Pannudhu",
-        answers: ["DY24", "dy24"]
+        answers: ["2412"]
       }
     ];
 
@@ -5244,6 +5471,7 @@
     const mysteryOneFlow = document.getElementById("mystery-one-flow");
     const mysteryTwoFlow = document.getElementById("mystery-two-flow");
     const mysteryThreeFlow = document.getElementById("mystery-three-flow");
+    const mysteryHalfFlow = document.getElementById("mystery-half-flow");
     const mysteryFourFlow = document.getElementById("mystery-four-flow");
     const challengeCardEl = document.getElementById("challenge-card");
     const wishView = document.getElementById("wish-view");
@@ -5361,6 +5589,7 @@
     let mysteryMode = false;
     let mysteryTwoMode = false;
     let mysteryThreeMode = false;
+    let mysteryHalfMode = false;
     let mysteryFourMode = false;
     const particles = [];
     const bursts = [];
@@ -5437,6 +5666,14 @@
             : `rgba(245, 207, 134, ${a})`;
           ctx.shadowColor = "rgba(245, 207, 134, 0.55)";
           ctx.shadowBlur = 8;
+        } else if (mysteryHalfMode) {
+          ctx.fillStyle = p.hue === "crimson"
+            ? `rgba(244, 143, 177, ${a * 0.92})`
+            : `rgba(199, 125, 255, ${a * 0.9})`;
+          ctx.shadowColor = p.hue === "crimson"
+            ? "rgba(244, 143, 177, 0.58)"
+            : "rgba(199, 125, 255, 0.55)";
+          ctx.shadowBlur = 9;
         } else if (mysteryFourMode) {
           ctx.fillStyle = p.hue === "crimson"
             ? `rgba(244, 143, 177, ${a * 0.92})`
@@ -5781,11 +6018,13 @@
       challengeView.classList.remove("view-hidden");
       mysteryTwoFlow.classList.remove("view-hidden");
       mysteryThreeFlow.classList.add("view-hidden");
+      mysteryHalfFlow.classList.add("view-hidden");
       mysteryFourFlow.classList.add("view-hidden");
-      body.classList.remove("mystery-mode", "mystery-three-mode", "mystery-four-mode", "revealed");
+      body.classList.remove("mystery-mode", "mystery-three-mode", "mystery-half-mode", "mystery-four-mode", "revealed");
       body.classList.add("mystery-two-mode");
       mysteryMode = false;
       mysteryThreeMode = false;
+      mysteryHalfMode = false;
       mysteryFourMode = false;
       revealedMode = false;
       mysteryTwoMode = true;
@@ -6018,6 +6257,7 @@
     document.getElementById("m1-total-count").textContent = String(MYSTERY_CHALLENGES.length);
     document.getElementById("m2-total-count").textContent = String(MYSTERY_CHALLENGES.length);
     document.getElementById("m3-total-count").textContent = String(MYSTERY_CHALLENGES.length);
+    document.getElementById("mh-total-count").textContent = String(MYSTERY_CHALLENGES.length);
     document.getElementById("m4-total-count").textContent = String(MYSTERY_CHALLENGES.length);
 
     /* =====================================================================
@@ -6072,12 +6312,14 @@
       wishView.classList.add("view-hidden");
       challengeView.classList.remove("view-hidden");
       mysteryThreeFlow.classList.remove("view-hidden");
+      mysteryHalfFlow.classList.add("view-hidden");
       mysteryFourFlow.classList.add("view-hidden");
-      body.classList.remove("mystery-mode", "mystery-two-mode", "mystery-four-mode", "revealed", "wish-dark-mode", "wish-lit-mode");
+      body.classList.remove("mystery-mode", "mystery-two-mode", "mystery-half-mode", "mystery-four-mode", "revealed", "wish-dark-mode", "wish-lit-mode");
       body.classList.add("mystery-three-mode");
       mysteryMode = false;
       mysteryTwoMode = false;
       mysteryThreeMode = true;
+      mysteryHalfMode = false;
       mysteryFourMode = false;
       revealedMode = false;
       document.title = "Mystery 3 — Crack the Number";
@@ -6391,15 +6633,15 @@
           alertBox.classList.add("is-pass");
           alertIcon.textContent = "✦";
           alertTitle.textContent = "SEMMA! Mystery 3 Clear!";
-          alertMessage.textContent = "Super detective pa! Ippo kadaisi oru azhagaana mystery mattum dhaan irukku… ready-aa?";
+          alertMessage.textContent = "Super detective pa! Adutha double-secret mystery unakkaga wait pannudhu… ready-aa?";
 
           const goBtn = document.createElement("button");
           goBtn.type = "button";
           goBtn.className = "btn-challenge";
-          goBtn.innerHTML = '<span aria-hidden="true">✦</span><span>Kadaisi Mystery-ku Poga!</span><span aria-hidden="true">✦</span>';
+          goBtn.innerHTML = '<span aria-hidden="true">✦</span><span>Mystery 4-ku Poga!</span><span aria-hidden="true">✦</span>';
           goBtn.addEventListener("click", () => {
             closeScanAlert();
-            showRitual("Seal III unlocked! Kadaisi surprise-ku vazhi open aagudhu…", 1350, openMysteryFour);
+            showRitual("Seal III unlocked! Rendu ragasiyangal wait pannudhu…", 1300, openMysteryHalf);
           });
           alertActions.appendChild(goBtn);
 
@@ -6466,6 +6708,144 @@
     m3CodeForm.addEventListener("submit", (e) => {
       e.preventDefault();
       runMysteryThreeScan(m3CodeInputs.map((i) => i.value.trim()).join(""));
+    });
+
+    /* =====================================================================
+       NEW MYSTERY 4: TWO-HALF BOOK RIDDLE (24th page code: "0000")
+       ===================================================================== */
+    const mhForm = document.getElementById("mh-form");
+    const mhInput = document.getElementById("mh-input");
+    const mhSubmitBtn = document.getElementById("mh-submit-btn");
+    let mhFailIdx = 0;
+
+    const MH_FAIL_MESSAGES = [
+      {
+        title: "Aiyayo! Wrong Code-u!",
+        message: "Andha book-oda 24th page clue-ah thirumbi nalla check pannu Yamuna! 4 digits correct-ah podu!",
+        btn: "Thirumbi Try Pannu!"
+      },
+      {
+        title: "Oops! Idhu Illa Pa!",
+        message: "24th page-la irukkara clue-ah miss pannitiya? Konjam slow-ah paathu 4-digit code adichidu!",
+        btn: "One More Try!"
+      },
+      {
+        title: "Almost Anga! Innoru Try!",
+        message: "Code konjam slip aayiduchu pa… correct-ah check pannitu thirumbi try pannu detective!",
+        btn: "Adutha Try!"
+      }
+    ];
+
+    function resetMysteryHalf() {
+      mhFailIdx = 0;
+      mhInput.value = "";
+      mhInput.disabled = false;
+      mhInput.classList.remove("verified");
+      mhSubmitBtn.style.display = "";
+      document.querySelectorAll("#mystery-half-flow .m1-reveal").forEach((el) => {
+        el.classList.remove("in-view");
+        revealObserver.observe(el);
+      });
+    }
+
+    function openMysteryHalf() {
+      mysteryOneFlow.classList.add("view-hidden");
+      mysteryTwoFlow.classList.add("view-hidden");
+      mysteryThreeFlow.classList.add("view-hidden");
+      mysteryFourFlow.classList.add("view-hidden");
+      challengeCardEl.classList.add("view-hidden");
+      wishView.classList.add("view-hidden");
+      challengeView.classList.remove("view-hidden");
+      mysteryHalfFlow.classList.remove("view-hidden");
+      body.classList.remove("mystery-mode", "mystery-two-mode", "mystery-three-mode", "mystery-four-mode", "revealed", "wish-dark-mode", "wish-lit-mode");
+      body.classList.add("mystery-half-mode");
+      mysteryMode = false;
+      mysteryTwoMode = false;
+      mysteryThreeMode = false;
+      mysteryHalfMode = true;
+      mysteryFourMode = false;
+      revealedMode = false;
+      document.title = "Mystery 4 — Rendu Ragasiyam";
+      document.getElementById("brand-mark").textContent = "Mystery 4 • Active";
+      resetMysteryHalf();
+      window.scrollTo({ top: 0, behavior: "instant" });
+      updateScrollEffects();
+    }
+
+    mhForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const raw = mhInput.value.trim();
+      const normalized = raw.toLowerCase().replace(/[-_\s]+/g, " ").trim();
+      const challenge = MYSTERY_CHALLENGES.find((c) => c.id === "mystery-half");
+      const valid = ((challenge && challenge.answers) || []).map((a) => a.toLowerCase().replace(/[-_\s]+/g, " ").trim());
+
+      alertBox.classList.remove("is-scanning", "is-pass", "is-fail");
+      void alertBox.offsetWidth;
+      alertActions.innerHTML = "";
+      alertCodePill.textContent = raw ? raw.toUpperCase() : "EMPTY";
+
+      if (!raw) {
+        alertBox.classList.add("is-fail");
+        alertIcon.textContent = "!";
+        alertTitle.textContent = "Code-ah Type Pannu Pa!";
+        alertMessage.textContent = "Box empty-ah irukku detective! 24th page-la irundha 4-digit code-ah enter pannu!";
+        const okBtn = document.createElement("button");
+        okBtn.type = "button";
+        okBtn.className = "btn-ghost";
+        okBtn.textContent = "Back to Entry";
+        okBtn.addEventListener("click", () => {
+          closeScanAlert();
+          setTimeout(() => mhInput.focus(), 140);
+        });
+        alertActions.appendChild(okBtn);
+        alertOverlay.classList.add("active");
+        return;
+      }
+
+      if (valid.includes(normalized)) {
+        mhInput.disabled = true;
+        mhInput.classList.add("verified");
+        mhSubmitBtn.style.display = "none";
+        alertBox.classList.add("is-pass");
+        alertIcon.textContent = "✦";
+        alertTitle.textContent = "SEMMA! Page 24 Secret Crack Pannita!";
+        alertMessage.textContent = "Book + clue + brain — full mass combo Yamuna! Ippo kadaisi Mystery 5-ku ready-aa?";
+
+        const goBtn = document.createElement("button");
+        goBtn.type = "button";
+        goBtn.className = "btn-challenge";
+        goBtn.innerHTML = '<span aria-hidden="true">✦</span><span>Kadaisi Mystery-ku Poga!</span><span aria-hidden="true">✦</span>';
+        goBtn.addEventListener("click", () => {
+          closeScanAlert();
+          showRitual("Seal IV unlocked! Kadaisi surprise-ku vazhi open aagudhu…", 1350, openMysteryFour);
+        });
+        alertActions.appendChild(goBtn);
+
+        playChime(523.25, 0.85, "sine", 0.045);
+        setTimeout(() => playChime(659.25, 0.9, "triangle", 0.035), 140);
+        setTimeout(() => playChime(783.99, 1.0, "sine", 0.04), 280);
+        spawnCelebrationBurst(cw * 0.5, ch * 0.45, 58);
+        alertOverlay.classList.add("active");
+      } else {
+        const pick = MH_FAIL_MESSAGES[mhFailIdx % MH_FAIL_MESSAGES.length];
+        mhFailIdx += 1;
+        alertBox.classList.add("is-fail");
+        alertIcon.textContent = "✕";
+        alertTitle.textContent = pick.title;
+        alertMessage.textContent = pick.message;
+        const retryBtn = document.createElement("button");
+        retryBtn.type = "button";
+        retryBtn.className = "btn-challenge";
+        retryBtn.innerHTML = `<span>${pick.btn}</span>`;
+        retryBtn.addEventListener("click", () => {
+          closeScanAlert();
+          mhInput.value = "";
+          setTimeout(() => mhInput.focus(), 160);
+        });
+        alertActions.appendChild(retryBtn);
+        playChime(196, 0.36, "sawtooth", 0.025);
+        alertOverlay.classList.add("active");
+      }
     });
 
     /* =====================================================================
@@ -6537,19 +6917,21 @@
       mysteryOneFlow.classList.add("view-hidden");
       mysteryTwoFlow.classList.add("view-hidden");
       mysteryThreeFlow.classList.add("view-hidden");
+      mysteryHalfFlow.classList.add("view-hidden");
       challengeCardEl.classList.add("view-hidden");
       wishView.classList.add("view-hidden");
       challengeView.classList.remove("view-hidden");
       mysteryFourFlow.classList.remove("view-hidden");
-      body.classList.remove("mystery-mode", "mystery-two-mode", "mystery-three-mode", "revealed", "wish-dark-mode", "wish-lit-mode");
+      body.classList.remove("mystery-mode", "mystery-two-mode", "mystery-three-mode", "mystery-half-mode", "revealed", "wish-dark-mode", "wish-lit-mode");
       body.classList.add("mystery-four-mode");
       mysteryMode = false;
       mysteryTwoMode = false;
       mysteryThreeMode = false;
+      mysteryHalfMode = false;
       mysteryFourMode = true;
       revealedMode = false;
-      document.title = "Mystery 4 — Kadaisi Ragasiyam";
-      document.getElementById("brand-mark").textContent = "Mystery 4 • Kadaisi Step";
+      document.title = "Mystery 5 — Kadaisi Ragasiyam";
+      document.getElementById("brand-mark").textContent = "Mystery 5 • Kadaisi Step";
       resetMysteryFour();
       window.scrollTo({ top: 0, behavior: "instant" });
       updateScrollEffects();
@@ -6625,7 +7007,7 @@
           alertBox.classList.add("is-pass");
           alertIcon.textContent = "✦";
           alertTitle.textContent = "AHAHA! Azhagu + Brain Combo!";
-          alertMessage.textContent = "Ella 4 mysteries-um mass-ah finish pannita detective! Ippo climax-ku ready-aa?";
+          alertMessage.textContent = "Ella 5 mysteries-um mass-ah finish pannita detective! Ippo climax-ku ready-aa?";
 
           const goBtn = document.createElement("button");
           goBtn.type = "button";
@@ -6633,7 +7015,7 @@
           goBtn.innerHTML = '<span aria-hidden="true">✦</span><span>Vaasal-ku Poga!</span><span aria-hidden="true">✦</span>';
           goBtn.addEventListener("click", () => {
             closeScanAlert();
-            showRitual("Ella 4 mysteries-um clear! Ippo namma vaasal-ku vazhi open aagudhu…", 1500, openWishView);
+            showRitual("Ella 5 mysteries-um clear! Ippo namma vaasal-ku vazhi open aagudhu…", 1500, openWishView);
           });
           alertActions.appendChild(goBtn);
 
@@ -7090,16 +7472,18 @@
       mysteryOneFlow.classList.add("view-hidden");
       mysteryTwoFlow.classList.add("view-hidden");
       mysteryThreeFlow.classList.add("view-hidden");
+      mysteryHalfFlow.classList.add("view-hidden");
       mysteryFourFlow.classList.add("view-hidden");
       challengeCardEl.classList.add("view-hidden");
       wishView.classList.remove("view-hidden");
 
       // Reset to Indian Home Doorstep first (keep birthday title hidden until bulb lights!)
-      body.classList.remove("mystery-mode", "mystery-two-mode", "mystery-three-mode", "mystery-four-mode", "revealed", "wish-lit-mode");
+      body.classList.remove("mystery-mode", "mystery-two-mode", "mystery-three-mode", "mystery-half-mode", "mystery-four-mode", "revealed", "wish-lit-mode");
       body.classList.add("wish-dark-mode");
       mysteryMode = false;
       mysteryTwoMode = false;
       mysteryThreeMode = false;
+      mysteryHalfMode = false;
       mysteryFourMode = false;
       revealedMode = false;
 
@@ -7266,13 +7650,15 @@
           wishView.classList.add("view-hidden");
           mysteryTwoFlow.classList.add("view-hidden");
           mysteryThreeFlow.classList.add("view-hidden");
+          mysteryHalfFlow.classList.add("view-hidden");
           mysteryFourFlow.classList.add("view-hidden");
           challengeView.classList.remove("view-hidden");
-          body.classList.remove("revealed", "mystery-two-mode", "mystery-three-mode", "mystery-four-mode");
+          body.classList.remove("revealed", "mystery-two-mode", "mystery-three-mode", "mystery-half-mode", "mystery-four-mode");
           body.classList.add("mystery-mode");
           revealedMode = false;
           mysteryTwoMode = false;
           mysteryThreeMode = false;
+          mysteryHalfMode = false;
           mysteryFourMode = false;
           mysteryMode = true;
           document.title = "Mystery 1 — The Frozen Barcode";
@@ -7407,18 +7793,20 @@
       clearBulbTimers();
       stopCountdown();
       pauseBgMusic();
-      body.classList.remove("revealed", "mystery-mode", "mystery-two-mode", "mystery-three-mode", "mystery-four-mode", "wish-dark-mode", "wish-lit-mode");
+      body.classList.remove("revealed", "mystery-mode", "mystery-two-mode", "mystery-three-mode", "mystery-half-mode", "mystery-four-mode", "wish-dark-mode", "wish-lit-mode");
       setBulbState("off");
       revealedMode = false;
       mysteryMode = false;
       mysteryTwoMode = false;
       mysteryThreeMode = false;
+      mysteryHalfMode = false;
       mysteryFourMode = false;
       wishView.classList.add("view-hidden");
       challengeView.classList.add("view-hidden");
       mysteryOneFlow.classList.add("view-hidden");
       mysteryTwoFlow.classList.add("view-hidden");
       mysteryThreeFlow.classList.add("view-hidden");
+      mysteryHalfFlow.classList.add("view-hidden");
       mysteryFourFlow.classList.add("view-hidden");
       challengeCardEl.classList.add("view-hidden");
       introView.classList.remove("view-hidden");
