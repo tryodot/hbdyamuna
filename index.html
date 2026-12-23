@@ -4097,6 +4097,78 @@
       padding-left: max(1.1rem, env(safe-area-inset-left)) !important;
       padding-right: max(1.1rem, env(safe-area-inset-right)) !important;
     }
+
+    /* Disabled button state during 60s countdown */
+    .btn-challenge:disabled {
+      opacity: 0.48;
+      cursor: not-allowed;
+      filter: grayscale(0.45);
+      animation: none !important;
+      transform: none !important;
+      box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.16) !important;
+    }
+
+    /* Evening Cake Cutting highlight banner above "Innoru Spark Vidu!" */
+    .cake-reminder {
+      margin: 0 auto 1.45rem;
+      padding: 0.95rem 1.35rem;
+      max-width: 28rem;
+      border-radius: 16px;
+      border: 1px solid rgba(245, 207, 134, 0.34);
+      background: linear-gradient(135deg, rgba(64, 24, 34, 0.48), rgba(34, 18, 22, 0.62));
+      transition: transform 0.35s var(--ease-out-expo), box-shadow 0.4s ease, border-color 0.4s ease, background 0.4s ease;
+    }
+
+    .cake-reminder-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.12rem, 4.4vw, 1.55rem);
+      color: var(--accent-gold);
+      letter-spacing: 0.03em;
+      text-shadow: 0 0 18px rgba(245, 207, 134, 0.42);
+    }
+
+    .cake-reminder-sub {
+      margin-top: 0.35rem;
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: clamp(0.98rem, 3.6vw, 1.18rem);
+      color: #f6e0c2;
+      min-height: 1.2rem;
+    }
+
+    .cake-reminder.cake-hyped {
+      border-color: #ffe08a;
+      background: linear-gradient(135deg, rgba(168, 38, 72, 0.78), rgba(186, 108, 24, 0.72));
+      box-shadow:
+        0 0 28px rgba(255, 208, 96, 0.85),
+        0 0 68px rgba(255, 86, 128, 0.6),
+        inset 0 0 24px rgba(255, 244, 200, 0.35);
+      animation: cakePulsePop 0.75s cubic-bezier(0.34, 1.56, 0.64, 1), cakeGlowLoop 1.6s ease-in-out 0.75s infinite alternate;
+    }
+
+    .cake-reminder.cake-hyped .cake-reminder-title {
+      color: #fffbe6;
+      text-shadow: 0 0 20px rgba(255, 232, 138, 0.95), 0 0 36px rgba(255, 96, 138, 0.8);
+    }
+
+    @keyframes cakePulsePop {
+      0% { transform: scale(0.92); }
+      55% { transform: scale(1.09); }
+      100% { transform: scale(1.02); }
+    }
+
+    @keyframes cakeGlowLoop {
+      from {
+        box-shadow:
+          0 0 24px rgba(255, 208, 96, 0.72),
+          0 0 56px rgba(255, 86, 128, 0.45);
+      }
+      to {
+        box-shadow:
+          0 0 42px rgba(255, 224, 120, 1),
+          0 0 88px rgba(255, 96, 138, 0.8);
+      }
+    }
   </style>
 </head>
 
@@ -4964,6 +5036,11 @@
           <div class="wish-divider" aria-hidden="true"></div>
           <p class="wish-description" id="wish-description"></p>
           <p class="wish-signoff" id="wish-signoff"></p>
+
+          <div class="cake-reminder" id="cake-reminder" aria-live="polite">
+            <p class="cake-reminder-title">Evening cake Cutting Iruku 🎂</p>
+            <p class="cake-reminder-sub" id="cake-reminder-sub">Marandhudadha detective… ready-aa iru!</p>
+          </div>
 
           <div class="wish-actions">
             <button class="btn-challenge" id="btn-spark" type="button">
@@ -6973,21 +7050,23 @@
         alertBox.classList.add("is-pass");
         alertIcon.textContent = "⏱";
         alertCodePill.textContent = "NALLA NERAM • COUNTDOWN";
-        alertTitle.textContent = "Aiyo Stop Stop! 24 Seconds Dhaan!";
+        alertTitle.textContent = "Aiyo Stop Stop! 60 Seconds Dhaan!";
         alertMessage.innerHTML =
           '<div class="countdown-wrap">' +
-          '<div class="countdown-num" id="ulla-countdown-num">24</div>' +
+          '<div class="countdown-num" id="ulla-countdown-num">60</div>' +
           '<div class="countdown-status" id="ulla-countdown-status">Tick… Tock…</div>' +
           '</div>' +
-          "Innum <strong>24 seconds</strong>-la nalla neram start aagudhu pa!<br /><br />" +
+          "Innum <strong>60 seconds</strong>-la nalla neram start aagudhu pa!<br /><br />" +
           "Adhu munnadi <strong>Dressing Table</strong>-la irukkara gift-ah open panni paathutu vaa!<br /><br />" +
           "Aana marandhu poidadha — <strong>website-la innum konjam pending irukku!</strong> Thirumbi vandhu switch-ah ON pannu! 😉";
         alertActions.innerHTML = "";
         const enterBtn = document.createElement("button");
         enterBtn.type = "button";
         enterBtn.className = "btn-challenge";
-        enterBtn.innerHTML = '<span aria-hidden="true">✦</span><span>Sari, Ulle Polaam!</span><span aria-hidden="true">✦</span>';
+        enterBtn.disabled = true;
+        enterBtn.innerHTML = '<span aria-hidden="true">⏱</span><span>Wait Pannu… 60s</span>';
         enterBtn.addEventListener("click", () => {
+          if (enterBtn.disabled) return;
           stopCountdown();
           closeScanAlert();
           wishHomeStage.classList.add("view-hidden");
@@ -6998,8 +7077,8 @@
         alertActions.appendChild(enterBtn);
         alertOverlay.classList.add("active");
 
-        // Live 24 → 0 countdown with clock tick-tock and repeating loud whistle at 0!
-        let remaining = 24;
+        // Live 60 → 0 countdown with clock tick-tock and repeating loud whistle at 0!
+        let remaining = 60;
         const numEl = document.getElementById("ulla-countdown-num");
         const statusEl = document.getElementById("ulla-countdown-status");
         playClockTick(true);
@@ -7018,11 +7097,14 @@
             if (statusEl) {
               statusEl.textContent = remaining % 2 === 0 ? "Tick… Tock…" : "Tock… Tick…";
             }
+            enterBtn.innerHTML = `<span aria-hidden="true">⏱</span><span>Wait Pannu… ${remaining}s</span>`;
           } else {
             if (countdownInterval) {
               clearInterval(countdownInterval);
               countdownInterval = null;
             }
+            enterBtn.disabled = false;
+            enterBtn.innerHTML = '<span aria-hidden="true">✦</span><span>Sari, Ulle Polaam!</span><span aria-hidden="true">✦</span>';
             if (numEl) {
               numEl.textContent = "🎉";
               numEl.classList.add("zero");
@@ -7057,7 +7139,8 @@
     });
 
     document.getElementById("btn-blink-again").addEventListener("click", () => {
-      runGunduBulbSequence(false);
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      setTimeout(() => runGunduBulbSequence(false), 260);
     });
 
     function renderChallenge(index) {
@@ -7176,15 +7259,62 @@
       }
     });
 
-    // Final wish actions
+    // Final wish actions — Multi-location bright sparks + hyped Evening Cake Cutting banner
     let blessingIdx = 0;
+    const cakeHypeLines = [
+      "Semma cake + full vibe wait pannudhu… smile ready-aa? 🎂✨",
+      "Evening celebration confirm-u! Photo video eduka marandhidatha! 🎉",
+      "Candles blow panna ready-aa Gundu Bulb uhh?! 🔥🎂",
+      "Oru grand wish vachitu cake cut pannalaam… full brightness! 💛"
+    ];
+
+    function spawnSuperBrightBurst(cx, cy, amount = 54) {
+      const brightColors = ["#fff8d6", "#ffd166", "#ff5c8a", "#ffffff", "#ff9f1c", "#ffe66d"];
+      for (let i = 0; i < amount; i++) {
+        const angle = (Math.PI * 2 * i) / amount + (Math.random() - 0.5) * 0.4;
+        const speed = Math.random() * 6.8 + 2.4;
+        bursts.push({
+          x: cx,
+          y: cy,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed - 1.6,
+          r: Math.random() * 4.4 + 2.1,
+          alpha: 1,
+          decay: Math.random() * 0.011 + 0.006,
+          color: brightColors[i % brightColors.length]
+        });
+      }
+    }
+
     document.getElementById("btn-spark").addEventListener("click", () => {
-      spawnCelebrationBurst(
-        cw * (0.3 + Math.random() * 0.4),
-        ch * (0.28 + Math.random() * 0.25),
-        42
-      );
-      playChime(587.33 + Math.random() * 180, 0.85, "sine", 0.04);
+      // 5 bright bursts across multiple locations simultaneously
+      const spots = [
+        [cw * 0.5, ch * 0.25],
+        [cw * 0.18, ch * 0.35],
+        [cw * 0.82, ch * 0.35],
+        [cw * 0.28, ch * 0.68],
+        [cw * 0.72, ch * 0.68]
+      ];
+      spots.forEach(([x, y], idx) => {
+        setTimeout(() => spawnSuperBrightBurst(x, y, 52), idx * 90);
+      });
+
+      // Highlight "Evening cake Cutting Iruku" with animated glow + fun line
+      const cakeBox = document.getElementById("cake-reminder");
+      const cakeSub = document.getElementById("cake-reminder-sub");
+      if (cakeBox) {
+        cakeBox.classList.remove("cake-hyped");
+        void cakeBox.offsetWidth;
+        cakeBox.classList.add("cake-hyped");
+      }
+      if (cakeSub) {
+        cakeSub.textContent = cakeHypeLines[blessingIdx % cakeHypeLines.length];
+      }
+
+      playChime(587.33, 0.75, "sine", 0.048);
+      setTimeout(() => playChime(783.99, 0.85, "triangle", 0.04), 110);
+      setTimeout(() => playChime(1046.5, 0.95, "sine", 0.042), 230);
+
       const note = document.getElementById("blessing-note");
       note.textContent = WISH_CONFIG.blessings[blessingIdx % WISH_CONFIG.blessings.length];
       note.classList.add("visible");
@@ -7214,6 +7344,8 @@
       document.getElementById("brand-mark").textContent = "A Sealed Invitation";
       document.getElementById("page-footer").textContent = "A Sealed Mystery • Uncover the Truth";
       document.getElementById("blessing-note").classList.remove("visible");
+      const cakeBoxReset = document.getElementById("cake-reminder");
+      if (cakeBoxReset) cakeBoxReset.classList.remove("cake-hyped");
       window.scrollTo({ top: 0, behavior: "smooth" });
     });
   </script>
