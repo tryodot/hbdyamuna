@@ -3748,11 +3748,6 @@
   <!-- Minimal Top Bar -->
   <header class="top-bar">
     <span class="brand-mark" id="brand-mark">A Sealed Invitation</span>
-    <button class="sound-toggle" id="sound-toggle" type="button" aria-pressed="true"
-      aria-label="Toggle background music and sound effects">
-      <span class="sound-dot"></span>
-      <span id="sound-label">Sound On</span>
-    </button>
   </header>
 
   <main>
@@ -4486,8 +4481,8 @@
     </div>
   </div>
 
-  <!-- Local Background Music Player (song.mp3 in same directory) -->
-  <audio id="bg-music" src="./song.mp3" autoplay loop preload="auto" playsinline></audio>
+  <!-- Local Background Music Player (starts ONLY when the final light switch is turned ON) -->
+  <audio id="bg-music" src="./song.mp3" loop preload="auto" playsinline></audio>
 
   <!-- Transition Overlay -->
   <div class="ritual-overlay" id="ritual-overlay" aria-live="polite">
@@ -4584,9 +4579,6 @@
     const curtainLeft = document.getElementById("curtain-left");
     const curtainRight = document.getElementById("curtain-right");
 
-    const soundToggle = document.getElementById("sound-toggle");
-    const soundLabel = document.getElementById("sound-label");
-
     // Populate Wish View
     document.getElementById("wish-title").textContent = WISH_CONFIG.heading;
     document.getElementById("wish-description").innerHTML = WISH_CONFIG.descriptionHtml;
@@ -4612,25 +4604,29 @@
 
     /* =====================================================================
        BACKGROUND MUSIC (Local ./song.mp3) + SYNTHESIZED CHIMES
-       Sound is ON by default; autoplays immediately (and retries silently on
-       the first interaction if the browser blocks initial audible autoplay).
+       Song does NOT play on page open — it starts when the final light switch
+       is turned ON (guaranteed user-gesture playback on mobile & desktop).
        ===================================================================== */
     const bgMusic = document.getElementById("bg-music");
     let soundEnabled = true;
     let audioCtx = null;
 
     if (bgMusic) {
-      bgMusic.volume = 0.72;
+      bgMusic.volume = 0.85;
     }
 
     function playBgMusic() {
-      if (!soundEnabled || !bgMusic) return;
-      const promise = bgMusic.play();
-      if (promise && typeof promise.catch === "function") {
-        promise.catch(() => {
-          // Browser blocked audible autoplay until the first interaction;
-          // silent listener below will retry automatically with no prompt.
-        });
+      if (!bgMusic) return;
+      try {
+        bgMusic.currentTime = 0;
+        const promise = bgMusic.play();
+        if (promise && typeof promise.catch === "function") {
+          promise.catch((err) => {
+            console.warn("Background music play error:", err);
+          });
+        }
+      } catch (_) {
+        // Ignore audio errors
       }
     }
 
@@ -4638,37 +4634,11 @@
       if (!bgMusic) return;
       try {
         bgMusic.pause();
+        bgMusic.currentTime = 0;
       } catch (_) {
         // Ignore pause errors
       }
     }
-
-    function unlockAudioOnFirstGesture(e) {
-      if (!soundEnabled) return;
-      if (e && e.target && e.target.closest && e.target.closest("#sound-toggle")) return;
-      try {
-        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-        if (audioCtx.state === "suspended") audioCtx.resume();
-      } catch (_) {
-        // Ignore audio context errors
-      }
-      if (bgMusic && bgMusic.paused) {
-        playBgMusic();
-      }
-      if (bgMusic && !bgMusic.paused) {
-        ["pointerdown", "touchstart", "click", "keydown"].forEach((ev) => {
-          window.removeEventListener(ev, unlockAudioOnFirstGesture, true);
-        });
-      }
-    }
-
-    ["pointerdown", "touchstart", "click", "keydown"].forEach((ev) => {
-      window.addEventListener(ev, unlockAudioOnFirstGesture, { capture: true, passive: true });
-    });
-
-    // Attempt autoplay immediately on open
-    playBgMusic();
-    window.addEventListener("load", playBgMusic, { once: true });
 
     function playChime(freq = 523.25, duration = 0.9, type = "sine", gainLevel = 0.045) {
       if (!soundEnabled) return;
@@ -4695,18 +4665,6 @@
         // Ignore if audio context is unavailable
       }
     }
-
-    soundToggle.addEventListener("click", () => {
-      soundEnabled = !soundEnabled;
-      soundToggle.setAttribute("aria-pressed", String(soundEnabled));
-      soundLabel.textContent = soundEnabled ? "Sound On" : "Sound Off";
-      if (soundEnabled) {
-        playBgMusic();
-        playChime(440, 0.5, "sine", 0.035);
-      } else {
-        pauseBgMusic();
-      }
-    });
 
     /* =====================================================================
        ATMOSPHERE CANVAS: Drifting dust/embers → Golden sparkles & bursts
@@ -6126,6 +6084,8 @@
       switchLed.classList.add("on");
       switchHintLabel.textContent = "ON Aayiduchu! CLICK!";
       playChime(620, 0.07, "square", 0.025);
+      // Start song.mp3 directly on the switch click (real user gesture!)
+      playBgMusic();
 
       setTimeout(() => {
         wishSwitchStage.classList.add("view-hidden");
@@ -6270,6 +6230,7 @@
 
     document.getElementById("btn-replay").addEventListener("click", () => {
       clearBulbTimers();
+      pauseBgMusic();
       body.classList.remove("revealed", "mystery-mode", "mystery-two-mode", "mystery-three-mode", "wish-dark-mode", "wish-lit-mode");
       setBulbState("off");
       sideDecorLeft.classList.remove("visible");
